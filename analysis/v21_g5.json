@@ -7,28 +7,28 @@
   "pack": "4S2P",
   "rotor_tmax_kg": 0.95,
   "gear": "skid",
-  "battery_x_mm": 114.45290193360574,
-  "mass_g": 1994.087395317057,
-  "added_g": 281.8494753116655,
-  "hull_g": 190.2941984874111,
-  "tw": 1.905633629159872,
+  "battery_x_mm": 117.64945365774378,
+  "mass_g": 1999.2829146600202,
+  "added_g": 292.5449946546288,
+  "hull_g": 182.2941984874111,
+  "tw": 1.900681475410994,
   "tw_ok": true,
-  "fan_kg_for_gate": 0.947191512775602,
+  "fan_kg_for_gate": 0.9496593844635095,
   "rotor_limit": "motor and prop",
-  "hover_min": 17.724808966753514,
-  "hover_w": 350.9657007682495,
-  "cruise_min": 24.26001893140129,
-  "range_km": 25.40378766794671,
+  "hover_min": 17.655761910091922,
+  "hover_w": 352.33823562404467,
+  "cruise_min": 24.18204925194603,
+  "range_km": 25.34200936129046,
   "cg_m": [
    0.34600000000000003,
-   -3.2520905320230905e-07,
-   -0.00991861861692739
+   -3.2436393522781063e-07,
+   -0.0108537439056339
   ],
   "cg_offset_mm": 0.0,
   "battery_x_clipped": false,
   "sm_pct": 7.30798198000568,
   "sm_ok": true,
-  "payload_max_g": 266.206722330002,
+  "payload_max_g": 261.0112029870386,
   "s9_free_for_payload": true,
   "corridor_ok": true,
   "airspeeds": {
@@ -37,59 +37,59 @@
    "AIRSPEED_CRUISE": 17,
    "AIRSPEED_MAX": 22
   },
-  "stall_ms": 10.523051974635553,
+  "stall_ms": 10.53675176397288,
   "battery_wh_usable": 103.68,
   "hydro": {
    "hull": "vbelly",
-   "mass_kg": 1.9940873953170568,
+   "mass_kg": 1.9992829146600202,
    "rho": 1000.0,
    "wings_buoyant": false,
-   "displacement_l": 1.9940873953170568,
+   "displacement_l": 1.9992829146600202,
    "volume_sealed_l": 9.326442876428278,
    "volume_wings_l": 11.095673322406633,
-   "reserve_sealed_pct": 367.70482067790164,
-   "reserve_with_wings_pct": 924.1334580818524,
+   "reserve_sealed_pct": 366.48940017647516,
+   "reserve_with_wings_pct": 921.4720512583237,
    "addon_volume_l": 2.658425705017725,
    "sinks": false,
-   "trim_nose_up_deg": -0.574127197265625,
+   "trim_nose_up_deg": -0.578521728515625,
    "trim_found": true,
-   "cb_minus_cg_mm": 0.00034571579399234054,
-   "waterline_z_at_cg_mm": -39.41049426782774,
+   "cb_minus_cg_mm": -3.3228514739747084e-05,
+   "waterline_z_at_cg_mm": -39.350952208041726,
    "freeboard_mm": {
-    "lift-fan exits (bottom louvres)": 22.722836510530502,
-    "EDF side intakes (lower lip)": 22.347077426938228,
-    "EDF nozzle (lower lip)": 26.765318928354677
+    "lift-fan exits (bottom louvres)": 22.65038288867252,
+    "EDF side intakes (lower lip)": 22.271747736608155,
+    "EDF nozzle (lower lip)": 26.75825140144114
    },
    "openings_dry": true,
-   "wetted_m2_mini": 0.15377176654688168,
+   "wetted_m2_mini": 0.15410882455627128,
    "taxi": [
     {
      "V": 0.5,
      "Fn": 0.15363769708987984,
-     "friction_n": 0.12935492952890099,
-     "wave_n": 0.002815361540554662,
-     "total_n": 0.13217029106945566
+     "friction_n": 0.12963846737223098,
+     "wave_n": 0.0028215326354043926,
+     "total_n": 0.13246000000763536
     },
     {
      "V": 1.0,
      "Fn": 0.3072753941797597,
-     "friction_n": 0.4430677917841196,
-     "wave_n": 0.15429126981280358,
-     "total_n": 0.5973590615969232
+     "friction_n": 0.4440389684264707,
+     "wave_n": 0.15462946654057183,
+     "total_n": 0.5986684349670426
     },
     {
      "V": 1.5,
      "Fn": 0.46091309126963953,
-     "friction_n": 0.9152427063876833,
-     "wave_n": 1.613513061643071,
-     "total_n": 2.5287557680307544
+     "friction_n": 0.9172488606489686,
+     "wave_n": 1.6170497804627493,
+     "total_n": 2.534298641111718
     },
     {
      "V": 2.0,
      "Fn": 0.6145507883595194,
-     "friction_n": 1.5346492410520094,
-     "wave_n": 8.550672723583212,
-     "total_n": 10.08532196463522
+     "friction_n": 1.538013095353199,
+     "wave_n": 8.56941525865238,
+     "total_n": 10.10742835400558
     }
    ]
   },
@@ -106,39 +106,39 @@
    {
     "V": 0.5,
     "Fn": 0.15363769708987984,
-    "friction_n": 0.12935492952890099,
-    "wave_n": 0.002815361540554662,
-    "total_n": 0.13217029106945566,
-    "edf_thrust_frac": 0.011231349056461318
+    "friction_n": 0.12963846737223098,
+    "wave_n": 0.0028215326354043926,
+    "total_n": 0.13246000000763536,
+    "edf_thrust_frac": 0.011255967464903522
    },
    {
     "V": 1.0,
     "Fn": 0.3072753941797597,
-    "friction_n": 0.4430677917841196,
-    "wave_n": 0.15429126981280358,
-    "total_n": 0.5973590615969232,
-    "edf_thrust_frac": 0.05076139333997196
+    "friction_n": 0.4440389684264707,
+    "wave_n": 0.15462946654057183,
+    "total_n": 0.5986684349670426,
+    "edf_thrust_frac": 0.050872659111167985
    },
    {
     "V": 1.5,
     "Fn": 0.46091309126963953,
-    "friction_n": 0.9152427063876833,
-    "wave_n": 1.613513061643071,
-    "total_n": 2.5287557680307544,
-    "edf_thrust_frac": 0.21488443794353446
+    "friction_n": 0.9172488606489686,
+    "wave_n": 1.6170497804627493,
+    "total_n": 2.534298641111718,
+    "edf_thrust_frac": 0.21535545107246257
    },
    {
     "V": 2.0,
     "Fn": 0.6145507883595194,
-    "friction_n": 1.5346492410520094,
-    "wave_n": 8.550672723583212,
-    "total_n": 10.08532196463522,
-    "edf_thrust_frac": 0.8570138600367455
+    "friction_n": 1.538013095353199,
+    "wave_n": 8.56941525865238,
+    "total_n": 10.10742835400558,
+    "edf_thrust_frac": 0.8588923803410253
    }
   ],
   "gates": {
    "lift T/W >= 1.9": [
-    1.905633629159872,
+    1.900681475410994,
     true
    ],
    "static margin >= 5 %": [
@@ -150,19 +150,19 @@
     true
    ],
    "reserve buoyancy >= 100 % (sealed)": [
-    367.70482067790164,
+    366.48940017647516,
     true
    ],
    "freeboard >= 20 mm: lift-fan exits (bottom louvres)": [
-    22.722836510530502,
+    22.65038288867252,
     true
    ],
    "freeboard >= 20 mm: EDF side intakes (lower lip)": [
-    22.347077426938228,
+    22.271747736608155,
     true
    ],
    "freeboard >= 20 mm: EDF nozzle (lower lip)": [
-    26.765318928354677,
+    26.75825140144114,
     true
    ]
   },
@@ -171,56 +171,56 @@
    "rows": [
     {
      "heel_deg": 2,
-     "gz_mm": 27.609216936067927,
-     "lowest_fan_exit_mm": 16.493502137454634
+     "gz_mm": 27.54350553927202,
+     "lowest_fan_exit_mm": 16.43788163457502
     },
     {
      "heel_deg": 4,
-     "gz_mm": 48.441749368165475,
-     "lowest_fan_exit_mm": 7.177069145048909
+     "gz_mm": 48.28779141906414,
+     "lowest_fan_exit_mm": 7.117940316611876
     },
     {
      "heel_deg": 5,
-     "gz_mm": 54.707533696407175,
-     "lowest_fan_exit_mm": 1.1532360770131478
+     "gz_mm": 54.560828529710314,
+     "lowest_fan_exit_mm": 1.0955476849200951
     },
     {
      "heel_deg": 6,
-     "gz_mm": 60.66595602094698,
-     "lowest_fan_exit_mm": -4.807349940812094
+     "gz_mm": 60.52906913076774,
+     "lowest_fan_exit_mm": -4.86394722623163
     },
     {
      "heel_deg": 8,
-     "gz_mm": 70.6445327013525,
-     "lowest_fan_exit_mm": -16.465415231287288
+     "gz_mm": 70.54217898450476,
+     "lowest_fan_exit_mm": -16.52131737330732
     },
     {
      "heel_deg": 10,
-     "gz_mm": 73.25447269765095,
-     "lowest_fan_exit_mm": -27.482713279832645
+     "gz_mm": 73.22645264878012,
+     "lowest_fan_exit_mm": -27.54626363946185
     },
     {
      "heel_deg": 15,
-     "gz_mm": 69.67059704850463,
-     "lowest_fan_exit_mm": -54.10877727798207
+     "gz_mm": 69.72692036966066,
+     "lowest_fan_exit_mm": -54.17707423846464
     },
     {
      "heel_deg": 20,
-     "gz_mm": 65.50111688276009,
-     "lowest_fan_exit_mm": -80.18757208315755
+     "gz_mm": 65.64612640899168,
+     "lowest_fan_exit_mm": -80.25669561064696
     },
     {
      "heel_deg": 30,
-     "gz_mm": 56.14048116878656,
-     "lowest_fan_exit_mm": -129.54562630528415
+     "gz_mm": 56.46264005128598,
+     "lowest_fan_exit_mm": -129.6102943949285
     }
    ],
-   "downflooding_heel_deg": 5.19,
+   "downflooding_heel_deg": 5.18,
    "righting_all": true
   }
  },
  "pack": {
-  "battery_x_m": 1.1445290193360576,
+  "battery_x_m": 1.1764945365774377,
   "fits": true,
   "axis": "x",
   "grid": [
@@ -231,12 +231,12 @@
   "bundles": {
    "half_spacing": 0.36,
    "front": [
-    0.78,
-    0.01999999999999999,
+    0.82,
+    0.039999999999999994,
     1.0
    ],
    "rear": [
-    1.5,
+    1.54,
     0.08,
     1.0
    ]
@@ -245,22 +245,75 @@
    {
     "half_spacing": 0.36,
     "front": [
-     0.78,
-     0.01999999999999999,
+     0.82,
+     0.039999999999999994,
      1.0
     ],
     "rear": [
-     1.5,
+     1.54,
      0.08,
      1.0
     ]
    }
   ],
   "z_range": [
-   -0.197,
+   -0.177,
    0.297
   ],
   "below_fuselage_bottom_m": 0.0
+ },
+ "g15": {
+  "pod_clear_mm_radius": 0.2,
+  "strut_x_mm": [
+   262.0,
+   346.0
+  ],
+  "strut_rod_d_mm": 4.0,
+  "strut_embed_mm": 15.0,
+  "strut_embed_wing_mm": {
+   "F": 15.0,
+   "A": 11.653688323497772
+  },
+  "primary_spar": {
+   "name": "spar_centre_10mm",
+   "od_id_mm": [
+    10.0,
+    9.0
+   ],
+   "x_mm": 346.0,
+   "half_span_mm": 290.0
+  },
+  "saddle_mm": {
+   "x_len": 14.000000000000002,
+   "y": [
+    40.0,
+    52.0
+   ],
+   "z_len": 15.0
+  },
+  "esc_patch": {
+   "x_mm": [
+    210.0,
+    285.0
+   ],
+   "y_mm": [
+    8.0,
+    33.0
+   ],
+   "t_mm": 0.5,
+   "area_cm2": 57.66060768254755
+  },
+  "esc_positions_mm": {
+   "esc_4in1": [
+    271.0,
+    -55.00000000000001
+   ],
+   "edf_esc": [
+    222.00000000000003,
+    -55.00000000000001
+   ]
+  },
+  "door_servo": "in the drop module, not the base aircraft"
  },
  "checks": {
   "internal_collisions": [],
@@ -311,8 +364,8 @@
    "belly": true,
    "float_R": true,
    "float_L": true,
-   "float_strut_R": true,
-   "float_strut_L": true,
+   "spar_saddle_R": true,
+   "spar_saddle_L": true,
    "skid_shoe": true,
    "duct_pod_front_R": true,
    "duct_pod_front_L": true,
@@ -338,7 +391,7 @@
    "servo_ruddervator_L": true,
    "spar_main_6mm_R": true,
    "spar_main_6mm_L": true,
-   "spar_centre_4mm": true
+   "spar_centre_10mm": true
   },
   "P1S": {
    "bay_door_R": {
@@ -576,15 +629,15 @@
     "footprint_mm": 59.9,
     "height_mm": 200.0
    },
-   "float_strut_R": {
+   "spar_saddle_R": {
     "fits": true,
-    "footprint_mm": 8.9,
-    "height_mm": 16.0
+    "footprint_mm": 14.0,
+    "height_mm": 15.0
    },
-   "float_strut_L": {
+   "spar_saddle_L": {
     "fits": true,
-    "footprint_mm": 8.9,
-    "height_mm": 16.0
+    "footprint_mm": 14.0,
+    "height_mm": 15.0
    },
    "skid_shoe_p1": {
     "fits": true,
@@ -618,7 +671,7 @@
    },
    "nose_hatch": {
     "fits": true,
-    "footprint_mm": 49.2,
+    "footprint_mm": 49.4,
     "height_mm": 154.5
    },
    "stand_base": {
@@ -681,7 +734,7 @@
     87.9
    ],
    "centroid_mm": [
-    535.7,
+    536.0,
     -0.0,
     -3.4
    ]
@@ -711,8 +764,8 @@
     69.8
    ],
    "centroid_mm": [
-    558.4,
-    119.8,
+    559.0,
+    119.7,
     -0.0
    ]
   },
@@ -726,8 +779,8 @@
     69.8
    ],
    "centroid_mm": [
-    558.4,
-    -119.8,
+    559.0,
+    -119.7,
     -0.0
    ]
   },
@@ -877,7 +930,7 @@
    ],
    "centroid_mm": [
     256.9,
-    137.6,
+    137.5,
     0.8
    ]
   },
@@ -922,7 +975,7 @@
    ],
    "centroid_mm": [
     256.9,
-    -137.6,
+    -137.5,
     0.8
    ]
   },
@@ -1073,7 +1126,7 @@
    "centroid_mm": [
     255.0,
     275.0,
-    -51.2
+    -51.3
    ]
   },
   {
@@ -1088,37 +1141,112 @@
    "centroid_mm": [
     255.0,
     -275.0,
-    -51.2
+    -51.3
    ]
   },
   {
-   "name": "float_strut_R",
-   "layer": "skin",
+   "name": "strut_rod_F_R",
+   "layer": "hardware",
    "note": "",
    "bbox_mm": [
-    9.0,
-    9.0,
-    16.0
+    4.0,
+    4.0,
+    40.0
    ],
    "centroid_mm": [
-    310.0,
+    262.0,
     275.0,
-    -22.2
+    -16.2
    ]
   },
   {
-   "name": "float_strut_L",
+   "name": "strut_rod_A_R",
+   "layer": "hardware",
+   "note": "",
+   "bbox_mm": [
+    4.0,
+    4.0,
+    31.9
+   ],
+   "centroid_mm": [
+    346.0,
+    275.0,
+    -20.3
+   ]
+  },
+  {
+   "name": "strut_rod_F_L",
+   "layer": "hardware",
+   "note": "",
+   "bbox_mm": [
+    4.0,
+    4.0,
+    40.0
+   ],
+   "centroid_mm": [
+    262.0,
+    -275.0,
+    -16.2
+   ]
+  },
+  {
+   "name": "strut_rod_A_L",
+   "layer": "hardware",
+   "note": "",
+   "bbox_mm": [
+    4.0,
+    4.0,
+    31.9
+   ],
+   "centroid_mm": [
+    346.0,
+    -275.0,
+    -20.3
+   ]
+  },
+  {
+   "name": "spar_saddle_R",
    "layer": "skin",
    "note": "",
    "bbox_mm": [
-    9.0,
-    9.0,
-    16.0
+    14.0,
+    12.0,
+    15.0
    ],
    "centroid_mm": [
-    310.0,
-    -275.0,
-    -22.2
+    346.0,
+    46.0,
+    1.2
+   ]
+  },
+  {
+   "name": "spar_saddle_L",
+   "layer": "skin",
+   "note": "",
+   "bbox_mm": [
+    14.0,
+    12.0,
+    15.0
+   ],
+   "centroid_mm": [
+    346.0,
+    -46.0,
+    1.2
+   ]
+  },
+  {
+   "name": "esc_heat_patch",
+   "layer": "hardware",
+   "note": "",
+   "bbox_mm": [
+    75.0,
+    66.0,
+    31.2
+   ],
+   "centroid_mm": [
+    247.5,
+    0.0,
+    -63.1
    ]
   },
   {
@@ -1202,11 +1330,11 @@
    "note": "",
    "bbox_mm": [
     154.5,
-    69.6,
-    11.7
+    69.8,
+    11.8
    ],
    "centroid_mm": [
-    125.1,
+    127.6,
     -0.0,
     28.1
    ]
@@ -1458,12 +1586,12 @@
    "bbox_mm": [
     142.5,
     43.0,
-    49.0
+    47.0
    ],
    "centroid_mm": [
-    114.5,
-    -0.0,
-    5.0
+    117.6,
+    0.0,
+    6.0
    ]
   },
   {
@@ -1484,16 +1612,16 @@
   {
    "name": "esc_4in1",
    "layer": "systems",
-   "note": "4-in-1 ESC (XRotor Micro 60A) under the flight controller, above the payload bay",
+   "note": "4-in-1 ESC down in the belly on the G15 aluminium heat patch (thermal pad), ahead of the payload bay",
    "bbox_mm": [
     36.0,
     36.0,
     10.0
    ],
    "centroid_mm": [
-    298.0,
+    271.0,
     0.0,
-    -19.0
+    -55.0
    ]
   },
   {
@@ -1589,16 +1717,16 @@
   {
    "name": "edf_esc_60a",
    "layer": "systems",
-   "note": "EDF ESC moved 100 mm (mini) forward of V20, between the intake ducts",
+   "note": "EDF ESC down in the belly on the G15 aluminium heat patch (thermal pad)",
    "bbox_mm": [
-    59.0,
+    58.0,
     26.0,
     10.0
    ],
    "centroid_mm": [
-    249.5,
+    222.0,
     0.0,
-    -22.0
+    -55.0
    ]
   },
   {
@@ -1737,18 +1865,18 @@
    ]
   },
   {
-   "name": "spar_centre_4mm",
+   "name": "spar_centre_10mm",
    "layer": "structure",
    "note": "carbon tube",
    "bbox_mm": [
-    4.0,
-    460.0,
-    4.0
+    10.0,
+    580.0,
+    10.0
    ],
    "centroid_mm": [
     346.0,
-    0.0,
-    0.0
+    -0.0,
+    1.2
    ]
   }
  ]

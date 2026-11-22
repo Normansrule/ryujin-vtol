@@ -3,6 +3,7 @@ SHELL := /bin/bash
 PY    ?= $(if $(wildcard .venv/bin/python3),.venv/bin/python3,python3)
 PORT  ?= 8080
 
+.PHONY: v21-test v21-check
 .PHONY: help setup setup-desktop serve open check test budget v18 v19 web models shots desktop desktop-build publish bundle clean v20
 
 help: ## list the targets
@@ -79,3 +80,9 @@ bundle: ## one-file git bundle of the whole history (for moving the repo without
 
 clean: ## remove caches and build outputs that are not committed
 	rm -rf .cache site/models/raw desktop/src-tauri/target __pycache__ tools/__pycache__ tools/v19/__pycache__
+
+v21-test: ## V21 Ryujin tests (pytest + lupa): water gate, Lua scripts, G7, G14 build-readiness checks
+	$(PY) -m pytest tests/v21 -q
+
+v21-check: ## V21 G14 build-readiness report (fits, joints, struts, heat, harness, mass/CG) -> analysis/v21_g14.json
+	$(PY) tools/v21/g14.py

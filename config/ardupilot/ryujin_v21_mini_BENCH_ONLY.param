@@ -35,6 +35,12 @@ SCR_ENABLE,1
 RC7_OPTION,300
 # --- battery: 4S2P 21700 Li-ion, 4.5 Ah / 45 A class cells (cell class from the V20 sizing; no part chosen) ---
 BATT_MONITOR,4
+# G14: the lift and EDF ESCs come off the star point ahead of the FC board (docs/WIRING.md), so the board shunt
+# (ADC 11) sees only the avionics. Battery current comes from the total-current sensor on the RSSI pad (ADC 14).
+# BATT_AMP_PERVLT / BATT_AMP_OFFSET are NOT set: take them from the sensor's own scaling (UNCONFIRMED) and check
+# against an inline meter (WIRING.md step 8) before trusting battery %, Q_M_BAT_CURR_MAX or the water gate.
+BATT_VOLT_PIN,10
+BATT_CURR_PIN,14
 BATT_CAPACITY,9000
 BATT_ARM_VOLT,14.8
 BATT_LOW_VOLT,13.2
@@ -115,3 +121,5 @@ BATT_FS_LOW_ACT,1
 BATT_FS_CRT_ACT,4
 # UNCONFIRMED and deliberately NOT set: Q_M_SLEW_UP_TIME / Q_M_SLEW_DN_TIME (slowing the lift motors also slows the
 # attitude loop's own corrections), INS_HNTCH_* (needs a measured FFT of this airframe first, G7 W5 log).
+# --- second load, after the scripts have run once (G14) ---
+# The leak sensor goes on ADC 15 only (ADC 14 now carries the current sensor):  RYW_LEAK_ANA,15

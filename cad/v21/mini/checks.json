@@ -47,8 +47,8 @@
   "belly": true,
   "float_R": true,
   "float_L": true,
-  "float_strut_R": true,
-  "float_strut_L": true,
+  "spar_saddle_R": true,
+  "spar_saddle_L": true,
   "skid_shoe": true,
   "duct_pod_front_R": true,
   "duct_pod_front_L": true,
@@ -74,7 +74,7 @@
   "servo_ruddervator_L": true,
   "spar_main_6mm_R": true,
   "spar_main_6mm_L": true,
-  "spar_centre_4mm": true
+  "spar_centre_10mm": true
  },
  "P1S": {
   "bay_door_R": {
@@ -312,15 +312,15 @@
    "footprint_mm": 59.9,
    "height_mm": 200.0
   },
-  "float_strut_R": {
+  "spar_saddle_R": {
    "fits": true,
-   "footprint_mm": 8.9,
-   "height_mm": 16.0
+   "footprint_mm": 14.0,
+   "height_mm": 15.0
   },
-  "float_strut_L": {
+  "spar_saddle_L": {
    "fits": true,
-   "footprint_mm": 8.9,
-   "height_mm": 16.0
+   "footprint_mm": 14.0,
+   "height_mm": 15.0
   },
   "skid_shoe_p1": {
    "fits": true,
@@ -354,7 +354,7 @@
   },
   "nose_hatch": {
    "fits": true,
-   "footprint_mm": 49.2,
+   "footprint_mm": 49.4,
    "height_mm": 154.5
   },
   "stand_base": {

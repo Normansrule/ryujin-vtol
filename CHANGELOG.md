@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased (branch v21-g14-build-readiness)
+
+V21 G15: the geometry fixes for the G14 FAILs (ESTIMATE; nothing printed or tested). G14 now reports 0 FAIL, 13 FLAG,
+16 PASS. See docs/V21_G15_FIXES.md.
+
+- Float struts: two 4 mm carbon rods per float (x 262 / 346 mm) in epoxied sockets, replacing the 9 mm printed post.
+- The centre spar is the one-piece primary spar, a 10x9 mm carbon tube from tip to tip, raised 1.2 mm to clear the
+  intake ducts. Two printed saddle blocks hold the body on it and act as the breakaway fuse (window 116-183 N per
+  saddle). The main-spar halves stay as pitch and torsion pins. Tube availability UNCONFIRMED.
+- ESCs moved into the belly onto a 0.5 mm aluminium heat patch (58 cm2): 4-in-1 73 degC (was 115 degC).
+- Duct bore +0.20 mm on radius (pod liner slip fit). Bay-door servo moved into the drop module.
+- Mini 1,999.3 g, lift T/W 1.901. CAD checks PASS (79 parts). Mass ledger and weigh-in sheet regenerated.
+
+V21 G14: build-readiness hand checks of the assembled mini (ESTIMATE; nothing printed or tested). No geometry change.
+
+- `tools/v21/g14.py`: fits and tolerance stack-ups, wing-root and float-strut loads, breakaway order, sealed-bay and
+  pack heat, port map / timer groups / current sensing / wire gauges, mass ledger with a Monte Carlo CG and T/W.
+  First result 9 FAIL, 13 FLAG, 12 PASS: see docs/V21_G14_BUILD_READINESS.md.
+- `analysis/v21_mass_ledger.json` (G5 mass items with positions) and `config/v21_part_masses.json` (weigh-in sheet).
+- Bench param file: `BATT_CURR_PIN 14`, `BATT_VOLT_PIN 10` (the total-current sensor; the FC shunt sees only the
+  avionics). Scaling left unset (UNCONFIRMED). Leak sensor on ADC 15 only.
+- `tests/v21/` pytest suite (water gate, G6 Lua, G7, G14, data consistency) and a `v21` job in the Checks workflow;
+  `make v21-test`, `make v21-check`.
+
 ## 0.11.0 - 2026-11-15
 
 Renamed: **SKYFORGE Falcon is now Ryujin** (repo `Normansrule/ryujin-vtol`). Names only - no geometry, sizing or

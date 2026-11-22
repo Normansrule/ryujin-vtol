@@ -24,6 +24,23 @@ jobs:
           python3 tools/aero_vlm.py --selftest
       - name: Web calculator matches the Python budget
         run: node --test tests/*.mjs
+  v21:
+    # V21 Ryujin: water gate, G6 Lua scripts (real Lua 5.4 via lupa), G7 gate logic and log reader, G14 build-readiness
+    # hand checks, cross-file consistency. Standard library + pytest + lupa only (no CAD stack).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest lupa
+      - name: V21 tests
+        run: python3 -m pytest tests/v21 -q
+      - name: Self-tests and the G14 report (FAILs here are design findings, not CI failures)
+        run: |
+          python3 tools/v21/water.py --selftest
+          python3 tools/v21/g7.py --selftest
+          python3 tools/v21/g14.py --selftest
+          python3 tools/v21/g14.py
   firmware:
     runs-on: ubuntu-latest
     steps:

@@ -430,10 +430,16 @@ def build_oml(main_x: float):
 # ---------------------------------------------------------------------------------------------------
 # scale-specific insides
 # the main spar is two halves that plug into a printed carry-through ring around the thrust tube
+# The centre spar is one piece through the body. V21 G15 makes it the primary bending spar (g5 sets the three values
+# below: 8 mm tube to y 2.90); the main-spar halves stay as the aft pitch/torsion pins in loose sockets.
+CENTRE_SPAR = {"name": "spar_centre_4mm", "r": 0.02, "y": 2.30}
+
+
 def spars_mini():
+    c = CENTRE_SPAR
     return [("spar_main_6mm_R", [SPAR_MAIN_X, 0.52, 0], [SPAR_MAIN_X, SPAR_MAIN_Y, 0], 0.03),
             ("spar_main_6mm_L", [SPAR_MAIN_X, -0.52, 0], [SPAR_MAIN_X, -SPAR_MAIN_Y, 0], 0.03),
-            ("spar_centre_4mm", [SPAR_CENTRE_X, -2.30, 0], [SPAR_CENTRE_X, 2.30, 0], 0.02)]
+            (c["name"], [SPAR_CENTRE_X, -c["y"], c.get("z", 0.0)], [SPAR_CENTRE_X, c["y"], c.get("z", 0.0)], c["r"])]
 SPAR_MAIN_Y = 4.40          # the main spar halves reach to here (the tip section is too thin beyond)
 PACK_CHECK: dict = {}       # filled by inside_parts (full scale): where the battery really ended up
 PACK_KG_PER_M3 = 2000.0     # battery pack density (cylindrical-cell modules with structure and cooling, about 2 kg/L)
@@ -651,7 +657,8 @@ def build(scale_key: str, sizing: dict, out_root: Path | None = None, export: bo
     if scale_key == "mini":
         cutters = [cyl([SPAR_MAIN_X, 0.40, 0], [SPAR_MAIN_X, SPAR_MAIN_Y + 0.02, 0], 0.033, 24),
                    cyl([SPAR_MAIN_X, -0.40, 0], [SPAR_MAIN_X, -SPAR_MAIN_Y - 0.02, 0], 0.033, 24),
-                   cyl([SPAR_CENTRE_X, -2.35, 0], [SPAR_CENTRE_X, 2.35, 0], 0.023, 24)]
+                   cyl([SPAR_CENTRE_X, -CENTRE_SPAR["y"] - 0.05, CENTRE_SPAR.get("z", 0.0)],
+                       [SPAR_CENTRE_X, CENTRE_SPAR["y"] + 0.05, CENTRE_SPAR.get("z", 0.0)], CENTRE_SPAR["r"] + 0.003, 24)]
         new = []
         for n, m, layer, note in parts:
             if n.startswith(("wing_", "fuselage")):

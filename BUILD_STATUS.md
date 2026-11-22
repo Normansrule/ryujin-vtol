@@ -40,6 +40,22 @@ measurements replace the model assumptions V19 rests on.
   fits the nose bay; turbine out in a low hover (105 % of hover power from the
   battery); yaw after a rotor failure; a rotor failure mid-transition.
 
+## V21 Ryujin (amphibious mini)
+
+- **Mini (1:10):** EXPERIMENTAL. G4-G13 are on branch v21-design: sizing, CAD and the print set, controls, the G7 test
+  procedures and the digital twin. Model mass 1,994 g, lift T/W 1.91, static margin 7.3 %, reserve buoyancy 368 %
+  (all ESTIMATE). Hardware untested, not waterproof, not flight-ready.
+- **G14 build readiness** ([docs/V21_G14_BUILD_READINESS.md](docs/V21_G14_BUILD_READINESS.md)): 9 FAIL, 13 FLAG,
+  12 PASS on the as-drawn assembly. Each FAIL needs a geometry change before printing: the float struts (one 9 mm post
+  each), the wing root (main-spar halves in 13 mm printed sockets; a water touchdown sets the load), a breakaway that
+  the spars pre-empt, ESCs sealed in with no way to shed heat, and a line-to-line fan-pod fit. Each has a proposed fix
+  that the tool checks. Water touchdowns at 0.5 m/s or less until the drop test.
+- **G15 geometry fixes** ([docs/V21_G15_FIXES.md](docs/V21_G15_FIXES.md)): the five fixes are in the CAD. G14 now
+  reports 0 FAIL, 13 FLAG, 16 PASS. Two carbon struts per float, a one-piece 10x9 mm primary spar on breakaway
+  saddle blocks, the ESCs on a belly heat patch, a slip-fit pod liner, and the door servo in the drop module. Mini
+  1,999 g, lift T/W 1.90 (1.3 g of margin). The 13 FLAGs stand, and every number is ESTIMATE until it is weighed and
+  tested.
+
 ## Deliverables
 
 | Item | Label | Basis |

@@ -89,6 +89,38 @@ def scarf_cutter(dx: float, dy: float):
     y0, y1 = (dy, dy + r + 0.01) if dy > 0 else (dy - r - 0.01, dy)
     return inter(box(dx - r - 0.01, dx + r + 0.01, y0, y1, -1.0, z_exit + EXIT_SCARF),
                  cyl([dx, dy, -1.0], [dx, dy, 0.0], r, 128))
+# --- G15 (Alek, 2026-11-22: "all five fixes as proposed" after the G14 build-readiness checks) ------------------------
+# 1. pod bore opened a further 0.2 mm (mini) on radius: a slip fit instead of line-to-line
+POD_CLEAR = 0.002
+# 2. two 4 mm carbon struts per float (forward 18 mm behind the wing's leading edge, aft on the centre spar), in
+#    epoxied sockets 15 mm deep in the float and the wing; replaces the one 9 mm printed post
+STRUT_XS = (2.62, 3.46)
+STRUT_ROD_R = 0.02
+STRUT_SOCKET_R = 0.0215
+STRUT_EMBED = 0.15
+STRUT_EMBED_ACTUAL = {}          # wing-side socket depth per strut (F, A), set by hull_oml
+STRUT_KG_G15 = 0.004             # per float: two rods (about 0.9 g each) + bosses and epoxy (ESTIMATE)
+# 3. the centre spar becomes the one-piece primary bending spar (a one-piece main spar at x 540 mm cannot clear the
+#    thrust tube inside the wing's depth): 10 x 9 mm carbon tube to y +/-290 mm, over the aft float strut. It sits in
+#    two replaceable printed saddle blocks at the body sides (the breakaway fuse, rated in tools/v21/g14.py); the
+#    main-spar halves stay as aft pitch/torsion pins in their loose sockets.
+CENTRE_SPAR_G15 = {"name": "spar_centre_10mm", "r": 0.05, "y": 2.90, "z": 0.012}   # raised 1.2 mm: clears the EDF intake ducts
+SPAR_OD_ID_MM = (10.0, 9.0)         # 0.5 mm wall. An 8 x 7 tube left no fuse window in g14 (flight ultimate = 80 % of the
+                                    # spar); 10 x 9 is 62 % stronger for 2.8 g more. Tube availability UNCONFIRMED
+SADDLE = {"dx": 0.07, "y0": 0.40, "y1": 0.52, "dz": 0.075}    # each saddle block (full-scale half sizes / y span)
+SADDLE_KG = 0.002                # each, solid PETG: 1.9 g at 1.27 g/cm3 (ESTIMATE)
+SPAR_STRUT_GAP = 0.005           # the aft strut socket stops 0.5 mm (mini) under the spar tube
+# 4. both ESCs move down into the belly, on a folded aluminium heat patch bonded into the two V faces of the hull
+#    bottom beside the skid shoe (x 210-285 mm, 0.5 mm sheet): air-cooled in flight, water-cooled on the water
+ESC4_POS = (2.71, -0.55)         # 4-in-1 centre x, z (was 2.98, -0.19)
+EDF_ESC_POS = (2.22, -0.55)      # EDF ESC centre x, z (was 2.50, -0.22)
+PATCH_X = (2.10, 2.85)
+PATCH_Y = (0.08, 0.33)           # on each V face, outboard of the 7 mm skid shoe
+PATCH_T_MM = 0.5
+PATCH_KG = 0.008                 # two faces + the flat bridge the ESCs sit on + thermal pads (ESTIMATE)
+# 5. the bay-door servo belongs to the drop module (S9 drives one function at a time): not in the base aircraft
+DOOR_SERVO_PREFIX = "servo x1 payload-bay doors"
+
 CELL_D, CELL_L = 0.217, 0.705          # 21700 cell with wrap (mini 21.7 x 70.5 mm)
 PACK_CLEAR = 0.025                     # cell to outer skin (mini 2.5 mm: 1.2 mm wall + 1.3 mm foam pad)
 WING_BOLTS = [(3.10, 0.66), (4.90, 0.66)]   # (x, |y|): clear of the front duct (x 2.32-2.80 at this y) and the intake
@@ -124,6 +156,8 @@ def apply_shape() -> None:
     P.NOZZLE.update(NOZZLE_V21)
     P.VTAIL.update(VTAIL_V21)
     H.WET_BAY = True
+    GEO.CENTRE_SPAR.update(CENTRE_SPAR_G15)
+    AM.STRUT_KG = STRUT_KG_G15
     S._OML = None                       # the sizing caches the outer mould line: rebuild it with the new shape
 
 
@@ -188,8 +222,14 @@ def g5_mass_items(oml) -> list:
     liner = pod_liner()
     liner_kg = float(liner.area) * s * s * PETG_KG_M2 / 2      # a 1.5 mm wall: half the 2-skin shell estimate
     xc = float(np.mean([x for _n, x, _y in P.duct_centres()]))
+    od, idd = SPAR_OD_ID_MM
+    spar_kg = math.pi / 4 * (od ** 2 - idd ** 2) * 2 * CENTRE_SPAR_G15["y"] * 100 * 1.55e-6
+    old_kg = math.pi / 4 * (4.0 ** 2 - 2.0 ** 2) * 460 * 1.55e-6
     return [("G5 drop-in fan pod liners x4 (PETG, ESTIMATE)", xc, 0.0, 0.0, 4 * liner_kg, "propulsion"),
-            ("G5 nylon M4 wing shear bolts x4 + heat-set inserts (ESTIMATE)", 4.0, 0.0, 0.0, 0.006, "airframe")]
+            ("G5 nylon M4 wing shear bolts x4 + heat-set inserts (ESTIMATE)", 4.0, 0.0, 0.0, 0.006, "airframe"),
+            (f"G15 centre spar {SPAR_OD_ID_MM[0]:.0f}x{SPAR_OD_ID_MM[1]:.0f} mm one-piece (added over the 4 mm tube, ESTIMATE)", GEO.SPAR_CENTRE_X, 0.0, 0.0, spar_kg - old_kg, "airframe"),
+            ("G15 spar saddle blocks x2 (breakaway fuse, PETG, ESTIMATE)", GEO.SPAR_CENTRE_X, 0.0, 0.0, 2 * SADDLE_KG, "airframe"),
+            ("G15 ESC heat patch, 0.5 mm aluminium + pads (ESTIMATE)", sum(PATCH_X) / 2, 0.0, ESC4_POS[1] - 0.05, PATCH_KG, "systems")]
 
 
 def pod_liner():
@@ -211,6 +251,21 @@ def size_and_float() -> dict:
     S._OML = None
     oml = S.oml()
     g4.set_layout(BAY_FWD, R["float_x_m"], R["float_r_m"], R["belly_x_m"], ESC_X)
+    _laid = S.mini_components
+
+    def comps_g15(payload_kg=None):         # G15: ESCs down onto the heat patch, door servo into the drop module
+        out = []
+        for it in _laid(payload_kg):
+            n = it[0]
+            if n.startswith(DOOR_SERVO_PREFIX):
+                continue
+            if n.startswith("4-in-1 ESC"):
+                it = (n, ESC4_POS[0], 0.0, ESC4_POS[1]) + tuple(it[4:])
+            elif n.startswith("EDF ESC ("):
+                it = (n, EDF_ESC_POS[0], 0.0, EDF_ESC_POS[1]) + tuple(it[4:])
+            out.append(it)
+        return out
+    S.mini_components = comps_g15
     H.BELLY.update(BELLY_V21)
     H.FLOAT.update(FLOAT_V21)
     import aero as A
@@ -345,17 +400,62 @@ def roll_stability(oml, mass_kg: float, cg_m_mini: list, s: float = 0.1, angles=
 
 
 # --- the build -----------------------------------------------------------------------------------------------------
+def names_hull(parts: list, name: str) -> int:
+    return next(i for i, p in enumerate(parts) if p[0] == name)
+
+
+def heat_patch():
+    """The two V-face plates (full-scale m), PATCH_T_MM (mini) thick, on the belly's inner surface at PATCH_X / PATCH_Y."""
+    import trimesh
+    b = H.BELLY
+    t = PATCH_T_MM / 100
+    plates = []
+    for sg in (1, -1):
+        pts = []
+        for x in PATCH_X:
+            f = min(1.0, (x - b["x0"]) / b["bow_taper"])
+            f = 0.15 + 0.85 * (3 * f * f - 2 * f ** 3)
+            keel = P.fus_at(x)[1] - b["depth"] * f
+            hw = b["half_width"] * f
+            for y in PATCH_Y:
+                z = keel + (b["z_top"] - keel) * y / hw           # the V face
+                pts += [[x, sg * y, z], [x, sg * y, z + t]]
+        plates.append(trimesh.convex.convex_hull(np.array(pts)))
+    return union(*plates)
+
+
 def hull_oml(oml_base, pack: dict) -> list:
     """Hull, skid, pods, drain holes, nose hatch and bolts added to the outer mould line for the print set and model."""
     parts = list(oml_base)
     names = {n: i for i, (n, _m, _l) in enumerate(parts)}
     for n, m in H.hull_parts("vbelly"):
         parts.append((n, m, "skin"))
-    # float struts: one per float, from its top to the wing's lower surface
+    # G15 float struts: two 4 mm carbon rods per float in epoxied sockets (float and wing), replacing one printed post
     for sd, sg in (("R", 1), ("L", -1)):
-        xs = (H.FLOAT["x0"] + H.FLOAT["x1"]) / 2 + 0.55
-        ztop = H.FLOAT["z"] + H.FLOAT["r"] * 0.7
-        parts.append((f"float_strut_{sd}", cyl([xs, sg * FLOAT_Y, ztop], [xs, sg * FLOAT_Y, ztop + FLOAT_GAP + 0.10], 0.045, 20), "skin"))
+        fi, wi = names_hull(parts, f"float_{sd}"), names_hull(parts, f"wing_{sd}")
+        ftop = H.FLOAT["z"] + H.FLOAT["r"]
+        for k, xs in zip("FA", STRUT_XS):
+            zb = wing_bottom_z(oml_base, xs - 0.1, xs + 0.1, FLOAT_Y)
+            top = zb + STRUT_EMBED
+            if abs(xs - GEO.SPAR_CENTRE_X) < CENTRE_SPAR_G15["r"] + STRUT_SOCKET_R:     # under the spar: stop short of it
+                top = min(top, CENTRE_SPAR_G15["z"] - CENTRE_SPAR_G15["r"] - SPAR_STRUT_GAP)
+            STRUT_EMBED_ACTUAL[k] = top - zb
+            p0, p1 = [xs, sg * FLOAT_Y, ftop - STRUT_EMBED], [xs, sg * FLOAT_Y, top]
+            sock = cyl(p0, [xs, sg * FLOAT_Y, p1[2] + 0.005], STRUT_SOCKET_R, 20)
+            for i in (fi, wi):
+                n, m, layer = parts[i]
+                parts[i] = (n, diff(m, sock), layer)
+            parts.append((f"strut_rod_{k}_{sd}", cyl(p0, p1, STRUT_ROD_R, 16), "hardware"))
+    # G15 spar saddle blocks (the breakaway fuse): one each side, inside the body round the centre spar
+    for sd, sg in (("R", 1), ("L", -1)):
+        x, a = GEO.SPAR_CENTRE_X, SADDLE
+        y0, y1 = sorted((sg * a["y0"], sg * a["y1"]))
+        z = CENTRE_SPAR_G15["z"]
+        blk = diff(box(x - a["dx"], x + a["dx"], y0, y1, z - a["dz"], z + a["dz"]),
+                   cyl([x, y0 - 0.01, z], [x, y1 + 0.01, z], CENTRE_SPAR_G15["r"] + 0.003, 32))
+        parts.append((f"spar_saddle_{sd}", blk, "skin"))
+    # G15 heat patch: two 0.5 mm aluminium plates on the inside of the belly's V faces under the ESCs
+    parts.append(("esc_heat_patch", heat_patch(), "hardware"))
     # skid shoe under the belly keel: a replaceable TPU wedge from x 1.6 to 5.4
     b = H.BELLY
     rings = []
@@ -372,8 +472,8 @@ def hull_oml(oml_base, pack: dict) -> list:
         sg = 1 if sd == "R" else -1
         holes = [cyl([x, sg * 0.14, -1.0], [x, sg * 0.14, 0.0], 0.02, 12) for x in np.linspace(P.PAYLOAD_BAY["x0"] + 0.12, P.PAYLOAD_BAY["x1"] - 0.12, 4)]
         parts[i] = (n, diff(m, *holes), layer)
-    # lift ducts: bore opened by the liner wall; one identical drop-in pod liner per fan
-    bore = cyl([0, 0, -1], [0, 0, 1], GEO.R_ID + POD_T, 128)
+    # lift ducts: bore opened by the liner wall + the G15 slip clearance; one identical drop-in pod liner per fan
+    bore = cyl([0, 0, -1], [0, 0, 1], GEO.R_ID + POD_T + POD_CLEAR, 128)
     liner = pod_liner()
     for dn, dx, dy in P.duct_centres():
         i = names[f"duct_{dn}"]
@@ -422,8 +522,13 @@ def inside_v21(pack: dict, esc_x: float):
                                 "in the nose under a gasketed hatch (fit from tools/v21/g5.py; ESTIMATE until printed)"))
                 continue
             if n == "edf_esc_60a":
-                m = box(esc_x - 0.30, esc_x + 0.29, -0.13, 0.13, -0.27, -0.17)
-                note = "EDF ESC moved 100 mm (mini) forward of V20, between the intake ducts"
+                x, z = EDF_ESC_POS
+                m = box(x - 0.29, x + 0.29, -0.13, 0.13, z - 0.05, z + 0.05)
+                note = "EDF ESC down in the belly on the G15 aluminium heat patch (thermal pad)"
+            if n == "esc_4in1":
+                x, z = ESC4_POS
+                m = box(x - 0.18, x + 0.18, -0.18, 0.18, z - 0.05, z + 0.05)
+                note = "4-in-1 ESC down in the belly on the G15 aluminium heat patch (thermal pad), ahead of the payload bay"
             if n == "thrust_tube":
                 a = [P.CRUISE_FAN_X + 0.37, 0, P.CRUISE_FAN_Z]
                 k = [TUBE_KINK[0], 0, TUBE_KINK[1]]
@@ -473,9 +578,20 @@ def main(argv) -> int:
         print("  tries:", pack["tried"])
     out = {"basis": "ESTIMATE: V21 G5 shape (tools/v21/g5.py) on the G4 layout; nothing printed, floated or flown",
            "sizing": {k: v for k, v in c.items() if k not in ("groups_g",)},
-           "pack": {k: v for k, v in pack.items() if k != "mesh"}}
+           "pack": {k: v for k, v in pack.items() if k != "mesh"},
+           "g15": {"pod_clear_mm_radius": POD_CLEAR * 100, "strut_x_mm": [x * 100 for x in STRUT_XS],
+                   "strut_rod_d_mm": STRUT_ROD_R * 200, "strut_embed_mm": STRUT_EMBED * 100,
+                   "strut_embed_wing_mm": {},
+                   "primary_spar": {"name": CENTRE_SPAR_G15["name"], "od_id_mm": SPAR_OD_ID_MM,
+                                    "x_mm": GEO.SPAR_CENTRE_X * 100, "half_span_mm": CENTRE_SPAR_G15["y"] * 100},
+                   "saddle_mm": {"x_len": SADDLE["dx"] * 200, "y": [SADDLE["y0"] * 100, SADDLE["y1"] * 100], "z_len": SADDLE["dz"] * 200},
+                   "esc_patch": {"x_mm": [x * 100 for x in PATCH_X], "y_mm": [y * 100 for y in PATCH_Y], "t_mm": PATCH_T_MM,
+                                 "area_cm2": float(heat_patch().area) / 2 * 100},
+                   "esc_positions_mm": {"esc_4in1": [ESC4_POS[0] * 100, ESC4_POS[1] * 100], "edf_esc": [EDF_ESC_POS[0] * 100, EDF_ESC_POS[1] * 100]},
+                   "door_servo": "in the drop module, not the base aircraft"}}
     if "--no-build" not in argv:
         r = build(c, pack)
+        out["g15"]["strut_embed_wing_mm"] = {k: v * 100 for k, v in STRUT_EMBED_ACTUAL.items()}   # set while building
         ch = r["checks"]
         out["checks"] = ch
         out["parts"] = r["parts"]
