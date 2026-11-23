@@ -1,0 +1,192 @@
+{
+ "basis": "ESTIMATE: V21 G18 hatch seal and wing-bolt hand checks; nothing printed",
+ "findings": [
+  {
+   "area": "hatch",
+   "item": "seal squeeze (radial cord on a bonded coaming)",
+   "status": "PASS",
+   "value": "4 mm cord, gland 2.95 mm deep x 6.1 mm wide: 17.9-37.2 % worst case (window 15-40 %), fill 84 % max",
+   "basis": "Gland depth varies -0.375/+0.250 mm (two printed walls in plan + 0.1 mm straightness each), cord +/-0.1 mm. No clamp force or flange warp in the stack. Face seal, same cords and window: 3 mm no fit, 3.5 mm no fit, 4 mm no fit, 4.5 mm no fit.",
+   "action": "Print a 60 mm straight coupon of coaming + skirt; measure the squeeze with the cord fitted and feel the insertion force; W3 leak test is the proof."
+  },
+  {
+   "area": "hatch",
+   "item": "vertical lid end faces",
+   "status": "PASS",
+   "value": "721 mm2 of vertical end face (CAD) lies outside the seal loop",
+   "basis": "The seal loop runs in one horizontal band 8.1 mm tall under the 24 mm cut; the skirt's end bars close the lid's two vertical ends as bulkheads.",
+   "action": ""
+  },
+  {
+   "area": "hatch",
+   "item": "seal in the CAD: mass and pack room",
+   "status": "FLAG",
+   "value": "+21.8 g (lift T/W 1.881 -> 1.861); the pack needs 8.0 mm to the skin in the seal band, G5 leaves 2.5 mm",
+   "basis": "Seal outline from the CAD cut face: 424 mm round, 154 x 70 mm. Coaming 1.6 mm + skirt 3.85 mm, solid PETG; the cord is already in the G5 20 g seal item.",
+   "action": "Not drawn yet: the G5 pack fit has to keep out of the seal band (the bundles drop) and the mass has to be found first, or the 1.9 lift T/W gate is accepted lower. Alek's call."
+  },
+  {
+   "area": "fits",
+   "item": "nylon M4 wing bolts: coarse holes, transfer-drilled",
+   "status": "PASS",
+   "value": "0.25 mm worst / 0.13 mm RSS against 0.30 mm radial allowance (G14 medium holes on the glued pattern: 0.30 mm against 0.60 mm)",
+   "basis": "Since G15 the saddles are the fuse and the bolts only retain, so ISO 273 coarse 4.8 mm holes cost nothing. Inserts first, then the wing is marked from them, so the glued-piece error drops out.",
+   "action": "Bed the spars first. Transfer screws in the inserts, press the wing on, punch, 2 mm pilot on a drill press, open to 4.8 mm, nylon washer under each head."
+  }
+ ],
+ "data": {
+  "outline": {
+   "z_mm": 24.0,
+   "perimeter_mm": 423.9301768865151,
+   "area_mm2": 9436.215635707122,
+   "length_mm": 154.49999237060547,
+   "width_mm": 69.81203079223633,
+   "x_mm": [
+    40.40235137939453,
+    194.90234375
+   ],
+   "vertical_end_face_mm2": 721.4264509043194,
+   "height_mm": 11.799530029296875
+  },
+  "seal": {
+   "gland_range_mm": [
+    0.375,
+    0.25
+   ],
+   "rows": [
+    {
+     "cord_mm": 3.0,
+     "depth_mm": 2.22,
+     "squeeze": [
+      0.14827586206896542,
+      0.4048387096774193
+     ],
+     "margin": -0.004838709677419284,
+     "ok": false
+    },
+    {
+     "cord_mm": 3.5,
+     "depth_mm": 2.59,
+     "squeeze": [
+      0.1647058823529412,
+      0.3847222222222223
+     ],
+     "margin": 0.014705882352941207,
+     "ok": true
+    },
+    {
+     "cord_mm": 4.0,
+     "depth_mm": 2.95,
+     "squeeze": [
+      0.17948717948717943,
+      0.371951219512195
+     ],
+     "margin": 0.028048780487805014,
+     "ok": true
+    },
+    {
+     "cord_mm": 4.5,
+     "depth_mm": 3.32,
+     "squeeze": [
+      0.18863636363636374,
+      0.35978260869565215
+     ],
+     "margin": 0.038636363636363746,
+     "ok": true
+    }
+   ],
+   "face_seal_rows": [
+    {
+     "cord_mm": 3.0,
+     "depth_mm": 2.15,
+     "squeeze": [
+      0.051724137931034454,
+      0.5000000000000001
+     ],
+     "margin": -0.10000000000000009,
+     "ok": false
+    },
+    {
+     "cord_mm": 3.5,
+     "depth_mm": 2.52,
+     "squeeze": [
+      0.08235294117647053,
+      0.4666666666666667
+     ],
+     "margin": -0.06764705882352946,
+     "ok": false
+    },
+    {
+     "cord_mm": 4.0,
+     "depth_mm": 2.88,
+     "squeeze": [
+      0.10769230769230767,
+      0.44390243902439025
+     ],
+     "margin": -0.04390243902439023,
+     "ok": false
+    },
+    {
+     "cord_mm": 4.5,
+     "depth_mm": 3.25,
+     "squeeze": [
+      0.12500000000000006,
+      0.42391304347826086
+     ],
+     "margin": -0.02499999999999994,
+     "ok": false
+    }
+   ],
+   "pick": {
+    "cord_mm": 4.0,
+    "depth_mm": 2.95,
+    "squeeze": [
+     0.17948717948717943,
+     0.371951219512195
+    ],
+    "margin": 0.028048780487805014,
+    "ok": true
+   },
+   "groove_width_mm": 6.1,
+   "groove_depth_mm": 2.6500000000000004,
+   "skirt_t_mm": 3.8500000000000005,
+   "band_mm": 8.1,
+   "fill_max": 0.8405247892224164,
+   "radial_build_from_skin_mm": 6.95,
+   "pack_clear_needed_mm": 7.95,
+   "pack_clear_g5_mm": 2.5,
+   "mass_g": {
+    "coaming": 8.700403806277327,
+    "skirt": 8.08663769618103,
+    "latches": 5.0,
+    "cord (in the G5 20 g seal item)": 6.126353274971807
+   },
+   "added_g": 21.787041502458358,
+   "tw_after": 1.8613160806416702,
+   "tw_now": 1.8813938057252764
+  },
+  "wing_bolts": {
+   "hole_mm": 4.8,
+   "clearance": {
+    "nominal": 0.7999999999999998,
+    "min": 0.5999999999999996,
+    "max": 0.9999999999999996
+   },
+   "allowance_radial_mm": 0.2999999999999998,
+   "transfer_terms_mm": {
+    "transfer-screw point off the insert axis": 0.05,
+    "centre punch on the mark": 0.05,
+    "2 mm pilot drilled on a drill press": 0.05,
+    "wing reseat on the bedded spars": 0.1
+   },
+   "transfer_worst_mm": 0.25,
+   "transfer_rss_mm": 0.13228756555322954,
+   "margin_mm": 0.04999999999999982,
+   "g14_medium_hole_glued": {
+    "clearance_min": 0.2999999999999998,
+    "positional_mm": 0.6
+   },
+   "ok": true
+  }
+ }
+}

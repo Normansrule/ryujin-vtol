@@ -38,7 +38,8 @@ def test_g6_lua_tests():
 
 def test_g5_gates_all_pass_as_estimates():
     s = json.loads((ROOT / "analysis" / "v21_g5.json").read_text())
-    assert all(ok for _v, ok in s["sizing"]["gates"].values())
+    failed = [k for k, (_v, ok) in s["sizing"]["gates"].items() if not ok]
+    assert failed == ["lift T/W >= 1.9"], failed      # G19: the corrected mass fails the T/W gate (reported)
     assert all(s["checks"]["watertight"].values())
     assert all(v["fits"] for v in s["checks"]["P1S"].values())
 

@@ -7,7 +7,7 @@ CAD and the sizing until the aircraft is weighed, hung and flown. BENCH ONLY: no
 
 | Item | Value |
 |---|---|
-| All-up mass (model) | 1999 g |
+| All-up mass (model) | 2020 g |
 | CG target | **346 mm behind the nose tip**, on the centreline: the line of the aft float struts and the primary spar |
 | CG tolerance | ±3 mm (the lift fans' centre; outside it the hover trim runs out) |
 | Neutral point (louvres shut) | 395 mm, static margin 7.3 % |
@@ -22,7 +22,7 @@ inboard of the aft struts: it should balance level.
 3. The loops bear on the top skin about 26 mm above the CG, so the aircraft hangs **level** when the CG is on
    target. Nose down means the CG is forward; nose up means it is aft.
 4. Read the angle with a phone inclinometer on the canopy, or run `python3 tools/v21/g17.py --tilt <degrees>`.
-5. Move the pack about 3.4 mm for each 1 mm of CG offset, then hang it again.
+5. Move the pack about 3.5 mm for each 1 mm of CG offset, then hang it again.
 
 | Nose-down tilt | CG forward by (ESTIMATE) | Move the pack aft by |
 |---|---|---|
@@ -44,17 +44,17 @@ The 3 mm gate is about 7 deg of tilt. The hang height comes from the CAD
 | Low / critical voltage | 13.2 V / 12.4 V |
 | Current sensor | BATT_CURR_PIN 14, BATT_VOLT_PIN 10; scale from `g16.py --calibrate` |
 | Lift motor current cap | Q_M_BAT_CURR_MAX 76 A; the EDF gives way first at RYC_AMAX 70 A |
-| Hover / cruise endurance (model) | 17.7 min / 24.2 min |
-| Payload, most (model) | 261 g, at the CG |
+| Hover / cruise endurance (model) | 17.4 min / 23.9 min |
+| Payload, most (model) | 241 g, at the CG |
 
 ## Speeds and limits
 
 | Item | Value |
 |---|---|
-| Stall (trimmed, model) | 10.5 m/s |
-| AIRSPEED_MIN / CRUISE / MAX | 15 / 17 / 22 m/s |
+| Stall (trimmed, model) | 10.6 m/s |
+| AIRSPEED_MIN / CRUISE / MAX | 15 / 18 / 22 m/s |
 | Q_ASSIST_SPEED | 13 m/s |
-| Transition to AIRSPEED_MIN | about 6.2 s with the current share (Q_TRANS_FAIL 15 s) |
+| Transition to AIRSPEED_MIN | about 6.3 s with the current share (Q_TRANS_FAIL 15 s) |
 | Water touchdown | <= 0.5 m/s sink rate (the primary spar and the saddle fuse are sized for it) |
 
 ## Param load order

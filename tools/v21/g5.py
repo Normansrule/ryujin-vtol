@@ -62,7 +62,7 @@ NOZZLE_V21 = {"r0": 0.30, "z": 0.03, "b0": 0.30 * NOZZLE_SZ}
 TUBE_KINK = (8.30, -0.04)              # thrust tube: V20 line to here (clear of the spine servos), then into the oval
 FLOAT_Y = 2.75                         # between the front duct (outer lip y 2.28) and the rear duct (x >= 3.52)
 FLOAT_GAP = 0.06                       # float top below the wing's lower surface (the strut length)
-POD_T = 0.015                          # drop-in pod liner wall (mini 1.5 mm)
+POD_T = 0.008                          # drop-in pod liner wall (mini 0.8 mm, two perimeters; G19, was 1.5 mm)
 # G10 option B (Alek, 2026-11-18): the outboard half of every lift-fan exit is cut up by 5 mm (mini), a scarf, so the
 # rim that meets the water first in a heel sits higher. Same scarf on all four pods (one pod design; the left ones are
 # the right ones turned 180 deg). The exit vanes move up by the same amount. ESTIMATE: its thrust cost is measured on
@@ -125,6 +125,7 @@ CELL_D, CELL_L = 0.217, 0.705          # 21700 cell with wrap (mini 21.7 x 70.5 
 PACK_CLEAR = 0.025                     # cell to outer skin (mini 2.5 mm: 1.2 mm wall + 1.3 mm foam pad)
 WING_BOLTS = [(3.10, 0.66), (4.90, 0.66)]   # (x, |y|): clear of the front duct (x 2.32-2.80 at this y) and the intake
 PETG_KG_M2 = AM.PETG_SHELL_KG_M2
+PETG_SOLID_KG_M3 = 1270.0
 
 
 NOSE_STRETCH = 0.50                    # full-scale m inserted ahead of the 1.05 m station (mini 50 mm): room for the pack (40 mm was enough before the V-tail grew)
@@ -220,7 +221,7 @@ def g5_mass_items(oml) -> list:
     """Extra V21 hardware (mini kg) for the sizing: pod liners, drain holes are free, wing bolts."""
     s = 0.1
     liner = pod_liner()
-    liner_kg = float(liner.area) * s * s * PETG_KG_M2 / 2      # a 1.5 mm wall: half the 2-skin shell estimate
+    liner_kg = abs(float(liner.volume)) * s ** 3 * PETG_SOLID_KG_M3   # G19: a 0.8 mm wall prints solid (was counted as a skin)
     xc = float(np.mean([x for _n, x, _y in P.duct_centres()]))
     od, idd = SPAR_OD_ID_MM
     spar_kg = math.pi / 4 * (od ** 2 - idd ** 2) * 2 * CENTRE_SPAR_G15["y"] * 100 * 1.55e-6

@@ -2,6 +2,28 @@
 
 ## Unreleased (branch v21-g14-build-readiness)
 
+V21 G19: the mass ledger now matches the CAD for the thin printed parts (ESTIMATE). The mini is 2,019.8 g and lift
+T/W 1.881: **the 1.9 gate now FAILS** (G5 sizing, and G14 P(T/W >= 1.9) = 44 %). G14 1 FAIL, 11 FLAG, 18 PASS.
+See docs/V21_G19_MASS.md.
+
+- The louvre and vane slats and the fan-pod liners print solid, but were counted at the skin areal density. They
+  are now counted at their drawn volume (slats LW-ASA, liners PETG).
+- Thinned to two 0.4 mm perimeters: slats 1.2 -> 0.8 mm, pod liner wall 1.5 -> 0.8 mm. Without the thinning the
+  correction would have been about +96 g; with it, +20.5 g. Slat flutter and liner roundness are a new FLAG.
+- Four tests that asserted the T/W gate passes now assert that it is the only FAIL.
+
+V21 G18: the nose-hatch seal and the wing-bolt holes (ESTIMATE; nothing printed). G14 now 0 FAIL, 11 FLAG, 18 PASS;
+G18 0 FAIL, 1 FLAG, 3 PASS. See docs/V21_G18_HATCH_BOLTS.md.
+
+- `tools/v21/g18.py`: the hatch seal outline is measured from the CAD cut face (424 mm round). A face seal cannot
+  hold the 15-40 % squeeze window with any cord tried; a radial 4 mm cord on a bonded coaming does (18-37 % worst
+  case) and puts the lid's vertical end faces outside the seal. Drawing it costs about 22 g (lift T/W 1.880) and
+  8 mm of pack room, so the hatch FLAG stays until Alek decides.
+- Wing bolts: ISO 273 coarse 4.8 mm holes (the bolts only retain since G15), transfer-drilled from the inserts:
+  0.25 mm worst against 0.30 mm. The G14 FLAG is now a PASS.
+- Correction: the T/W margin at 1,999.3 g is 0.7 g, not the 1.3 g stated in G15.
+- 10 new tests (83 + 1 expected fail); CI and `make v21-check` run g18.
+
 V21 G17: a reference aircraft and the setup sheet (ESTIMATE). G17 0 FAIL, 0 FLAG, 3 PASS. See
 docs/V21_G17_REFERENCE.md.
 

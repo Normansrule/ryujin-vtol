@@ -90,7 +90,8 @@ def test_sortie_pack_heat_rises_with_dcir(res):
 def test_tube_options(res):
     rows = {r["tube_mm"]: r for r in res["data"]["tubes"]}
     assert not rows["8x7"]["fuse_ok"]              # the G15 finding: no window at 8 x 7
-    assert rows["10x9"]["fuse_ok"] and rows["10x9"]["tw_ok"]
+    assert rows["10x9"]["fuse_ok"] and rows["9x8"]["fuse_ok"]
+    assert rows["8x7"]["tw"] > rows["9x8"]["tw"] > rows["10x9"]["tw"] > rows["10x8"]["tw"]   # lighter tube, higher T/W
     assert rows["10x8"]["mass_delta_g"] > 10 and not rows["10x8"]["tw_ok"]
 
 

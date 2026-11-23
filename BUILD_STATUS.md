@@ -61,6 +61,13 @@ measurements replace the model assumptions V19 rests on.
 - **G17 reference + setup sheet** ([docs/V21_G17_REFERENCE.md](docs/V21_G17_REFERENCE.md),
   [docs/V21_SETUP_SHEET.md](docs/V21_SETUP_SHEET.md)): benchmarked against the H-King Darkwing delta kit, and a
   generated one-page setup sheet with a jig-free CG check (hang at the aft float struts, the CG line).
+- **G18 hatch seal + wing bolts** ([docs/V21_G18_HATCH_BOLTS.md](docs/V21_G18_HATCH_BOLTS.md)): the wing bolts get
+  coarse holes, transfer-drilled (FLAG closed). The hatch needs a radial seal on a bonded coaming; it passes the
+  squeeze window but costs about 22 g and pack room, so it is not drawn yet (FLAG stays). G14 now 0 FAIL, 11 FLAG,
+  18 PASS. The T/W margin is 0.7 g (G15 said 1.3 g).
+- **G19 mass correction** ([docs/V21_G19_MASS.md](docs/V21_G19_MASS.md)): the louvres, vanes and pod liners are now
+  counted at their printed volume and thinned to 0.8 mm. The mini is 2,020 g and **lift T/W 1.881 FAILS the 1.9
+  gate**. G14 1 FAIL, 11 FLAG, 18 PASS. About 22 g (plus 22 g for the hatch seal) must be found next.
 
 ## Deliverables
 

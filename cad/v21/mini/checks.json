@@ -239,12 +239,12 @@
   },
   "louvres_front_R": {
    "fits": true,
-   "footprint_mm": 109.8,
+   "footprint_mm": 109.6,
    "height_mm": 154.6
   },
   "vanes_front_R": {
    "fits": true,
-   "footprint_mm": 109.9,
+   "footprint_mm": 109.6,
    "height_mm": 154.6
   },
   "duct_front_L": {
@@ -254,12 +254,12 @@
   },
   "louvres_front_L": {
    "fits": true,
-   "footprint_mm": 109.8,
+   "footprint_mm": 109.6,
    "height_mm": 154.6
   },
   "vanes_front_L": {
    "fits": true,
-   "footprint_mm": 109.9,
+   "footprint_mm": 109.6,
    "height_mm": 154.6
   },
   "duct_rear_R": {
@@ -269,12 +269,12 @@
   },
   "louvres_rear_R": {
    "fits": true,
-   "footprint_mm": 110.1,
+   "footprint_mm": 109.9,
    "height_mm": 154.6
   },
   "vanes_rear_R": {
    "fits": true,
-   "footprint_mm": 110.1,
+   "footprint_mm": 109.9,
    "height_mm": 154.6
   },
   "duct_rear_L": {
@@ -284,12 +284,12 @@
   },
   "louvres_rear_L": {
    "fits": true,
-   "footprint_mm": 110.1,
+   "footprint_mm": 109.9,
    "height_mm": 154.6
   },
   "vanes_rear_L": {
    "fits": true,
-   "footprint_mm": 110.1,
+   "footprint_mm": 109.9,
    "height_mm": 154.6
   },
   "belly_p1": {
@@ -334,23 +334,23 @@
   },
   "duct_pod_front_R": {
    "fits": true,
-   "footprint_mm": 130.1,
-   "height_mm": 160.0
+   "footprint_mm": 129.1,
+   "height_mm": 158.6
   },
   "duct_pod_front_L": {
    "fits": true,
-   "footprint_mm": 130.1,
-   "height_mm": 160.0
+   "footprint_mm": 129.1,
+   "height_mm": 158.6
   },
   "duct_pod_rear_R": {
    "fits": true,
-   "footprint_mm": 130.1,
-   "height_mm": 160.0
+   "footprint_mm": 129.1,
+   "height_mm": 158.6
   },
   "duct_pod_rear_L": {
    "fits": true,
-   "footprint_mm": 130.1,
-   "height_mm": 160.0
+   "footprint_mm": 129.1,
+   "height_mm": 158.6
   },
   "nose_hatch": {
    "fits": true,

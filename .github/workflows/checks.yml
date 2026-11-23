@@ -46,6 +46,8 @@ jobs:
           python3 tools/v21/g17.py --selftest
           python3 tools/v21/g17.py
           git diff --exit-code docs/V21_SETUP_SHEET.md
+          python3 tools/v21/g18.py --selftest
+          python3 tools/v21/g18.py
   firmware:
     runs-on: ubuntu-latest
     steps:

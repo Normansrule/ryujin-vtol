@@ -149,6 +149,10 @@ def duct_ring():
     return revolve(prof, 128)
 
 
+SLAT_T = 0.008     # louvre and exit-vane slat thickness (mini 0.8 mm, two 0.4 mm perimeters; G19, was 1.2 mm)
+SOLID_PARTS = ("louvres_", "vanes_")   # printed solid (thin plates): the sizing counts their volume, not their area
+
+
 def louvres(z0: float, z1: float, n: int = 8, angle_deg: float = 0.0):
     """A louvre cascade across one duct opening (centred at the origin): n flat slats, shown closed as in cruise,
     turned by angle_deg about z (0: slats spanwise, hinged about y). Underneath they are the exit vanes - spanwise, so
@@ -409,8 +413,8 @@ def build_oml(main_x: float):
     ring = duct_ring()
     d2 = P.DUCT_DEPTH / 2
     sw = le_sweep_deg()
-    top = {1: louvres(d2 + 0.0, d2 + 0.012, 9, -sw), -1: louvres(d2 + 0.0, d2 + 0.012, 9, sw)}
-    bot = louvres(-d2 - 0.012, -d2)
+    top = {1: louvres(d2 + 0.0, d2 + SLAT_T, 9, -sw), -1: louvres(d2 + 0.0, d2 + SLAT_T, 9, sw)}
+    bot = louvres(-d2 - SLAT_T, -d2)
     env_R = WING_ENVELOPE
     env_L = mirror_y(env_R)
     for n, dx, dy in P.duct_centres():

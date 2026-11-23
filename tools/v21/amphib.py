@@ -96,6 +96,8 @@ def size_case(prop: str, hull: str, material: str, pack: str, rotor_tmax_kg: flo
     f = MATERIALS[material]["rho"] / BASE_FILAMENT
     for layer in ("skin", "controls", "propulsion"):
         cfg["areal_kg_m2"][layer] = base["areal_kg_m2"][layer] * f
+    cfg["solid_parts"] = GEO.SOLID_PARTS                    # G19: louvre and vane slats print solid
+    cfg["solid_kg_m3"] = MATERIALS[material]["rho"] * 1000
     cfg["battery"]["parallel"] = PACKS[pack]["parallel"]
     cfg["battery"]["kg"] = PACKS[pack]["kg"]
     cfg["rotor_tmax_kg"] = rotor_tmax_kg

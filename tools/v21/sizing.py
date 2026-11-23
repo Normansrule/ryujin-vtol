@@ -243,6 +243,9 @@ def mass_items(scale_key: str, extra: dict, s: float | None = None) -> list:
             continue
         if dens <= 0:
             continue
+        if name.startswith(cfg.get("solid_parts", ())):      # G19: thin plates print solid: volume x density
+            items.append((name, float(m.volume) * s ** 3 * cfg["solid_kg_m3"], tuple(centroid(m)), "airframe" if scale_key == "mini" else "structure"))
+            continue
         a = exposed_area(name, m) * s * s
         if name.startswith(cfg.get("foam_parts", ())):
             dens = cfg["foam_kg_m2"]

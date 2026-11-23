@@ -62,9 +62,9 @@ def clearance(hole_nom: float, shaft_nom: float, hole_dev=HOLE_DEV, shaft_dev=SH
             "max": (hole_nom + hole_dev[1]) - (shaft_nom + shaft_dev[0])}
 
 
-# Lift-fan pod: the duct bore is opened by exactly the liner wall (g5.POD_T), so liner OD = bore = 160.0 mm in CAD.
+# Lift-fan pod: the duct bore is opened by exactly the liner wall (g5.POD_T), so liner OD = bore = 158.6 mm in CAD.
 DUCT_ID_MM = 157.0              # v20params.DUCT_ID (mini)
-POD_T_MM = 1.5                  # g5.POD_T (mini)
+POD_T_MM = 0.8                  # g5.POD_T (mini; G19, was 1.5)
 POD_BORE_OPEN_MM = 0.20         # G14 proposal: open the bore a further 0.20 mm on radius (0.40 mm on diameter)
 PROP_D_MM = 152.4               # 6-inch prop
 TIP_GAP_CAD_MM = 2.1            # G12: measured in the CAD from the blade tip to the pod liner
@@ -75,7 +75,7 @@ TIP_LOSSES = {"liner bore under size (radius)": 0.10, "liner out of round / warp
 
 SPAR_FITS = {"main spar 6 mm tube in 6.6 mm hole": (6.6, 6.0, (-0.05, 0.05)),
              "centre spar 4 mm tube in 4.6 mm hole": (4.6, 4.0, (-0.05, 0.05))}
-M4_CLEAR_HOLE = 4.5             # ISO 273 medium clearance hole for M4
+M4_CLEAR_HOLE = 4.5             # ISO 273 medium clearance hole for M4 (G14; G18 uses coarse 4.8, see g18.py)
 M4_MAJOR = 4.0
 
 # Nose-hatch seal: a round silicone cord in a printed groove, the hatch screwed down. Squeeze window 15-40 % of the cord
@@ -111,7 +111,7 @@ def fits(g15: dict | None = None) -> tuple[list, dict]:
     out.append(finding("fits", "fan pod liner in the duct bore", FAIL if drawn["min"] < 0 else PASS,
                        f"bore opened {open_r:.2f} mm on radius: {drawn['nominal']:+.2f} nominal, {drawn['min']:+.2f} to "
                        f"{drawn['max']:+.2f} mm diametral (G5 line-to-line was {data['pod_in_duct']['line_to_line_g5']['min']:+.2f} worst)",
-                       "G15 opens the duct bore 0.20 mm on radius past the 1.5 mm liner wall: a slip fit that swaps by hand. "
+                       f"G15 opens the duct bore 0.20 mm on radius past the {POD_T_MM} mm liner wall (G19: was 1.5 mm): a slip fit that swaps by hand. "
                        "The liner is located by its flange and the pod connector.",
                        "W0 fit coupon (a 30 mm-tall ring of each) first; W0 pods_interchangeable with all four pods in all four ducts."))
     tg_now, tg_new = tip_gap(0.0), tip_gap(max(0.0, proposed["max"]) / 2)
@@ -122,6 +122,12 @@ def fits(g15: dict | None = None) -> tuple[list, dict]:
                        "Worst case stacks every radial loss plus the liner shifted fully to one side of its bore. The G7 W0 band "
                        "is 1.5-3.0 mm (1.0 mm = fix): the RSS sits in it, the worst case on its edge.",
                        "W0 tip_gap_mm_min with a feeler gauge at 8 positions per pod; shim the liner with tape if one side is under 1.0 mm."))
+    out.append(finding("fits", "0.8 mm slats and pod liner wall (G19)", FLAG,
+                       f"slats 0.8 mm LW-ASA, liner {POD_T_MM} mm PETG, both counted solid at their drawn volume",
+                       "G19 thinned them from 1.2 / 1.5 mm to two 0.4 mm perimeters to claw back mass. A 145 mm slat that thin "
+                       "may flutter or sag, and a thin liner may not hold round out of its bore (UNCONFIRMED).",
+                       "Print one vane set and one liner: weigh both into config/v21_part_masses.json, run the vanes on the stand "
+                       "at full lift power and watch for flutter, check the liner round to 0.2 mm in its bore."))
     data["spars"] = {}
     fits_now = dict(SPAR_FITS)
     if g15.get("primary_spar"):
@@ -135,28 +141,29 @@ def fits(g15: dict | None = None) -> tuple[list, dict]:
                            f"{c['min']:+.2f} to {c['max']:+.2f} mm", "G5 cuts spar holes 0.3 mm over on radius. Tube OD +/-0.05 mm (ESTIMATE).",
                            "Bed the spars in the fuselage sockets with a thin epoxy/microballoon sleeve only after the dry fit, or "
                            "the up-to-0.7 mm slop lets the wing rock under the bolts."))
-    c = clearance(M4_CLEAR_HOLE, M4_MAJOR, shaft_dev=(-0.15, 0.0))
-    pattern = 2 * POS_GLUED
-    data["wing_bolts"] = {"clearance": c, "positional_needed_mm": pattern}
-    out.append(finding("fits", "nylon M4 wing bolts: two-bolt pattern across glued fuselage pieces",
-                       FLAG if c["min"] < pattern else PASS,
-                       f"hole clearance {c['min']:.2f} mm min vs {pattern:.2f} mm positional error to absorb",
-                       "The bolts at x 310 and 490 mm sit in different fuselage pieces joined by glue; each piece can be "
-                       f"+/-{POS_GLUED} mm out (ESTIMATE). A floating-fastener pattern needs clearance >= the positional error.",
-                       "Match-drill: glue the fuselage, then use the wing root as the jig to place the heat-set inserts."))
-    data["hatch_seal"] = {}
+    import g18  # late: g18 imports this module
+    wb = g18.wing_bolts()
+    data["wing_bolts"] = wb
+    out.append(finding("fits", "nylon M4 wing bolts: coarse holes, transfer-drilled", PASS if wb["ok"] else FLAG,
+                       f"{wb['transfer_worst_mm']:.2f} mm worst against {wb['allowance_radial_mm']:.2f} mm radial allowance "
+                       f"(medium holes on the glued pattern were {wb['g14_medium_hole_glued']['clearance_min']:.2f} mm against "
+                       f"{wb['g14_medium_hole_glued']['positional_mm']:.2f} mm)",
+                       "G18: the bolts only retain since G15, so ISO 273 coarse 4.8 mm holes; the inserts go into the glued "
+                       "fuselage first and the wing is marked from them, so the glued-piece error drops out (tools/v21/g18.py).",
+                       "Bed the spars, then transfer screws, punch, 2 mm pilot on a drill press, open to 4.8 mm."))
+    seal = g18.seal_design(g18.cut_outline(g18.read_stl(g18.HATCH_STL)))
+    pk = seal["pick"]
+    data["hatch_seal"] = {"g18_radial": {"cord_mm": pk["cord_mm"], "gland_depth_mm": pk["depth_mm"], "squeeze": pk["squeeze"],
+                                         "added_g": seal["added_g"], "pack_clear_needed_mm": seal["pack_clear_needed_mm"]}}
     for cord, depth in ((2.0, 1.5), (3.0, 2.2)):
-        lo, hi = squeeze_range(cord, depth)
-        data["hatch_seal"][f"{cord:.0f} mm cord, {depth} mm groove"] = [lo, hi]
-    lo, hi = data["hatch_seal"]["3 mm cord, 2.2 mm groove"]
-    out.append(finding("fits", "nose-hatch seal squeeze", FLAG if lo < SQUEEZE_OK[0] or hi > SQUEEZE_OK[1] else PASS,
-                       f"3 mm cord: {100 * lo:.0f}-{100 * hi:.0f} % (window {100 * SQUEEZE_OK[0]:.0f}-{100 * SQUEEZE_OK[1]:.0f} %); "
-                       f"2 mm cord: {100 * data['hatch_seal']['2 mm cord, 1.5 mm groove'][0]:.0f}-"
-                       f"{100 * data['hatch_seal']['2 mm cord, 1.5 mm groove'][1]:.0f} %",
-                       "No cord size or groove is in the CAD yet (G5 counts 20 g for gasket, membrane and O-ring). The printed "
-                       "flange's warp dominates the stack: a 2 mm cord can go slack.",
-                       "3 mm soft silicone cord, groove 2.2 mm, screws or latches at <= 40 mm pitch, flange printed flat on the bed and "
-                       "checked flat to 0.15 mm with a feeler gauge; W3 leak test is the proof."))
+        data["hatch_seal"][f"G14 face seal: {cord:.0f} mm cord, {depth} mm groove"] = list(squeeze_range(cord, depth))
+    out.append(finding("fits", "nose-hatch seal", FLAG,
+                       f"G18 radial seal: {pk['cord_mm']:g} mm cord {100 * pk['squeeze'][0]:.0f}-{100 * pk['squeeze'][1]:.0f} % "
+                       f"(window {100 * SQUEEZE_OK[0]:.0f}-{100 * SQUEEZE_OK[1]:.0f} %), but not in the CAD: +{seal['added_g']:.0f} g "
+                       f"and {seal['pack_clear_needed_mm']:.1f} mm of pack room against 2.5 mm",
+                       "The G5 lid has vertical end faces and a 1.2 mm edge: no face seal can be squeezed there. G18 sizes a radial "
+                       "cord on a bonded coaming that passes the squeeze window; drawing it needs mass and a lower pack.",
+                       "Alek's call (G18 doc): find the grams and re-fit the pack, then G5 draws the coaming and skirt."))
     out.append(finding("fits", "4S2P pack in the nose bay", FLAG, "2.5 mm cell-to-skin allowance",
                        "G5 fit allows 1.2 mm wall + 1.3 mm foam round bare 21.7 mm cells. Nickel strip, fish paper and the pack "
                        "wrap take about 1 mm a side (ESTIMATE), leaving about 0.3 mm of foam.",

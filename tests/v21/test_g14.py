@@ -118,8 +118,11 @@ def test_breakaway_fuse_window_open(res):
     assert fz["abuse_1ms_n"] > fz["rating_n"]           # a 1.0 m/s touchdown breaks the fuse, not the spar
 
 
-def test_g15_has_no_fail(res):
-    assert res["counts"][g14.FAIL] == 0, [f["item"] for f in res["findings"] if f["status"] == g14.FAIL]
+def test_only_fail_is_the_tw_gate(res):
+    # G19 counts the louvres, vanes and pod liners at their printed volume: the mini is 2,020 g and the lift T/W gate
+    # fails (P < 50 %). Any other FAIL is a regression.
+    fails = [f["item"] for f in res["findings"] if f["status"] == g14.FAIL]
+    assert fails == ["lift T/W >= 1.9 across the mass uncertainty"], fails
 
 
 # --- thermal ------------------------------------------------------------------------------------------------------
