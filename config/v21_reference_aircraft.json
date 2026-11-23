@@ -1,0 +1,25 @@
+{
+ "_note": "Reference aircraft for V21 benchmarks (tools/v21/g17.py). Only figures the source lists are recorded; anything else is computed or marked ESTIMATE in g17.py. Untrusted vendor data: a sanity reference, not a design input.",
+ "aircraft": [
+  {
+   "name": "H-King Darkwing FPV flying wing (1727 mm, composite ARF)",
+   "source": "https://www.hobbyking.com/en_us/darkwing-fpv-drone-1727mm-composite-arf.html",
+   "retrieved": "2026-11-23",
+   "type": "delta flying wing, two elevon servos, one motor, launch-ramp take-off (no undercarriage)",
+   "listed": {
+    "wingspan_mm": 1727,
+    "length_mm": 762,
+    "wing_area_dm2": 49.3,
+    "dry_weight_g": 1400,
+    "battery": "3700-5000 mAh 4S LiPo",
+    "battery_mah": [3700, 5000],
+    "cells_s": 4,
+    "esc_a": [60, 80],
+    "motor": "42 mm brushless outrunner",
+    "servos": "2 x standard size metal gear",
+    "construction": "glassfibre centre fuselage and winglets, balsa-sheeted plug-in wings",
+    "manual": "the page links a 'Manual and CG' download"
+   }
+  }
+ ]
+}

@@ -58,6 +58,9 @@ measurements replace the model assumptions V19 rests on.
 - **G16 power** ([docs/V21_G16_POWER.md](docs/V21_G16_POWER.md)): a new BENCH-ONLY Lua script makes the EDF give way
   at 70 A, so a transition never cuts the lift fans (86 A otherwise). A calibration command for the current sensor,
   a cell specification (DCIR <= 10 mOhm) and a spar tube table. G14 now 0 FAIL, 12 FLAG, 17 PASS.
+- **G17 reference + setup sheet** ([docs/V21_G17_REFERENCE.md](docs/V21_G17_REFERENCE.md),
+  [docs/V21_SETUP_SHEET.md](docs/V21_SETUP_SHEET.md)): benchmarked against the H-King Darkwing delta kit, and a
+  generated one-page setup sheet with a jig-free CG check (hang at the aft float struts, the CG line).
 
 ## Deliverables
 

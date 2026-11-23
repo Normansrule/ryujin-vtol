@@ -440,6 +440,10 @@ def hull_oml(oml_base, pack: dict) -> list:
             if abs(xs - GEO.SPAR_CENTRE_X) < CENTRE_SPAR_G15["r"] + STRUT_SOCKET_R:     # under the spar: stop short of it
                 top = min(top, CENTRE_SPAR_G15["z"] - CENTRE_SPAR_G15["r"] - SPAR_STRUT_GAP)
             STRUT_EMBED_ACTUAL[k] = top - zb
+            if k == "A" and sg == 1:      # G17: the wing's top skin over the aft strut (the CG line), for the hang check
+                wv = next(m for n, m, _l in oml_base if n == "wing_R").vertices
+                sel = (np.abs(wv[:, 1] - FLOAT_Y) < 0.05) & (np.abs(wv[:, 0] - xs) < 0.05)
+                STRUT_EMBED_ACTUAL["wing_top_z"] = float(wv[sel, 2].max())
             p0, p1 = [xs, sg * FLOAT_Y, ftop - STRUT_EMBED], [xs, sg * FLOAT_Y, top]
             sock = cyl(p0, [xs, sg * FLOAT_Y, p1[2] + 0.005], STRUT_SOCKET_R, 20)
             for i in (fi, wi):
@@ -583,7 +587,8 @@ def main(argv) -> int:
                    "strut_rod_d_mm": STRUT_ROD_R * 200, "strut_embed_mm": STRUT_EMBED * 100,
                    "strut_embed_wing_mm": {},
                    "primary_spar": {"name": CENTRE_SPAR_G15["name"], "od_id_mm": SPAR_OD_ID_MM,
-                                    "x_mm": GEO.SPAR_CENTRE_X * 100, "half_span_mm": CENTRE_SPAR_G15["y"] * 100},
+                                    "x_mm": GEO.SPAR_CENTRE_X * 100, "z_mm": CENTRE_SPAR_G15["z"] * 100,
+                                    "half_span_mm": CENTRE_SPAR_G15["y"] * 100},
                    "saddle_mm": {"x_len": SADDLE["dx"] * 200, "y": [SADDLE["y0"] * 100, SADDLE["y1"] * 100], "z_len": SADDLE["dz"] * 200},
                    "esc_patch": {"x_mm": [x * 100 for x in PATCH_X], "y_mm": [y * 100 for y in PATCH_Y], "t_mm": PATCH_T_MM,
                                  "area_cm2": float(heat_patch().area) / 2 * 100},
@@ -591,7 +596,8 @@ def main(argv) -> int:
                    "door_servo": "in the drop module, not the base aircraft"}}
     if "--no-build" not in argv:
         r = build(c, pack)
-        out["g15"]["strut_embed_wing_mm"] = {k: v * 100 for k, v in STRUT_EMBED_ACTUAL.items()}   # set while building
+        out["g15"]["strut_embed_wing_mm"] = {k: v * 100 for k, v in STRUT_EMBED_ACTUAL.items() if k in ("F", "A")}  # set while building
+        out["g15"]["wing_top_z_mm_at_aft_strut"] = STRUT_EMBED_ACTUAL.get("wing_top_z", float("nan")) * 100
         ch = r["checks"]
         out["checks"] = ch
         out["parts"] = r["parts"]

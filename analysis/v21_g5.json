@@ -44,6 +44,13 @@
   "cruise_jet_ms": 55.0,
   "cruise_max_w": 780.0,
   "v_load": 13.2,
+  "wing": {
+   "S_m2": 0.5680842924126173,
+   "span_m": 1.0,
+   "AR": 1.760302147684923,
+   "mac_m": 0.6738146127329283,
+   "x_np_m": 0.3952422504771675
+  },
   "corridor": [
    {
     "V": 0.0,
@@ -985,6 +992,7 @@
     9.0
    ],
    "x_mm": 346.0,
+   "z_mm": 1.2,
    "half_span_mm": 290.0
   },
   "saddle_mm": {
@@ -1017,7 +1025,8 @@
     -55.00000000000001
    ]
   },
-  "door_servo": "in the drop module, not the base aircraft"
+  "door_servo": "in the drop module, not the base aircraft",
+  "wing_top_z_mm_at_aft_strut": 15.274077653884888
  },
  "checks": {
   "internal_collisions": [],

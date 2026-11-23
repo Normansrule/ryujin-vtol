@@ -1,0 +1,136 @@
+{
+ "basis": "ESTIMATE: G17 reference benchmark and setup sheet (tools/v21/g17.py); nothing built or flown",
+ "counts": {
+  "PASS": 3,
+  "FLAG": 0,
+  "FAIL": 0
+ },
+ "findings": [
+  {
+   "area": "benchmark",
+   "item": "wing loading vs H-King Darkwing FPV flying wing",
+   "status": "PASS",
+   "value": "mini 35.2 g/dm2 (1999 g on 56.8 dm2) vs reference 28.4 dry, 43-46 ready to fly (ESTIMATE)",
+   "basis": "Reference figures from its vendor page (2026-11-23): 49.3 dm2, 1400 g dry; ready-to-fly adds a 3700-5000 mAh 4S LiPo pack and a power and FPV set (class masses, ESTIMATE). A delta of this size flies at the mini's loading.",
+   "action": "None: a sanity reference. The mini's own stall speed comes from its trimmed CL (G4), 10.5 m/s."
+  },
+  {
+   "area": "benchmark",
+   "item": "power system class vs the reference (and what the low aspect ratio costs)",
+   "status": "PASS",
+   "value": "mini AR 1.76 vs 6.05; EDF 59 A on 4S vs a 60-80 A ESC on 4S",
+   "basis": "The mini's wing is a blended-body delta at about a third of the reference's aspect ratio, so its induced drag at low speed is far higher: it cannot glide like the reference, and the cruise numbers come from its own polar (G4), not from the reference. Same 4S, same ESC class.",
+   "action": "First cruise flights: log airspeed against EDF current and compare with the G4 polar (AIRSPEED_CRUISE 17 m/s at about 19 A)."
+  },
+  {
+   "area": "setup",
+   "item": "CG check: hang from loops round the wing at the aft float struts",
+   "status": "PASS",
+   "value": "CG target x 346.0 mm, aft struts x 346 mm; hang point 26.1 mm above the CG: 2.2 deg of tilt per mm, the 3 mm gate is 7 deg",
+   "basis": "The CG target and the aft float struts share one line, so the struts mark the CG on the outside and the aircraft hangs level when the CG is right. The hang height is from the CAD mass model (+/-25 %, ESTIMATE): it scales the reading, not the level point.",
+   "action": "Pack in, hatch shut; two string loops round the wing tight against the aft struts; read the tilt with a phone inclinometer on the canopy; move the pack until it hangs level (g17.py --tilt converts)."
+  }
+ ],
+ "data": {
+  "mini": {
+   "span_mm": 1000.0,
+   "area_dm2": 56.80842924126173,
+   "AR": 1.760302147684923,
+   "mass_g": 1999.2829146600202,
+   "g_dm2": 35.193420085058065,
+   "stall_ms": 10.53675176397288,
+   "pack": "4S2P",
+   "edf_a": 59.09090909090909,
+   "hover_a": 26.692290577579143
+  },
+  "references": [
+   {
+    "name": "H-King Darkwing FPV flying wing (1727 mm, composite ARF)",
+    "source": "https://www.hobbyking.com/en_us/darkwing-fpv-drone-1727mm-composite-arf.html",
+    "listed": {
+     "wingspan_mm": 1727,
+     "length_mm": 762,
+     "wing_area_dm2": 49.3,
+     "dry_weight_g": 1400,
+     "battery": "3700-5000 mAh 4S LiPo",
+     "battery_mah": [
+      3700,
+      5000
+     ],
+     "cells_s": 4,
+     "esc_a": [
+      60,
+      80
+     ],
+     "motor": "42 mm brushless outrunner",
+     "servos": "2 x standard size metal gear",
+     "construction": "glassfibre centre fuselage and winglets, balsa-sheeted plug-in wings",
+     "manual": "the page links a 'Manual and CG' download"
+    },
+    "derived": {
+     "AR": 6.049754563894524,
+     "dry_g_dm2": 28.397565922920894,
+     "auw_g_est": [
+      2139.6,
+      2280.0
+     ],
+     "auw_g_dm2_est": [
+      43.39959432048681,
+      46.2474645030426
+     ],
+     "esc_a": [
+      60,
+      80
+     ],
+     "cells_s": 4
+    }
+   }
+  ],
+  "cg": {
+   "x_mm": 346.00000000000006,
+   "z_mm": -10.8537439056339,
+   "aft_strut_x_mm": 346.0,
+   "hang_z_mm": 15.274077653884888,
+   "dz_mm": 26.127821559518786,
+   "tilt_per_mm_deg": 2.191833228162559,
+   "pack_mm_per_cg_mm": 3.4470395080345178
+  },
+  "sheet": {
+   "mass_g": 1999.2829146600202,
+   "cg_x_mm": 346.00000000000006,
+   "sm_pct": 7.30798198000568,
+   "x_np_mm": 395.2422504771675,
+   "battery_x_mm": 117.64945365774378,
+   "pack": "4S2P",
+   "airspeeds": {
+    "AIRSPEED_MIN": 15,
+    "Q_ASSIST_SPEED": 13,
+    "AIRSPEED_CRUISE": 17,
+    "AIRSPEED_MAX": 22
+   },
+   "stall_ms": 10.53675176397288,
+   "hover_min": 17.655761910091922,
+   "cruise_min": 24.18204925194603,
+   "payload_max_g": 261.0112029870386,
+   "params": {
+    "Q_M_BAT_CURR_MAX": 76.0,
+    "BATT_CAPACITY": 9000.0,
+    "BATT_LOW_VOLT": 13.2,
+    "BATT_CRT_VOLT": 12.4,
+    "Q_ASSIST_SPEED": 13.0,
+    "Q_TRANS_FAIL": 15.0,
+    "BATT_CURR_PIN": 14.0,
+    "BATT_VOLT_PIN": 10.0
+   },
+   "cell_spec": {
+    "format": "21700",
+    "capacity_ah_min": 4.5,
+    "continuous_a_min": 45.0,
+    "dcir_mohm_max": 10.0,
+    "sortie_end_c": 54.844485990265134
+   },
+   "transition_s": 6.199999999999956,
+   "touchdown_ms": 0.5
+  }
+ }
+}
