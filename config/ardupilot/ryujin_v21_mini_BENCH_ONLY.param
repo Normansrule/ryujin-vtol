@@ -1,8 +1,8 @@
 # RYUJIN V21 MINI - BENCH-ONLY PORT MAP for ArduPilot Plane (target SpeedyBeeF405WING). NOT FLIGHT OR WATER TESTED.
 #
 # NOT A FLIGHT TUNE, FAILSAFE PACKAGE, SERVO CALIBRATION OR MODE-SWITCH CONFIG. It assigns ports, the motor
-# protocol, the 4S2P pack's current limits and the two V21 Lua scripts so props-off bring-up can start. Reboot after
-# Q_ENABLE and after SCR_ENABLE, then re-load (the RYW_ / RYV_ script parameters only appear once the scripts run).
+# protocol, the 4S2P pack's current limits and the three V21 Lua scripts so props-off bring-up can start. Reboot after
+# Q_ENABLE and after SCR_ENABLE, then re-load (the RYW_ / RYV_ / RYC_ script parameters only appear once the scripts run).
 # Copy config/ardupilot/scripts/ryujin_*.lua to APM/scripts/ on the SD card. Values from analysis/v21_g5.json
 # (tools/v21/g5.py); every number is an ESTIMATE.
 Q_ENABLE,1
@@ -29,7 +29,10 @@ SERVO12_FUNCTION,95
 SERIAL1_PROTOCOL,23
 SERIAL3_PROTOCOL,5
 ARSPD_TYPE,1
-# --- scripting: water mode + gate (ryujin_water.lua) and the vane mixer (ryujin_vanes.lua) ---
+# --- scripting: water mode + gate (ryujin_water.lua), the vane mixer (ryujin_vanes.lua) and the G16 battery current
+#     share (ryujin_current.lua: the EDF gives way at RYC_AMAX 70 A, under Q_M_BAT_CURR_MAX, so the lift fans are
+#     never the ones cut). Three scripts on an F405: watch for a scripting out-of-memory message at boot
+#     (SCR_HEAP_SIZE not changed here; UNCONFIRMED) ---
 SCR_ENABLE,1
 # water-mode switch: Scripting1 on RC7 (choose any free 3-position channel; high = water mode)
 RC7_OPTION,300
@@ -123,3 +126,5 @@ BATT_FS_CRT_ACT,4
 # attitude loop's own corrections), INS_HNTCH_* (needs a measured FFT of this airframe first, G7 W5 log).
 # --- second load, after the scripts have run once (G14) ---
 # The leak sensor goes on ADC 15 only (ADC 14 now carries the current sensor):  RYW_LEAK_ANA,15
+# G16 current share: defaults RYC_ENABLE 1, RYC_AMAX 70, RYC_KP 10, RYC_REL 400, RYC_FLOOR 1100 (KP and REL tuned on
+# the stand, docs/V21_G16_POWER.md). It needs BATT_AMP_PERVLT / BATT_AMP_OFFSET from tools/v21/g16.py --calibrate.

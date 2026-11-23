@@ -10,6 +10,7 @@ procedures replace them with measured values.
 | `config/ardupilot/ryujin_v21_mini_BENCH_ONLY.param` | Port map, 4S2P pack limits, scripting on, water-mode switch on RC7. Not a flight tune. |
 | `config/ardupilot/scripts/ryujin_vanes.lua` | Bottom louvre / exit-vane mixer (SERVO10 left, SERVO12 right). |
 | `config/ardupilot/scripts/ryujin_water.lua` | Water mode: the go/no-go gate, the taxi throttle cap, the arming and VTOL locks. |
+| `config/ardupilot/scripts/ryujin_current.lua` | G16 battery current share: the EDF gives way at `RYC_AMAX` (70 A) so `Q_M_BAT_CURR_MAX` never cuts the lift fans ([V21_G16_POWER.md](V21_G16_POWER.md)). |
 | `tools/v21/water.py` | The same gate in Python (the reference; `--selftest`). |
 | `tools/v21/test_g6.py` | Runs both scripts in Lua 5.4 against a mock of the ArduPilot API and checks the gate matches `water.py` (1,176 input combinations). `pip install lupa`. |
 

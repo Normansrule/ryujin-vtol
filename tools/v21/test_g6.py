@@ -45,6 +45,7 @@ class World:
         self.gs = 0.0
         self.airspeed = 0.0
         self.batt = 80.0
+        self.amps = None                   # total battery current (A); None = no reading
         self.gpio_level = {}
         self.switch = 0                    # aux switch position 0/1/2 on the water-mode channel
         self.yaw = 0.0
@@ -78,7 +79,7 @@ class World:
                     airspeed_EAS=lambda _s: w.airspeed)
         adc = mk(set_pin=lambda _s, pin: setattr(w, "adc_pin", pin) or True, voltage_average=lambda _s: w.volts.get(w.adc_pin, 0.0))
         g.analog = mk(channel=lambda _s: adc)
-        g.battery = mk(capacity_remaining_pct=lambda _s, i: w.batt)
+        g.battery = mk(capacity_remaining_pct=lambda _s, i: w.batt, current_amps=lambda _s, i: w.amps)
         g.gpio = mk(pinMode=lambda _s, pin, mode: None, read=lambda _s, pin: bool(w.gpio_level.get(pin, 0)))
         sw = mk(get_aux_switch_pos=lambda _s: w.switch)
         ych = mk(norm_input=lambda _s: w.yaw)
@@ -259,6 +260,48 @@ def test_vanes():
     check(before < want, f"slew-limited: one 20 ms step from shut does not jump to {want} ({before})")
 
 
+def test_current_share():
+    print("battery current share (G16)")
+    w = World()
+    _L, fn = load("ryujin_current.lua", w)
+    edf_ch = w.functions[70]
+    w.amps, w.edf_pwm = 90.0, 1900
+    fn = run(fn, w, n=3, dt=50)
+    check(edf_ch not in w.chan_override, "disarmed: never touches the EDF")
+    w.armed = True
+    w.amps = 60.0
+    fn = run(fn, w, n=5, dt=50)
+    check(edf_ch not in w.chan_override and w.params["RYC_ACTIVE"] == 0, "armed, 60 A (under RYC_AMAX 70): no cap")
+    w.amps = 5.0
+    fn = run(fn, w, n=20, dt=50)
+    check(edf_ch not in w.chan_override, "water taxi currents (5 A): never engages")
+    w.amps = 80.0
+    fn = run(fn, w, n=1, dt=50)
+    first = w.chan_override.get(edf_ch)
+    check(first is not None and first < 1900 and w.params["RYC_ACTIVE"] == 1, f"80 A: EDF capped below its 1900 us ({first})")
+    fn = run(fn, w, n=30, dt=50)
+    check(w.chan_override[edf_ch] == 1100, f"held over: the cap stops at RYC_FLOOR 1100 ({w.chan_override[edf_ch]})")
+    w.amps = 60.0
+    w.chan_override.clear()
+    fn = run(fn, w, n=4, dt=50)
+    mid = w.chan_override.get(edf_ch)
+    check(mid is not None and 1100 < mid < 1900, f"under the limit again: the cap rises at RYC_REL ({mid})")
+    fn = run(fn, w, n=60, dt=50)
+    check(w.params["RYC_ACTIVE"] == 0, "after about 2 s the cap is above the EDF command and lets go")
+    w2 = World()
+    _L, fn2 = load("ryujin_current.lua", w2)
+    w2.armed, w2.amps, w2.edf_pwm = True, 75.0, 1300
+    fn2 = run(fn2, w2, n=1, dt=50)
+    v = w2.chan_override.get(w2.functions[70])
+    check(v is not None and v <= 1300, f"never raises the EDF: commanded 1300, cap {v}")
+    w3 = World()
+    _L, fn3 = load("ryujin_current.lua", w3)
+    w3.armed, w3.amps, w3.edf_pwm = True, None, 1900
+    fn3 = run(fn3, w3, n=5, dt=50)
+    check(not w3.chan_override and sum("no battery current" in m for _s, m in w3.text) == 1,
+          "no current reading: does nothing and warns once")
+
+
 def test_param_file():
     print("bench param file")
     txt = (ROOT / "config" / "ardupilot" / "ryujin_v21_mini_BENCH_ONLY.param").read_text()
@@ -273,6 +316,7 @@ if __name__ == "__main__":
     test_gate_matches_water_py()
     test_water_mode()
     test_vanes()
+    test_current_share()
     test_param_file()
     print(f"G6 tests: {len(FAILS)} FAIL")
     sys.exit(1 if FAILS else 0)

@@ -596,14 +596,23 @@ def harness(sizing: dict, ledger: list, params: dict | None = None) -> tuple[lis
     i_edf = EDF_MAX_W / V_LOAD
     cap = params.get("Q_M_BAT_CURR_MAX", 0)
     data["currents_a"] = {"hover": i_hover, "lift_full": i_lift_max, "edf_full": i_edf, "Q_M_BAT_CURR_MAX": cap}
+    share = None
+    if "corridor" in sizing:
+        import g16              # late import: g16 builds on this module
+        amax = g16.lua_default("AMAX") if g16.LUA_SHARE.exists() else None
+        share = g16.transition(sizing, amax=amax) if amax else None
+    ok = bool(share and share["completed"] and share["peak_a"] <= cap + 1e-6)
+    data["transition_share"] = share
     out.append(finding("harness", "transition: hover lift plus full EDF against Q_M_BAT_CURR_MAX",
-                       FLAG if i_hover + i_edf > cap else PASS,
-                       f"{i_hover:.0f} A hover + {i_edf:.0f} A EDF = {i_hover + i_edf:.0f} A vs {cap:.0f} A cap",
-                       "Q_M_BAT_CURR_MAX limits the lift motors on the total battery current (ArduPilot parameter docs). If the "
-                       "EDF runs at full throttle in a transition the lift motors are the ones cut back. How Plane commands the "
-                       "forward motor during the transition with this aircraft is UNCONFIRMED.",
-                       "SITL or bench check of the transition throttle; if it reaches full, cap the EDF in the transition (a Lua "
-                       "cap like the taxi cap, a change to ryujin_water.lua to agree with Alek first)."))
+                       PASS if (ok or i_hover + i_edf <= cap) else FLAG,
+                       f"{i_hover:.0f} A hover + {i_edf:.0f} A EDF = {i_hover + i_edf:.0f} A vs {cap:.0f} A cap"
+                       + (f"; with ryujin_current.lua the EDF gives way at {amax:.0f} A: peak {share['peak_a']:.0f} A, "
+                          f"{share['t_s']:.1f} s to {share['v_end']:.0f} m/s" if ok else ""),
+                       "Q_M_BAT_CURR_MAX limits the lift motors on the total battery current (ArduPilot parameter docs), so "
+                       "at full EDF the lift fans would be the ones cut back. G16: ryujin_current.lua caps the EDF on the "
+                       "total current instead, below the lift cap (tools/v21/g16.py, quasi-steady transition).",
+                       "SITL transition with RYC_ACTIVE logged, then the stand test in docs/V21_G16_POWER.md. How Plane "
+                       "commands the forward motor in this transition is still UNCONFIRMED."))
     branches = [("pack to star (both leads)", 0.30, 10, i_lift_max + 2), ("star to 4-in-1 ESC", 0.15, 10, i_lift_max),
                 ("star to EDF ESC", 0.20, 12, i_edf), ("pod extension, one phase lead", 0.30, 18, i_lift_max / 4 * 0.82)]
     rows = []

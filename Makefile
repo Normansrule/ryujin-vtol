@@ -81,8 +81,9 @@ bundle: ## one-file git bundle of the whole history (for moving the repo without
 clean: ## remove caches and build outputs that are not committed
 	rm -rf .cache site/models/raw desktop/src-tauri/target __pycache__ tools/__pycache__ tools/v19/__pycache__
 
-v21-test: ## V21 Ryujin tests (pytest + lupa): water gate, Lua scripts, G7, G14 build-readiness checks
+v21-test: ## V21 Ryujin tests (pytest + lupa): water gate, Lua scripts, G7, G14 build readiness, G16 power
 	$(PY) -m pytest tests/v21 -q
 
-v21-check: ## V21 G14 build-readiness report (fits, joints, struts, heat, harness, mass/CG) -> analysis/v21_g14.json
+v21-check: ## V21 G14 build readiness + G16 power checks -> analysis/v21_g14.json, analysis/v21_g16.json
 	$(PY) tools/v21/g14.py
+	$(PY) tools/v21/g16.py

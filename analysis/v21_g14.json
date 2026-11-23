@@ -1,8 +1,8 @@
 {
  "basis": "ESTIMATE: G14 hand checks on the G5 model with the G15 fixes (tools/v21/g14.py); nothing printed, assembled, weighed or tested",
  "counts": {
-  "PASS": 16,
-  "FLAG": 13,
+  "PASS": 17,
+  "FLAG": 12,
   "FAIL": 0
  },
  "findings": [
@@ -177,10 +177,10 @@
   {
    "area": "harness",
    "item": "transition: hover lift plus full EDF against Q_M_BAT_CURR_MAX",
-   "status": "FLAG",
-   "value": "27 A hover + 59 A EDF = 86 A vs 76 A cap",
-   "basis": "Q_M_BAT_CURR_MAX limits the lift motors on the total battery current (ArduPilot parameter docs). If the EDF runs at full throttle in a transition the lift motors are the ones cut back. How Plane commands the forward motor during the transition with this aircraft is UNCONFIRMED.",
-   "action": "SITL or bench check of the transition throttle; if it reaches full, cap the EDF in the transition (a Lua cap like the taxi cap, a change to ryujin_water.lua to agree with Alek first)."
+   "status": "PASS",
+   "value": "27 A hover + 59 A EDF = 86 A vs 76 A cap; with ryujin_current.lua the EDF gives way at 70 A: peak 70 A, 6.2 s to 15 m/s",
+   "basis": "Q_M_BAT_CURR_MAX limits the lift motors on the total battery current (ArduPilot parameter docs), so at full EDF the lift fans would be the ones cut back. G16: ryujin_current.lua caps the EDF on the total current instead, below the lift cap (tools/v21/g16.py, quasi-steady transition).",
+   "action": "SITL transition with RYC_ACTIVE logged, then the stand test in docs/V21_G16_POWER.md. How Plane commands the forward motor in this transition is still UNCONFIRMED."
   },
   {
    "area": "harness",
@@ -428,6 +428,14 @@
     "lift_full": 69.94390201705743,
     "edf_full": 59.09090909090909,
     "Q_M_BAT_CURR_MAX": 76.0
+   },
+   "transition_share": {
+    "completed": true,
+    "t_s": 6.199999999999956,
+    "v_end": 15,
+    "peak_a": 70.0,
+    "mean_a": 66.4444051154093,
+    "lift_loss_frac": 0.0
    },
    "wires": [
     {

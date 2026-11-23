@@ -41,6 +41,8 @@ jobs:
           python3 tools/v21/g7.py --selftest
           python3 tools/v21/g14.py --selftest
           python3 tools/v21/g14.py
+          python3 tools/v21/g16.py --selftest
+          python3 tools/v21/g16.py
   firmware:
     runs-on: ubuntu-latest
     steps:

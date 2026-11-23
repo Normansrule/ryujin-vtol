@@ -37,8 +37,9 @@ piece watertight and on the P1S plate.
   bending the halves pick up once their clearance closes is UNCONFIRMED (FLAG).
 - **10×9 mm instead of the lighter 8×7 mm.** An 8×7 tube passed the root check, but at 80 % of its strength it sat
   level with the flight ultimate load, so no fuse rating fitted between the two (116 N against 115 N). The 10×9 tube
-  is 62 % stronger for 2.8 g more. **That a 10×9 mm tube can be bought is UNCONFIRMED.** If it cannot, a 10×8 tube
-  works structurally but adds about 7 g, which takes lift T/W below 1.9 (a FLAG until the fans are measured).
+  is 62 % stronger for 2.8 g more. **That a 10×9 mm tube can be bought is UNCONFIRMED.** If it cannot, a 9×8 tube
+  also passes, and a 10×8 tube works structurally but adds 12 g (lift T/W 1.889). G16 tabulates the options:
+  [V21_G16_POWER.md](V21_G16_POWER.md).
 
 ## Still open (FLAGs, unchanged by G15)
 

@@ -4,7 +4,7 @@
 Everything comes from files already in the repo, so the twin cannot drift from them:
   analysis/v21_g5.json                         mass, thrust/weight, CG, float, roll stability (G5, ESTIMATE)
   config/ardupilot/ryujin_v21_mini_BENCH_ONLY.param   the protection parameters (G8) and limits
-  config/ardupilot/scripts/ryujin_*.lua        the RYW_ / RYV_ script defaults
+  config/ardupilot/scripts/ryujin_*.lua        the RYW_ / RYV_ / RYC_ script defaults
   tools/v21/water.py                           the water gate thresholds
 Fan positions are the G4 layout (front row 256 mm, rear row 436 mm from the datum, fan centroid = CG at 346 mm).
 
@@ -52,6 +52,7 @@ def page_data() -> dict | None:
     p = params()
     p.update(script_defaults("ryujin_water.lua", "RYW_"))
     p.update(script_defaults("ryujin_vanes.lua", "RYV_"))
+    p.update(script_defaults("ryujin_current.lua", "RYC_"))
     return {
         "basis": "ESTIMATE: the G5 model and the G8 bench param file. A teaching model, not ArduPilot; nothing flown.",
         "mass_kg": s["mass_g"] / 1000,

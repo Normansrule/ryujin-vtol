@@ -278,7 +278,7 @@ def main() -> int:
 
     docs = SITE / "docs"
     docs.mkdir(exist_ok=True)
-    order = [("README.md", "Overview"), ("BUILD_STATUS.md", "Build status"), ("docs/V21_G8_PROTECTIONS.md", "V21 pilot-error protections"), ("docs/V21_G14_BUILD_READINESS.md", "V21 build readiness"), ("docs/V21_G15_FIXES.md", "V21 G15 fixes"), ("docs/V20_FALCON_JET.md", "V20 Falcon Jet"), ("docs/V19_VARIANTS.md", "V19 variants"),
+    order = [("README.md", "Overview"), ("BUILD_STATUS.md", "Build status"), ("docs/V21_G8_PROTECTIONS.md", "V21 pilot-error protections"), ("docs/V21_G14_BUILD_READINESS.md", "V21 build readiness"), ("docs/V21_G15_FIXES.md", "V21 G15 fixes"), ("docs/V21_G16_POWER.md", "V21 G16 power"), ("docs/V20_FALCON_JET.md", "V20 Falcon Jet"), ("docs/V19_VARIANTS.md", "V19 variants"),
              ("docs/BALANCE_AND_STABILITY.md", "Balance and stability"),
              ("docs/V18_CHECKS.md", "V18 geometry checks"), ("docs/TEST_GATES.md", "Build stages and gates"),
              ("docs/BUDGET.md", "Budget"), ("docs/BOM.md", "Bill of materials"), ("docs/WIRING.md", "Wiring"),

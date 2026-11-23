@@ -2,6 +2,19 @@
 
 ## Unreleased (branch v21-g14-build-readiness)
 
+V21 G16: transition current, current-sensor scaling, pack heat and spar tube options (ESTIMATE; nothing flown, run in
+SITL or on the bench). G14 now 0 FAIL, 12 FLAG, 17 PASS; G16 0 FAIL, 2 FLAG, 3 PASS. See docs/V21_G16_POWER.md.
+
+- `tools/v21/g16.py`: time-stepped transition on the G5 corridor (now stored in analysis/v21_g5.json). Full EDF peaks
+  at 86 A against the 76 A lift cap and would cost up to 27 % of the weight in lift.
+- `config/ardupilot/scripts/ryujin_current.lua` (BENCH ONLY): the EDF gives way at RYC_AMAX 70 A so the lift fans are
+  never cut; transition 6.2 s instead of 5.7 s. Nine mock tests in tools/v21/test_g6.py.
+- `g16.py --calibrate`: BATT_AMP_PERVLT / BATT_AMP_OFFSET from inline-meter readings (the scaling stays unset until
+  measured).
+- Cell specification: 21700, >= 4.5 Ah, >= 45 A continuous, DCIR <= 10 mOhm (sortie pack 55 degC adiabatic).
+- Spar tube table: 9x8 and 10x9 pass; 10x8 adds 12 g (the G15 note said 7 g: corrected).
+- 12 new pytest tests (65 + 1 expected fail); CI and `make v21-check` run g16.
+
 V21 G15: the geometry fixes for the G14 FAILs (ESTIMATE; nothing printed or tested). G14 now reports 0 FAIL, 13 FLAG,
 16 PASS. See docs/V21_G15_FIXES.md.
 

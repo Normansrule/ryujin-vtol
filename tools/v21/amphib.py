@@ -133,6 +133,9 @@ def size_case(prop: str, hull: str, material: str, pack: str, rotor_tmax_kg: flo
         "s9_free_for_payload": PROPULSION[prop]["s9_free"],
         "corridor_ok": all(c["hover_ok"] and c["forward_ok"] for c in r["corridor"]),
         "airspeeds": r["airspeeds"], "stall_ms": r["stall_ms"], "battery_wh_usable": r["battery_wh_usable"],
+        "battery_p_max_w": r["battery"]["p_max_w"], "cruise_static_n": cfg["cruise_static_thrust_kg"] * S.G0,
+        "cruise_jet_ms": cfg["cruise_jet_ms"], "cruise_max_w": cfg["cruise_max_w"], "v_load": cfg["battery"]["v_load"],
+        "corridor": r["corridor"],         # G16: the quasi-steady transition corridor at this mass (tools/v21/g16.py)
     }
 
 
