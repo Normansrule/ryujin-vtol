@@ -55,6 +55,8 @@
   "duct_pod_rear_R": true,
   "duct_pod_rear_L": true,
   "nose_hatch": true,
+  "hatch_coaming": true,
+  "hatch_skirt": true,
   "battery_4S2P_21700": true,
   "fc_speedybee_f405_wing": true,
   "esc_4in1": true,
@@ -74,7 +76,7 @@
   "servo_ruddervator_L": true,
   "spar_main_6mm_R": true,
   "spar_main_6mm_L": true,
-  "spar_centre_10mm": true
+  "spar_centre_9mm": true
  },
  "P1S": {
   "bay_door_R": {
@@ -354,8 +356,18 @@
   },
   "nose_hatch": {
    "fits": true,
-   "footprint_mm": 49.4,
-   "height_mm": 154.5
+   "footprint_mm": 49.6,
+   "height_mm": 164.4
+  },
+  "hatch_coaming": {
+   "fits": true,
+   "footprint_mm": 55.0,
+   "height_mm": 162.0
+  },
+  "hatch_skirt": {
+   "fits": true,
+   "footprint_mm": 50.9,
+   "height_mm": 158.2
   },
   "stand_base": {
    "fits": true,

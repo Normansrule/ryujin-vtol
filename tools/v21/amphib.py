@@ -70,6 +70,7 @@ PROPULSION = {
     "C": {"label": "C both (A default, B backup)", "items": WATERJET, "outputs": 0, "s9_free": False},
 }
 HULLS = ("none", "vbelly", "stepped", "sponsons")
+FLOAT_MATERIAL = "lw_asa"       # G20 (Alek): float shells in LW-ASA, belly in PETG
 
 
 def hull_items(hull: str) -> list:
@@ -78,8 +79,9 @@ def hull_items(hull: str) -> list:
     items = []
     for name, m in H.hull_parts(hull):
         c = m.center_mass
-        kg = float(m.area) * s * s * PETG_SHELL_KG_M2
-        items.append((f"hull: {name} shell (PETG, from mesh area)", float(c[0]), float(c[1]), float(c[2]), kg, "airframe"))
+        lw = name.startswith(("float", "sponson"))          # G20: floats in LW-ASA (the belly stays PETG)
+        kg = float(m.area) * s * s * PETG_SHELL_KG_M2 * (MATERIALS[FLOAT_MATERIAL]["rho"] / 1.27 if lw else 1.0)
+        items.append((f"hull: {name} shell ({'LW-ASA' if lw else 'PETG'}, from mesh area)", float(c[0]), float(c[1]), float(c[2]), kg, "airframe"))
         if name.startswith(("float", "sponson")):
             items.append((f"hull: {name} strut + mount", float(c[0]), float(c[1]), float(c[2]) + 0.15, STRUT_KG, "airframe"))
     if hull in ("vbelly", "stepped"):

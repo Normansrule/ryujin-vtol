@@ -1,9 +1,9 @@
 {
  "basis": "ESTIMATE: the G5 sizing's mass items (tools/v21/g14.py --refresh-ledger); positions full-scale metres, masses mini kg; battery excluded (battery_kg at battery_x_m mini)",
- "mass_kg": 2.019779159703942,
+ "mass_kg": 1.9855626050539121,
  "battery_kg": 0.58,
- "battery_x_m": 0.11765235209110009,
- "g5_mass_g": 2019.7791597039418,
+ "battery_x_m": 0.1255,
+ "g5_mass_g": 1985.5626050539122,
  "items": [
   [
    "bay_door_R",
@@ -576,8 +576,8 @@
    "systems"
   ],
   [
-   "G5 drop-in fan pod liners x4 (PETG, ESTIMATE)",
-   0.05155563158246843,
+   "G5 drop-in fan pod liners x4 (LW-ASA, ESTIMATE)",
+   0.026386740573704315,
    [
     3.46,
     0.0,
@@ -596,8 +596,8 @@
    "airframe"
   ],
   [
-   "G15 centre spar 10x9 mm one-piece (added over the 4 mm tube, ESTIMATE)",
-   0.006695519342963248,
+   "G15 centre spar 9x8 mm one-piece (added over the 4 mm tube, ESTIMATE)",
+   0.005283373445174635,
    [
     3.46,
     0.0,
@@ -626,6 +626,16 @@
    "systems"
   ],
   [
+   "G20 hatch seal: coaming + skirt (PETG) + 2 latches (ESTIMATE; cord in the seal item)",
+   0.02257385868,
+   [
+    1.255,
+    0.0,
+    0.19949999999999998
+   ],
+   "systems"
+  ],
+  [
    "hull: belly shell (PETG, from mesh area)",
    0.10241370161996653,
    [
@@ -636,8 +646,8 @@
    "airframe"
   ],
   [
-   "hull: float_R shell (PETG, from mesh area)",
-   0.030940248433722287,
+   "hull: float_R shell (LW-ASA, from mesh area)",
+   0.015835560221983846,
    [
     2.55,
     2.750000000000001,
@@ -656,8 +666,8 @@
    "airframe"
   ],
   [
-   "hull: float_L shell (PETG, from mesh area)",
-   0.030940248433722287,
+   "hull: float_L shell (LW-ASA, from mesh area)",
+   0.015835560221983846,
    [
     2.55,
     -2.750000000000001,

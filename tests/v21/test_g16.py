@@ -92,7 +92,8 @@ def test_tube_options(res):
     assert not rows["8x7"]["fuse_ok"]              # the G15 finding: no window at 8 x 7
     assert rows["10x9"]["fuse_ok"] and rows["9x8"]["fuse_ok"]
     assert rows["8x7"]["tw"] > rows["9x8"]["tw"] > rows["10x9"]["tw"] > rows["10x8"]["tw"]   # lighter tube, higher T/W
-    assert rows["10x8"]["mass_delta_g"] > 10 and not rows["10x8"]["tw_ok"]
+    assert rows["9x8"]["mass_delta_g"] == 0 and rows["9x8"]["tw_ok"]                       # G20 draws 9 x 8
+    assert rows["10x8"]["mass_delta_g"] > 10
 
 
 def test_committed_g16_json_is_current(res):

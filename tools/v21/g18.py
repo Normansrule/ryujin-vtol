@@ -57,6 +57,7 @@ LEAD_IN = 2.0                        # coaming lead-in below the skirt
 PETG = 1.27e-3                       # g/mm3, solid thin walls
 SILICONE = 1.15e-3                   # g/mm3
 LATCHES_G = 2 * 2.5                  # two small over-centre latches (ESTIMATE, no part chosen)
+SEAL_PERIMETER_G18_MM = 424.0        # the G18 cut outline (nose_hatch.stl), used before the CAD exists in a build
 PACK_CLEAR_G5 = 2.5                  # g5.PACK_CLEAR on the mini: cell to outer skin
 LIFT_CLEAR = 1.0                     # the pack must pass the coaming with this much to spare a side
 T_FAN_KG = g14.HOVER_FAN_T_MAX_KG
@@ -202,7 +203,9 @@ def run() -> dict:
     sizing = json.loads(G5_JSON.read_text())["sizing"]
     outline = cut_outline(read_stl(HATCH_STL))
     seal = seal_design(outline)
-    seal["tw_after"] = tw_after(sizing, seal["added_g"])
+    g20 = json.loads(G5_JSON.read_text()).get("g20_seal", {})
+    drawn = bool(g20.get("drawn"))
+    seal["tw_after"] = tw_after(sizing, 0.0 if drawn else seal["added_g"])   # G21: once drawn, the seal is in the sizing mass
     seal["tw_now"] = tw_after(sizing, 0.0)
     wb = wing_bolts()
     pk = seal["pick"]
@@ -221,16 +224,28 @@ def run() -> dict:
                        f"{outline['vertical_end_face_mm2']:.0f} mm2 of vertical end face (CAD) lies outside the seal loop",
                        f"The seal loop runs in one horizontal band {seal['band_mm']:.1f} mm tall under the {outline['z_mm']:.0f} mm cut; "
                        "the skirt's end bars close the lid's two vertical ends as bulkheads.", ""))
-    clear_ok = seal["pack_clear_g5_mm"] >= seal["pack_clear_needed_mm"]
+    seal["g20"] = {k: g20.get(k) for k in ("drawn", "pack_fits_with_seal_band")}
+    lift = g20.get("lift_out_margin_mm")
+    clear_ok = drawn and bool(g20.get("pack_fits_with_seal_band")) and lift is not None and lift >= 0
     tw_ok = seal["tw_after"] >= 1.9
-    out.append(finding("hatch", "seal in the CAD: mass and pack room", PASS if clear_ok and tw_ok else FLAG,
-                       f"+{seal['added_g']:.1f} g (lift T/W {seal['tw_now']:.3f} -> {seal['tw_after']:.3f}); the pack needs "
-                       f"{seal['pack_clear_needed_mm']:.1f} mm to the skin in the seal band, G5 leaves {seal['pack_clear_g5_mm']:.1f} mm",
+    if drawn:
+        value = (f"drawn (G21): {seal['added_g']:.1f} g in the ledger, lift T/W {seal['tw_now']:.3f}; the pack clears the seal band "
+                 f"({seal['pack_clear_needed_mm']:.1f} mm from the skin) {'and lifts out with ' + format(lift, '.2f') + ' mm to spare' if lift is not None else ''}; "
+                 f"hatch ends {g20.get('hatch_end_mm', float('nan')):.1f} mm past the pack")
+        note = ("G20's 'no fit' came from the hatch running only 6 mm past the pack ends, inside the seal's end band. G21 "
+                f"lengthens both ends, refits the 2 x 2 pack clear of the band (centre {sizing['battery_x_mm'] / 10:.1f} mm, so the CG "
+                f"sits {sizing['cg_offset_mm']:+.1f} mm from the fan centre, gate 3 mm) and draws hatch_coaming + hatch_skirt.")
+        nxt = "Not leak-tested, so not waterproof: seal coupon, then the W3 leak test on the real hatch."
+    else:
+        value = (f"+{seal['added_g']:.1f} g (lift T/W {seal['tw_now']:.3f} -> {seal['tw_after']:.3f}); the pack needs "
+                 f"{seal['pack_clear_needed_mm']:.1f} mm to the skin in the seal band, G5 leaves {seal['pack_clear_g5_mm']:.1f} mm; "
+                 "not drawn")
+        note = "Not drawn (tools/v21/g5.py DRAW_SEAL)."
+        nxt = "Draw the seal (docs/V21_G21_SEAL.md)."
+    out.append(finding("hatch", "seal in the CAD: mass and pack room", PASS if clear_ok and tw_ok else FLAG, value,
                        f"Seal outline from the CAD cut face: {outline['perimeter_mm']:.0f} mm round, {outline['length_mm']:.0f} x "
                        f"{outline['width_mm']:.0f} mm. Coaming {COAMING_T} mm + skirt {seal['skirt_t_mm']:.2f} mm, solid PETG; the cord "
-                       "is already in the G5 20 g seal item.",
-                       "Not drawn yet: the G5 pack fit has to keep out of the seal band (the bundles drop) and the mass has to be "
-                       "found first, or the 1.9 lift T/W gate is accepted lower. Alek's call."))
+                       "is already in the G5 20 g seal item. " + note, nxt))
     out.append(finding("fits", "nylon M4 wing bolts: coarse holes, transfer-drilled", PASS if wb["ok"] else FLAG,
                        f"{wb['transfer_worst_mm']:.2f} mm worst / {wb['transfer_rss_mm']:.2f} mm RSS against {wb['allowance_radial_mm']:.2f} mm "
                        f"radial allowance (G14 medium holes on the glued pattern: {wb['g14_medium_hole_glued']['clearance_min']:.2f} mm "

@@ -7,11 +7,12 @@ CAD and the sizing until the aircraft is weighed, hung and flown. BENCH ONLY: no
 
 | Item | Value |
 |---|---|
-| All-up mass (model) | 2020 g |
+| All-up mass (model) | 1986 g |
 | CG target | **346 mm behind the nose tip**, on the centreline: the line of the aft float struts and the primary spar |
+| CG predicted (model) | +1.2 mm from the target (+ = aft): about 2.7 deg nose-up on the hang check |
 | CG tolerance | ±3 mm (the lift fans' centre; outside it the hover trim runs out) |
-| Neutral point (louvres shut) | 395 mm, static margin 7.3 % |
-| Pack (cell block centre) | 118 mm behind the nose; tray travel ±10 mm with marked stops |
+| Neutral point (louvres shut) | 395 mm, static margin 7.1 % |
+| Pack (cell block centre) | 126 mm behind the nose; no tray travel since G21 (forward limit: the hatch seal band); trim with nose ballast |
 
 **Quick check.** The aft float struts sit on the CG line. Lift the aircraft on two fingertips under the wing, just
 inboard of the aft struts: it should balance level.
@@ -19,18 +20,19 @@ inboard of the aft struts: it should balance level.
 **Hang check (measures the offset, no jig).**
 1. Put the pack in and latch the hatch.
 2. Pass a string loop round each wing, tight against the aft strut, and hang the aircraft from both loops.
-3. The loops bear on the top skin about 26 mm above the CG, so the aircraft hangs **level** when the CG is on
+3. The loops bear on the top skin about 25 mm above the CG, so the aircraft hangs **level** when the CG is on
    target. Nose down means the CG is forward; nose up means it is aft.
 4. Read the angle with a phone inclinometer on the canopy, or run `python3 tools/v21/g17.py --tilt <degrees>`.
-5. Move the pack about 3.5 mm for each 1 mm of CG offset, then hang it again.
+5. Move the pack about 3.4 mm for each 1 mm of CG offset, then hang it again. Since G21 the pack is boxed in by
+   the hatch seal band, so in practice trim with ballast: nose-tip ballast for an aft CG, a tail pocket for a forward one.
 
 | Nose-down tilt | CG forward by (ESTIMATE) | Move the pack aft by |
 |---|---|---|
-| 1 deg | 0.5 mm | 2 mm |
+| 1 deg | 0.4 mm | 2 mm |
 | 2 deg | 0.9 mm | 3 mm |
 | 4 deg | 1.8 mm | 6 mm |
-| 7 deg | 3.2 mm | 11 mm |
-| 10 deg | 4.6 mm | 16 mm |
+| 7 deg | 3.1 mm | 11 mm |
+| 10 deg | 4.4 mm | 15 mm |
 
 The 3 mm gate is about 7 deg of tilt. The hang height comes from the CAD
 (ESTIMATE), so it scales these offsets, but it does not move the level point.
@@ -44,17 +46,17 @@ The 3 mm gate is about 7 deg of tilt. The hang height comes from the CAD
 | Low / critical voltage | 13.2 V / 12.4 V |
 | Current sensor | BATT_CURR_PIN 14, BATT_VOLT_PIN 10; scale from `g16.py --calibrate` |
 | Lift motor current cap | Q_M_BAT_CURR_MAX 76 A; the EDF gives way first at RYC_AMAX 70 A |
-| Hover / cruise endurance (model) | 17.4 min / 23.9 min |
-| Payload, most (model) | 241 g, at the CG |
+| Hover / cruise endurance (model) | 17.8 min / 24.5 min |
+| Payload, most (model) | 275 g, at the CG |
 
 ## Speeds and limits
 
 | Item | Value |
 |---|---|
-| Stall (trimmed, model) | 10.6 m/s |
-| AIRSPEED_MIN / CRUISE / MAX | 15 / 18 / 22 m/s |
+| Stall (trimmed, model) | 10.5 m/s |
+| AIRSPEED_MIN / CRUISE / MAX | 15 / 17 / 22 m/s |
 | Q_ASSIST_SPEED | 13 m/s |
-| Transition to AIRSPEED_MIN | about 6.3 s with the current share (Q_TRANS_FAIL 15 s) |
+| Transition to AIRSPEED_MIN | about 6.1 s with the current share (Q_TRANS_FAIL 15 s) |
 | Water touchdown | <= 0.5 m/s sink rate (the primary spar and the saddle fuse are sized for it) |
 
 ## Param load order

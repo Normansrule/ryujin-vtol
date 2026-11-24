@@ -2,6 +2,21 @@
 
 ## Unreleased (branch v21-g14-build-readiness)
 
+V21 G21: the nose-hatch seal is drawn (ESTIMATE, not leak-tested). The hatch ends now clear the seal's end bands, and
+the 2x2 pack sits 12.6 mm further aft (centre 125.5 mm). The mini is 1,985.6 g, lift T/W 1.914, and the CG is 1.2 mm aft
+of the fan centre (gate 3 mm). G14 0 FAIL, 12 FLAG, 19 PASS; G18 4 PASS; G17 3 PASS. See docs/V21_G21_SEAL.md.
+
+- The 1-wide pack only fits 72 mm aft of the CG spot: rejected. The ESCs stay on the heat patch (0.5 mm of CG not
+  worth a hotter ESC). The pack has no slide room left: trim with nose ballast (setup sheet, g17.py --tilt).
+
+V21 G20: 56.8 g won back (ESTIMATE). The mini is 1,963.0 g and lift T/W 1.936: the 1.9 gate passes again. G14 0 FAIL,
+13 FLAG, 18 PASS. See docs/V21_G20_MASS.md.
+
+- Float shells and fan-pod liners in LW-ASA (belly stays PETG); primary spar 9x8 mm. Two new FLAGs (float impact and
+  soak, liner roundness), each with a coupon test.
+- The G18 hatch seal is drawn in g5.py (coaming, skirt, pack keep-out), but with its band kept clear the 4S2P fits
+  nowhere in the nose, so it stays off (`DRAW_SEAL = False`) and the hatch FLAG stays.
+
 V21 G19: the mass ledger now matches the CAD for the thin printed parts (ESTIMATE). The mini is 2,019.8 g and lift
 T/W 1.881: **the 1.9 gate now FAILS** (G5 sizing, and G14 P(T/W >= 1.9) = 44 %). G14 1 FAIL, 11 FLAG, 18 PASS.
 See docs/V21_G19_MASS.md.

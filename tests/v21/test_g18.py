@@ -1,4 +1,6 @@
 """tools/v21/g18.py: the nose-hatch seal and the wing-bolt holes."""
+import json
+
 import pytest
 import g14
 import g18
@@ -37,11 +39,16 @@ def test_face_seal_cannot_hold_the_window(res):
     assert not any(r["ok"] for r in res["data"]["seal"]["face_seal_rows"])
 
 
-def test_seal_stays_a_flag_while_it_breaks_the_tw_gate(res):
+def test_seal_is_drawn_and_the_pack_clears_it(res):
+    """G21: the seal is in the CAD and the ledger (so T/W is not reduced again), the pack clears the band and lifts out."""
     s = res["data"]["seal"]
-    assert s["tw_after"] < s["tw_now"] and s["tw_after"] < 1.9
+    assert s["tw_after"] == pytest.approx(s["tw_now"]) and s["tw_now"] >= 1.9
+    assert s["g20"] == {"drawn": True, "pack_fits_with_seal_band": True}
     st = {f["item"]: f["status"] for f in res["findings"]}
-    assert st["seal in the CAD: mass and pack room"] == g18.FLAG
+    assert st["seal in the CAD: mass and pack room"] == g18.PASS
+    g20 = json.loads(g18.G5_JSON.read_text())["g20_seal"]
+    assert g20["lift_out_margin_mm"] >= 0
+    assert g20["hatch_end_mm"] >= g20["geo_mm"]["keepout"] + 2.5      # the seal's end bands clear the cells
 
 
 def test_wing_bolts_pass_with_coarse_holes():
@@ -55,7 +62,7 @@ def test_g14_picks_up_g18():
     out, data = g14.fits({})
     st = {f["item"]: f["status"] for f in out}
     assert st["nylon M4 wing bolts: coarse holes, transfer-drilled"] == g14.PASS
-    assert st["nose-hatch seal"] == g14.FLAG
+    assert st["nose-hatch seal"] == g14.PASS          # G21: drawn (design check only, not leak-tested)
     assert data["hatch_seal"]["g18_radial"]["cord_mm"] >= 3.0
 
 

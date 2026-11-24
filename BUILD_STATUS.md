@@ -68,6 +68,11 @@ measurements replace the model assumptions V19 rests on.
 - **G19 mass correction** ([docs/V21_G19_MASS.md](docs/V21_G19_MASS.md)): the louvres, vanes and pod liners are now
   counted at their printed volume and thinned to 0.8 mm. The mini is 2,020 g and **lift T/W 1.881 FAILS the 1.9
   gate**. G14 1 FAIL, 11 FLAG, 18 PASS. About 22 g (plus 22 g for the hatch seal) must be found next.
+- **G20 mass won back** ([docs/V21_G20_MASS.md](docs/V21_G20_MASS.md)): floats and pod liners in LW-ASA, a 9x8 spar.
+  1,963 g, lift T/W 1.936, G14 0 FAIL, 13 FLAG, 18 PASS. The hatch seal still cannot be drawn: with its band kept
+  clear the 4S2P fits nowhere in the nose.
+- **G21 hatch seal drawn** ([docs/V21_G21_SEAL.md](docs/V21_G21_SEAL.md)): longer hatch ends, the pack 12.6 mm aft.
+  1,986 g, lift T/W 1.914, CG +1.2 mm (gate 3 mm), G14 0 FAIL, 12 FLAG, 19 PASS. Not leak-tested: not waterproof.
 
 ## Deliverables
 

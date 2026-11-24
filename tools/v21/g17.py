@@ -103,27 +103,31 @@ def run() -> dict:
                            "First cruise flights: log airspeed against EDF current and compare with the G4 polar "
                            "(AIRSPEED_CRUISE 17 m/s at about 19 A)."))
     # CG and the spar-hang check
-    cg_x = sz["cg_m"][0] * 1000
+    cg_pred = sz["cg_m"][0] * 1000
+    cg_off = sz.get("cg_offset_mm", 0.0)
+    cg_x = cg_pred - cg_off               # the CG target: the fan centre (G21: the sizing CG sits cg_off from it)
     cg_z = sz["cg_m"][2] * 1000
     spar = g15.get("primary_spar", {})
     strut_x = (g15.get("strut_x_mm") or [None, None])[1]
     top_z = g15.get("wing_top_z_mm_at_aft_strut")
     dz = (top_z - cg_z) if isinstance(top_z, (int, float)) and top_z == top_z else None
-    data["cg"] = {"x_mm": cg_x, "z_mm": cg_z, "aft_strut_x_mm": strut_x, "hang_z_mm": top_z, "dz_mm": dz,
+    data["cg"] = {"x_mm": cg_x, "predicted_x_mm": cg_pred, "predicted_offset_mm": cg_off, "z_mm": cg_z, "aft_strut_x_mm": strut_x, "hang_z_mm": top_z, "dz_mm": dz,
                   "tilt_per_mm_deg": spar_hang_tilt_deg(1.0, dz) if dz else None,
                   "pack_mm_per_cg_mm": mass / (1000 * g14.PACK_KG)}
     ok = strut_x is not None and abs(cg_x - strut_x) <= 0.5 and dz and dz > 0
     out.append(finding("setup", "CG check: hang from loops round the wing at the aft float struts", PASS if ok else FLAG,
                        (f"CG target x {cg_x:.1f} mm, aft struts x {strut_x:.0f} mm; hang point {dz:.1f} mm above the CG: "
                         f"{spar_hang_tilt_deg(1.0, dz):.1f} deg of tilt per mm, the 3 mm gate is "
-                        f"{spar_hang_tilt_deg(CG_TOL_MM, dz):.0f} deg") if ok else "the G15 strut line or the wing top "
+                        f"{spar_hang_tilt_deg(CG_TOL_MM, dz):.0f} deg; the sizing puts the CG {cg_off:+.1f} mm from it "
+                        f"(about {spar_hang_tilt_deg(abs(cg_off), dz):.1f} deg nose-{'up' if cg_off > 0 else 'down'})") if ok else "the G15 strut line or the wing top "
                        "height is missing from analysis/v21_g5.json (re-run the full G5 build)",
                        "The CG target and the aft float struts share one line, so the struts mark the CG on the outside "
                        "and the aircraft hangs level when the CG is right. The hang height is from the CAD mass model "
                        f"(+/-{100 * HANG_DZ_BAND:.0f} %, ESTIMATE): it scales the reading, not the level point.",
                        "Pack in, hatch shut; two string loops round the wing tight against the aft struts; read the tilt "
                        "with a phone inclinometer on the canopy; move the pack until it hangs level (g17.py --tilt "
-                       "converts)."))
+                       "converts). Since G21 the pack sits at its forward limit (the hatch seal band): trim an aft CG with "
+                       "nose ballast."))
     # setup values gathered for the sheet
     g16 = json.loads(G16_JSON.read_text()) if G16_JSON.exists() else {}
     data["sheet"] = {
@@ -163,9 +167,10 @@ CAD and the sizing until the aircraft is weighed, hung and flown. BENCH ONLY: no
 |---|---|
 | All-up mass (model) | {s['mass_g']:.0f} g |
 | CG target | **{s['cg_x_mm']:.0f} mm behind the nose tip**, on the centreline: the line of the aft float struts and the primary spar |
+| CG predicted (model) | {cg['predicted_offset_mm']:+.1f} mm from the target (+ = aft): about {spar_hang_tilt_deg(abs(cg['predicted_offset_mm']), dz):.1f} deg nose-{'up' if cg['predicted_offset_mm'] > 0 else 'down'} on the hang check |
 | CG tolerance | ±{CG_TOL_MM:.0f} mm (the lift fans' centre; outside it the hover trim runs out) |
 | Neutral point (louvres shut) | {s['x_np_mm']:.0f} mm, static margin {s['sm_pct']:.1f} % |
-| Pack (cell block centre) | {s['battery_x_mm']:.0f} mm behind the nose; tray travel ±10 mm with marked stops |
+| Pack (cell block centre) | {s['battery_x_mm']:.0f} mm behind the nose; no tray travel since G21 (forward limit: the hatch seal band); trim with nose ballast |
 
 **Quick check.** The aft float struts sit on the CG line. Lift the aircraft on two fingertips under the wing, just
 inboard of the aft struts: it should balance level.
@@ -176,7 +181,8 @@ inboard of the aft struts: it should balance level.
 3. The loops bear on the top skin about {dz:.0f} mm above the CG, so the aircraft hangs **level** when the CG is on
    target. Nose down means the CG is forward; nose up means it is aft.
 4. Read the angle with a phone inclinometer on the canopy, or run `python3 tools/v21/g17.py --tilt <degrees>`.
-5. Move the pack about {k:.1f} mm for each 1 mm of CG offset, then hang it again.
+5. Move the pack about {k:.1f} mm for each 1 mm of CG offset, then hang it again. Since G21 the pack is boxed in by
+   the hatch seal band, so in practice trim with ballast: nose-tip ballast for an aft CG, a tail pocket for a forward one.
 
 | Nose-down tilt | CG forward by (ESTIMATE) | Move the pack aft by |
 |---|---|---|
@@ -243,7 +249,8 @@ def main(argv) -> int:
         side = "forward" if off > 0 else "aft" if off < 0 else "on target"
         move = "aft" if off > 0 else "forward"
         print(f"CG about {abs(off):.1f} mm {side} of the strut line ({lo:.1f}-{hi:.1f} mm, ESTIMATE)"
-              + (f"; move the pack about {abs(off) * cg['pack_mm_per_cg_mm']:.0f} mm {move}" if off else ""))
+              + (f"; move the pack about {abs(off) * cg['pack_mm_per_cg_mm']:.0f} mm {move}" if off else "")
+              + ("; since G21 the pack cannot go forward (the hatch seal band): use nose ballast" if off < 0 else ""))
         return 0
     res = run()
     OUT_JSON.write_text(json.dumps(res, indent=1, default=float))

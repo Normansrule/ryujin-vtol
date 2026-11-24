@@ -123,11 +123,16 @@ def fits(g15: dict | None = None) -> tuple[list, dict]:
                        "is 1.5-3.0 mm (1.0 mm = fix): the RSS sits in it, the worst case on its edge.",
                        "W0 tip_gap_mm_min with a feeler gauge at 8 positions per pod; shim the liner with tape if one side is under 1.0 mm."))
     out.append(finding("fits", "0.8 mm slats and pod liner wall (G19)", FLAG,
-                       f"slats 0.8 mm LW-ASA, liner {POD_T_MM} mm PETG, both counted solid at their drawn volume",
+                       f"slats 0.8 mm and liner {POD_T_MM} mm, both LW-ASA (liner since G20), counted solid at their drawn volume",
                        "G19 thinned them from 1.2 / 1.5 mm to two 0.4 mm perimeters to claw back mass. A 145 mm slat that thin "
                        "may flutter or sag, and a thin liner may not hold round out of its bore (UNCONFIRMED).",
                        "Print one vane set and one liner: weigh both into config/v21_part_masses.json, run the vanes on the stand "
                        "at full lift power and watch for flutter, check the liner round to 0.2 mm in its bore."))
+    out.append(finding("fits", "float shells in LW-ASA (G20)", FLAG, "both floats LW-ASA (were PETG), -30 g; the belly stays PETG",
+                       "G20 (Alek's choice) to win back mass. A foamed shell is weaker at a bow-first touchdown than PETG and may "
+                       "take up water (UNCONFIRMED); the struts and their sockets are unchanged.",
+                       "Float coupon: print a 60 mm float nose in LW-ASA, drop it bow-first at 1.0 m/s equivalent and soak it 24 h; "
+                       "weigh before and after. W3 float soak with the real floats."))
     data["spars"] = {}
     fits_now = dict(SPAR_FITS)
     if g15.get("primary_spar"):
@@ -157,13 +162,27 @@ def fits(g15: dict | None = None) -> tuple[list, dict]:
                                          "added_g": seal["added_g"], "pack_clear_needed_mm": seal["pack_clear_needed_mm"]}}
     for cord, depth in ((2.0, 1.5), (3.0, 2.2)):
         data["hatch_seal"][f"G14 face seal: {cord:.0f} mm cord, {depth} mm groove"] = list(squeeze_range(cord, depth))
-    out.append(finding("fits", "nose-hatch seal", FLAG,
-                       f"G18 radial seal: {pk['cord_mm']:g} mm cord {100 * pk['squeeze'][0]:.0f}-{100 * pk['squeeze'][1]:.0f} % "
-                       f"(window {100 * SQUEEZE_OK[0]:.0f}-{100 * SQUEEZE_OK[1]:.0f} %), but not in the CAD: +{seal['added_g']:.0f} g "
-                       f"and {seal['pack_clear_needed_mm']:.1f} mm of pack room against 2.5 mm",
-                       "The G5 lid has vertical end faces and a 1.2 mm edge: no face seal can be squeezed there. G18 sizes a radial "
-                       "cord on a bonded coaming that passes the squeeze window; drawing it needs mass and a lower pack.",
-                       "Alek's call (G18 doc): find the grams and re-fit the pack, then G5 draws the coaming and skirt."))
+    g20 = json.loads(g18.G5_JSON.read_text()).get("g20_seal", {})
+    lift = g20.get("lift_out_margin_mm")
+    drawn = bool(g20.get("drawn")) and bool(g20.get("pack_fits_with_seal_band")) and lift is not None and lift >= 0
+    data["hatch_seal"]["g21_drawn"] = {"drawn": bool(g20.get("drawn")), "lift_out_margin_mm": lift, "hatch_end_mm": g20.get("hatch_end_mm")}
+    sq = (f"G18 radial seal: {pk['cord_mm']:g} mm cord {100 * pk['squeeze'][0]:.0f}-{100 * pk['squeeze'][1]:.0f} % "
+          f"(window {100 * SQUEEZE_OK[0]:.0f}-{100 * SQUEEZE_OK[1]:.0f} %)")
+    if drawn:
+        out.append(finding("fits", "nose-hatch seal", PASS,
+                           sq + f", drawn in the CAD (G21): {seal['added_g']:.0f} g in the ledger, pack clear of the seal band, "
+                           f"lift-out {lift:.2f} mm to spare",
+                           "The G5 lid has vertical end faces and a 1.2 mm edge: no face seal can be squeezed there, so G18 sized a "
+                           "radial cord on a bonded coaming. G21 lengthens the hatch ends to clear the seal's end bands and refits the "
+                           "pack aft (docs/V21_G21_SEAL.md). Design check only: NOT leak-tested, so not waterproof.",
+                           "Seal coupon (60 mm coaming + skirt with the cord), then the W3 leak test on the real hatch."))
+    else:
+        out.append(finding("fits", "nose-hatch seal", FLAG,
+                           sq + f", but not in the CAD: +{seal['added_g']:.0f} g "
+                           f"and {seal['pack_clear_needed_mm']:.1f} mm of pack room against 2.5 mm",
+                           "The G5 lid has vertical end faces and a 1.2 mm edge: no face seal can be squeezed there. G18 sizes a radial "
+                           "cord on a bonded coaming that passes the squeeze window; tools/v21/g5.py does not draw it (DRAW_SEAL).",
+                           "Draw the seal (docs/V21_G21_SEAL.md)."))
     out.append(finding("fits", "4S2P pack in the nose bay", FLAG, "2.5 mm cell-to-skin allowance",
                        "G5 fit allows 1.2 mm wall + 1.3 mm foam round bare 21.7 mm cells. Nickel strip, fish paper and the pack "
                        "wrap take about 1 mm a side (ESTIMATE), leaving about 0.3 mm of foam.",
@@ -743,8 +762,9 @@ def mass_cg(ledger: list, sizing: dict, n: int = 4000, seed: int = 21) -> tuple[
     s95 = data["monte_carlo"]["pack_shift_mm_p50_p95"][1]
     out.append(finding("mass", "pack travel needed to put the CG back on the fan centre", PASS if s95 <= 10 else FLAG,
                        f"P50 {data['monte_carlo']['pack_shift_mm_p50_p95'][0]:.1f} mm, P95 {s95:.1f} mm",
-                       "The sizing slides the 580 g pack to set the CG; the printed nose has no slide range designed in.",
-                       "Give the pack tray +/-10 mm of travel with marked stops, or plan a ballast pocket in the nose."))
+                       "The sizing slides the 580 g pack to set the CG; the printed nose has no slide range designed in. Since G21 "
+                       "the pack sits at its forward limit (the seal band) inside a hatch sized round it, so it cannot slide at all.",
+                       "Trim with a ballast pocket in the nose tip (forward) and the pack's aft room only if the hatch is lengthened aft."))
     return out, data
 
 

@@ -101,7 +101,7 @@ def test_primary_spar_is_one_piece_and_carries_the_root(res):
     f = by_item(res, "wing-root bending on the one-piece primary spar")
     assert f["status"] == g14.PASS
     sp = res["data"]["structure"]["primary_spar"]
-    assert sp["one_piece"] and sp["od_id_mm"] == [10.0, 9.0]
+    assert sp["one_piece"] and sp["od_id_mm"] == [9.0, 8.0]      # G20: 9 x 8 (was 10 x 9)
     assert res["data"]["structure"]["touchdown_limit_m_s"]["spar_x1.5"] > g14.OP_TOUCH_V
 
 
@@ -118,11 +118,9 @@ def test_breakaway_fuse_window_open(res):
     assert fz["abuse_1ms_n"] > fz["rating_n"]           # a 1.0 m/s touchdown breaks the fuse, not the spar
 
 
-def test_only_fail_is_the_tw_gate(res):
-    # G19 counts the louvres, vanes and pod liners at their printed volume: the mini is 2,020 g and the lift T/W gate
-    # fails (P < 50 %). Any other FAIL is a regression.
-    fails = [f["item"] for f in res["findings"] if f["status"] == g14.FAIL]
-    assert fails == ["lift T/W >= 1.9 across the mass uncertainty"], fails
+def test_no_fail(res):
+    # G20 won back the G19 mass (floats and pod liners in LW-ASA, 9 x 8 spar): no FAIL again.
+    assert res["counts"][g14.FAIL] == 0, [f["item"] for f in res["findings"] if f["status"] == g14.FAIL]
 
 
 # --- thermal ------------------------------------------------------------------------------------------------------

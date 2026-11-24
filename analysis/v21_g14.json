@@ -1,9 +1,9 @@
 {
  "basis": "ESTIMATE: G14 hand checks on the G5 model with the G15 fixes (tools/v21/g14.py); nothing printed, assembled, weighed or tested",
  "counts": {
-  "PASS": 18,
-  "FLAG": 11,
-  "FAIL": 1
+  "PASS": 19,
+  "FLAG": 12,
+  "FAIL": 0
  },
  "findings": [
   {
@@ -26,9 +26,17 @@
    "area": "fits",
    "item": "0.8 mm slats and pod liner wall (G19)",
    "status": "FLAG",
-   "value": "slats 0.8 mm LW-ASA, liner 0.8 mm PETG, both counted solid at their drawn volume",
+   "value": "slats 0.8 mm and liner 0.8 mm, both LW-ASA (liner since G20), counted solid at their drawn volume",
    "basis": "G19 thinned them from 1.2 / 1.5 mm to two 0.4 mm perimeters to claw back mass. A 145 mm slat that thin may flutter or sag, and a thin liner may not hold round out of its bore (UNCONFIRMED).",
    "action": "Print one vane set and one liner: weigh both into config/v21_part_masses.json, run the vanes on the stand at full lift power and watch for flutter, check the liner round to 0.2 mm in its bore."
+  },
+  {
+   "area": "fits",
+   "item": "float shells in LW-ASA (G20)",
+   "status": "FLAG",
+   "value": "both floats LW-ASA (were PETG), -30 g; the belly stays PETG",
+   "basis": "G20 (Alek's choice) to win back mass. A foamed shell is weaker at a bow-first touchdown than PETG and may take up water (UNCONFIRMED); the struts and their sockets are unchanged.",
+   "action": "Float coupon: print a 60 mm float nose in LW-ASA, drop it bow-first at 1.0 m/s equivalent and soak it 24 h; weigh before and after. W3 float soak with the real floats."
   },
   {
    "area": "fits",
@@ -40,7 +48,7 @@
   },
   {
    "area": "fits",
-   "item": "primary spar 10 mm tube in 10.6 mm hole and saddles",
+   "item": "primary spar 9 mm tube in 9.6 mm hole and saddles",
    "status": "PASS",
    "value": "+0.35 to +0.70 mm",
    "basis": "G5 cuts spar holes 0.3 mm over on radius. Tube OD +/-0.05 mm (ESTIMATE).",
@@ -57,10 +65,10 @@
   {
    "area": "fits",
    "item": "nose-hatch seal",
-   "status": "FLAG",
-   "value": "G18 radial seal: 4 mm cord 18-37 % (window 15-40 %), but not in the CAD: +22 g and 8.0 mm of pack room against 2.5 mm",
-   "basis": "The G5 lid has vertical end faces and a 1.2 mm edge: no face seal can be squeezed there. G18 sizes a radial cord on a bonded coaming that passes the squeeze window; drawing it needs mass and a lower pack.",
-   "action": "Alek's call (G18 doc): find the grams and re-fit the pack, then G5 draws the coaming and skirt."
+   "status": "PASS",
+   "value": "G18 radial seal: 4 mm cord 18-37 % (window 15-40 %), drawn in the CAD (G21): 23 g in the ledger, pack clear of the seal band, lift-out 0.97 mm to spare",
+   "basis": "The G5 lid has vertical end faces and a 1.2 mm edge: no face seal can be squeezed there, so G18 sized a radial cord on a bonded coaming. G21 lengthens the hatch ends to clear the seal's end bands and refits the pack aft (docs/V21_G21_SEAL.md). Design check only: NOT leak-tested, so not waterproof.",
+   "action": "Seal coupon (60 mm coaming + skirt with the cord), then the W3 leak test on the real hatch."
   },
   {
    "area": "fits",
@@ -74,8 +82,8 @@
    "area": "structure",
    "item": "wing-root bending on the one-piece primary spar (critical: one-float water touchdown 0.5 m/s (operating limit))",
    "status": "PASS",
-   "value": "ultimate 6.13 N m vs 20.26 N m (10x9 mm); margin +230 %",
-   "basis": "Limit moments at y 54 mm: hover 1 g 0.94, full lift thrust (T/W 1.9 climb) 1.76, roll saturation: one side at full thrust 2.11, cruise pull-up 2.5 g 2.35, one-float water touchdown 0.5 m/s (operating limit) 4.09 N m. G15: the centre spar is one 10 mm tube through the body to y +/-290 mm, so the root moment stays in carbon. 600 MPa allowable, x1.5; tube wall UNCONFIRMED until measured.",
+   "value": "ultimate 6.17 N m vs 16.13 N m (9x8 mm); margin +161 %",
+   "basis": "Limit moments at y 54 mm: hover 1 g 0.96, full lift thrust (T/W 1.9 climb) 1.84, roll saturation: one side at full thrust 2.15, cruise pull-up 2.5 g 2.42, one-float water touchdown 0.5 m/s (operating limit) 4.12 N m. G15: the centre spar is one 10 mm tube through the body to y +/-290 mm, so the root moment stays in carbon. 600 MPa allowable, x1.5; tube wall UNCONFIRMED until measured.",
    "action": "Root bending test on the bare spar + saddles before skins (to 1.5 x the 0.5 m/s touchdown moment)."
   },
   {
@@ -90,7 +98,7 @@
    "area": "structure",
    "item": "breakaway fuse: saddle blocks let go between flight loads and spar strength",
    "status": "PASS",
-   "value": "window 117-183 N per saddle; rate it 146 N: shear web 0.21 mm x 2 x 14 mm in PETG; a 1.0 m/s touchdown puts 209 N on it",
+   "value": "window 115-147 N per saddle; rate it 130 N: shear web 0.19 mm x 2 x 14 mm in PETG; a 1.0 m/s touchdown puts 205 N on it",
    "basis": "The body hangs on the continuous spar at two printed saddles. A tip strike or a hard touchdown bends the spar; before it reaches 80 % of its strength the saddle web shears and the wing-and-spar unit leaves the body. The nylon bolts are retainers only. Low end: 1.5 x the worst of the 0.5 m/s touchdown and roll saturation.",
    "action": "Print saddle coupons and shear them on the bench: the web is set by test, not by this number. A 1.0 m/s touchdown is meant to break the fuse (replaceable), not the spar."
   },
@@ -98,7 +106,7 @@
    "area": "structure",
    "item": "highest one-float water touchdown the primary spar takes (x1.5)",
    "status": "PASS",
-   "value": "1.13 m/s (operating limit 0.5 m/s, stopped in 10 mm)",
+   "value": "0.98 m/s (operating limit 0.5 m/s, stopped in 10 mm)",
    "basis": "The water touchdown sets the wing root; flight loads are small.",
    "action": "Water landings at <= 0.5 m/s sink rate (Q_LAND_SPEED 50 cm/s; slower final over water); the W3b drop test replaces the 10 mm stopping distance."
   },
@@ -106,8 +114,8 @@
    "area": "structure",
    "item": "float struts: two carbon rods per float",
    "status": "PASS",
-   "value": "bow-first at 1.0 m/s: +89 / -29 N (+ = compression); ultimate 134 N vs 732 N bonded-socket pull-out",
-   "basis": "4 mm carbon rods at x 262 and 346 mm in epoxied sockets (shallowest 11.7 mm: the aft wing socket stops 0.5 mm under the primary spar); checked at the abuse touchdown, not the operating one.",
+   "value": "bow-first at 1.0 m/s: +88 / -29 N (+ = compression); ultimate 132 N vs 764 N bonded-socket pull-out",
+   "basis": "4 mm carbon rods at x 262 and 346 mm in epoxied sockets (shallowest 12.2 mm: the aft wing socket stops 0.5 mm under the primary spar); checked at the abuse touchdown, not the operating one.",
    "action": "The forward socket sits 18 mm behind the leading edge with no spar: print that wing zone at 100 % infill (slicer modifier, 25 mm round the socket) and include it in the W3b drop test."
   },
   {
@@ -122,15 +130,15 @@
    "area": "thermal",
    "item": "ESCs on the belly heat patch, full-pack hover",
    "status": "PASS",
-   "value": "4-in-1 73 degC, bay air 58 degC after 17.4 min at 35 degC (58 cm2 patch; 54 cm2 needed for 85 degC). G5 with no heat path: 115 degC",
-   "basis": "2.0 W ESC loss at 27.1 A through a pad, the 0.5 mm aluminium V-patch and the 1.2 mm skin to the outside (h 10 W/m2K in hover; water-cooled on the water). The patch is inside the skin: no new leak path. The bay air still carries the FC, VTX and receivers.",
+   "value": "4-in-1 73 degC, bay air 58 degC after 17.8 min at 35 degC (58 cm2 patch; 53 cm2 needed for 85 degC). G5 with no heat path: 115 degC",
+   "basis": "2.0 W ESC loss at 26.4 A through a pad, the 0.5 mm aluminium V-patch and the 1.2 mm skin to the outside (h 10 W/m2K in hover; water-cooled on the water). The patch is inside the skin: no new leak path. The bay air still carries the FC, VTX and receivers.",
    "action": "W0b bay soak test (thermocouples on both ESCs, hatch shut, hover current on the stand); VTX at 25-100 mW for line-of-sight work keeps the bay air down. Saltwater: isolate the patch from all carbon."
   },
   {
    "area": "thermal",
    "item": "EDF ESC on the belly heat patch, 30 min cruise",
    "status": "PASS",
-   "value": "EDF ESC 52 degC, bay 57 degC at 20 A",
+   "value": "EDF ESC 52 degC, bay 57 degC at 19 A",
    "basis": "Same model with forced convection outside at cruise speed.",
    "action": "Log both ESC temperatures (thermocouple) in the soak test and the first cruise flights."
   },
@@ -138,8 +146,8 @@
    "area": "thermal",
    "item": "4S2P pack self-heating in the sealed nose, hover",
    "status": "FLAG",
-   "value": "nominal cell: 81 degC after a full-pack hover, 60 degC reached after 9.4 min; a 10 mOhm cell reaches it after 13.2 min",
-   "basis": "27.1 A through 2 cells in parallel (13.6 A each), adiabatic (the sealed nose sheds almost nothing). 4S2P doubles each cell's current against the V20 4S3P, and heat goes with the square.",
+   "value": "nominal cell: 80 degC after a full-pack hover, 60 degC reached after 9.9 min; a 10 mOhm cell reaches it after 13.9 min",
+   "basis": "26.4 A through 2 cells in parallel (13.2 A each), adiabatic (the sealed nose sheds almost nothing). 4S2P doubles each cell's current against the V20 4S3P, and heat goes with the square.",
    "action": "Choose a cell with DCIR <= 10 mOhm; keep hover segments short (a normal QuadPlane sortie hovers 1-3 min); measure the pack temperature at the end of the W1 full-length hover on the stand."
   },
   {
@@ -186,7 +194,7 @@
    "area": "harness",
    "item": "transition: hover lift plus full EDF against Q_M_BAT_CURR_MAX",
    "status": "PASS",
-   "value": "27 A hover + 59 A EDF = 86 A vs 76 A cap; with ryujin_current.lua the EDF gives way at 70 A: peak 70 A, 6.3 s to 15 m/s",
+   "value": "26 A hover + 59 A EDF = 86 A vs 76 A cap; with ryujin_current.lua the EDF gives way at 70 A: peak 70 A, 6.1 s to 15 m/s",
    "basis": "Q_M_BAT_CURR_MAX limits the lift motors on the total battery current (ArduPilot parameter docs), so at full EDF the lift fans would be the ones cut back. G16: ryujin_current.lua caps the EDF on the total current instead, below the lift cap (tools/v21/g16.py, quasi-steady transition).",
    "action": "SITL transition with RYC_ACTIVE logged, then the stand test in docs/V21_G16_POWER.md. How Plane commands the forward motor in this transition is still UNCONFIRMED."
   },
@@ -218,7 +226,7 @@
    "area": "mass",
    "item": "ledger reproduces the G5 sizing",
    "status": "PASS",
-   "value": "2019.8 g, CG x 346.0 mm (G5 2019.8 g, 346.0 mm)",
+   "value": "1985.6 g, CG x 347.2 mm (G5 1985.6 g, 347.2 mm)",
    "basis": "analysis/v21_mass_ledger.json is the G5 item list with positions; weighed parts in config/v21_part_masses.json replace items by name.",
    "action": ""
   },
@@ -226,15 +234,15 @@
    "area": "mass",
    "item": "how much of the mass is still an estimate",
    "status": "FLAG",
-   "value": "2020 of 2020 g unweighed; printed (area x density) 794 g, class 348 g, vendor 198 g, allowance 100 g, battery (class) 580 g",
+   "value": "1986 of 1986 g unweighed; printed (area x density) 739 g, class 369 g, vendor 198 g, allowance 100 g, battery (class) 580 g",
    "basis": "1-sigma bands: measured 0.5 %, vendor 5.0 %, class 15.0 %, printed (area x density) 15.0 %, allowance 40.0 %, plus 15 % shared by all printed parts (ESTIMATE).",
    "action": "Weigh every printed part off the P1S and every bought part on arrival into config/v21_part_masses.json, then re-run this tool."
   },
   {
    "area": "mass",
    "item": "lift T/W >= 1.9 across the mass uncertainty",
-   "status": "FAIL",
-   "value": "P(T/W >= 1.9) = 44 %; mass P10/P50/P90 1850/2017/2183 g; a fan must make 1037 g at P90",
+   "status": "FLAG",
+   "value": "P(T/W >= 1.9) = 54 %; mass P10/P50/P90 1837/1990/2137 g; a fan must make 1015 g at P90",
    "basis": "Fan thrust held at the 0.95 kg ESTIMATE; G10 found only 5.9 g of mass headroom at T/W 1.9.",
    "action": "W1 measured thrust and W2 weighed mass decide it; water tests without the 25 g payload module (G10)."
   },
@@ -242,9 +250,9 @@
    "area": "mass",
    "item": "pack travel needed to put the CG back on the fan centre",
    "status": "FLAG",
-   "value": "P50 21.4 mm, P95 62.5 mm",
-   "basis": "The sizing slides the 580 g pack to set the CG; the printed nose has no slide range designed in.",
-   "action": "Give the pack tray +/-10 mm of travel with marked stops, or plan a ballast pocket in the nose."
+   "value": "P50 21.1 mm, P95 64.7 mm",
+   "basis": "The sizing slides the 580 g pack to set the CG; the printed nose has no slide range designed in. Since G21 the pack sits at its forward limit (the seal band) inside a hatch sized round it, so it cannot slide at all.",
+   "action": "Trim with a ballast pocket in the nose tip (forward) and the pack's aft room only if the hatch is lengthened aft."
   }
  ],
  "data": {
@@ -296,7 +304,7 @@
      "min": 0.34999999999999964,
      "max": 0.6999999999999993
     },
-    "primary spar 10 mm tube in 10.6 mm hole and saddles": {
+    "primary spar 9 mm tube in 9.6 mm hole and saddles": {
      "nominal": 0.5999999999999996,
      "min": 0.34999999999999964,
      "max": 0.7000000000000011
@@ -333,7 +341,7 @@
       0.17948717948717943,
       0.371951219512195
      ],
-     "added_g": 21.787041502458358,
+     "added_g": 22.671876192319694,
      "pack_clear_needed_mm": 7.95
     },
     "G14 face seal: 2 mm cord, 1.5 mm groove": [
@@ -343,51 +351,56 @@
     "G14 face seal: 3 mm cord, 2.2 mm groove": [
      0.06666666666666658,
      0.4666666666666666
-    ]
+    ],
+    "g21_drawn": {
+     "drawn": true,
+     "lift_out_margin_mm": 0.970348624100976,
+     "hatch_end_mm": 10.950000000000001
+    }
    }
   },
   "structure": {
    "root_moment_nmm": {
-    "hover 1 g": 935.9895917703041,
-    "full lift thrust (T/W 1.9 climb)": 1760.9650201799802,
-    "roll saturation: one side at full thrust": 2105.6757729040896,
-    "cruise pull-up 2.5 g": 2351.74945358092,
-    "one-float water touchdown 0.5 m/s (operating limit)": 4088.915339641
+    "hover 1 g": 962.7807969709272,
+    "full lift thrust (T/W 1.9 climb)": 1842.5845748591673,
+    "roll saturation: one side at full thrust": 2154.9488130738464,
+    "cruise pull-up 2.5 g": 2418.5279813303287,
+    "one-float water touchdown 0.5 m/s (operating limit)": 4116.654160894884
    },
    "abuse_touchdown_nmm": {
-    "1.0 m/s": 10962.84420105845
+    "1.0 m/s": 11037.215116195574
    },
-   "outboard_mass_g": 332.23637959362804,
+   "outboard_mass_g": 304.5472458775076,
    "impact": {
     "op": {
      "v": 0.5,
      "n": 2.2746452662224104,
-     "float_force_n": 22.527253396404966
+     "float_force_n": 22.145625042012924
     },
     "abuse": {
      "v": 1.0,
      "n": 6.0985810648896415,
-     "float_force_n": 60.398112640853874
+     "float_force_n": 59.37492388677377
     }
    },
    "primary_spar": {
     "od_id_mm": [
-     10.0,
-     9.0
+     9.0,
+     8.0
     ],
-    "cap_nmm": 20257.382129428683,
+    "cap_nmm": 16133.387273122586,
     "one_piece": true
    },
    "fuse": {
     "spacing_mm": 92.0,
-    "flight_ult_n": 116.89577613324549,
-    "protect_n": 182.79665670786727,
-    "rating_n": 146.17851093929156,
-    "web_mm": 0.20882644419898794,
-    "abuse_1ms_n": 208.94052579774393
+    "flight_ult_n": 114.7871005252273,
+    "protect_n": 147.03959462575074,
+    "rating_n": 129.91631433155237,
+    "web_mm": 0.18559473475936053,
+    "abuse_1ms_n": 205.1714606967604
    },
    "touchdown_limit_m_s": {
-    "spar_x1.5": 1.1302038436058681
+    "spar_x1.5": 0.9846215948086126
    },
    "float_struts": {
     "x_mm": [
@@ -395,49 +408,49 @@
      346.0
     ],
     "reactions_abuse_n": [
-     89.3987937104702,
-     -29.00068106961633
+     87.88431194351831,
+     -28.509388056744537
     ],
-    "socket_pullout_n": 732.222832486515,
-    "ultimate_n": 134.0981905657053
+    "socket_pullout_n": 763.6387590224128,
+    "ultimate_n": 131.82646791527748
    }
   },
   "thermal": {
    "hover": {
-    "current_a": 27.10380675644136,
-    "seconds": 1043.2617045442746,
-    "esc_loss_w": 2.0346163406905164,
+    "current_a": 26.417994141279735,
+    "seconds": 1070.3448371267557,
+    "esc_loss_w": 1.9979104144486903,
     "other_w": 5.0,
     "no_heat_path_g5": {
-     "esc_c": 114.86292833886243,
-     "bay_c": 60.77804396970712
+     "esc_c": 115.02524632764495,
+     "bay_c": 61.08716780053472
     },
     "with_patch": {
-     "esc_c": 73.46619799784463,
-     "bay_c": 57.92147678307427
+     "esc_c": 73.12228244215987,
+     "bay_c": 58.16235377238933
     },
     "patch_m2": 0.005766060768254755
    },
    "cruise": {
-    "edf_current_a": 19.700865536579094,
-    "edf_esc_loss_w": 2.0524964115614797,
+    "edf_current_a": 19.269867057337983,
+    "edf_esc_loss_w": 1.9853111056299186,
     "after_30_min": {
-     "esc_c": 52.14921433873033,
-     "bay_c": 56.59772209553363
+     "esc_c": 51.7231927408944,
+     "bay_c": 56.56772990919831
     }
    },
    "pack": {
     "10 mOhm": {
-     "end_of_hover_c": 68.03435757650283,
-     "hover_min_to_limit": 13.158796137832029
+     "end_of_hover_c": 67.198483141472,
+     "hover_min_to_limit": 13.850870350319651
     },
     "15 mOhm": {
-     "end_of_hover_c": 81.24810060710396,
-     "hover_min_to_limit": 9.39914009845145
+     "end_of_hover_c": 80.07787639806078,
+     "hover_min_to_limit": 9.893478821656894
     },
     "25 mOhm": {
-     "end_of_hover_c": 107.67558666830622,
-     "hover_min_to_limit": 5.981270971741832
+     "end_of_hover_c": 105.83666291123838,
+     "hover_min_to_limit": 6.295850159236205
     }
    }
   },
@@ -457,32 +470,32 @@
     "S12": "script 2 (vanes right)"
    },
    "currents_a": {
-    "hover": 27.10380675644136,
-    "lift_full": 69.94390201705744,
+    "hover": 26.417994141279735,
+    "lift_full": 69.94390201705743,
     "edf_full": 59.09090909090909,
     "Q_M_BAT_CURR_MAX": 76.0
    },
    "transition_share": {
     "completed": true,
-    "t_s": 6.299999999999954,
+    "t_s": 6.079999999999958,
     "v_end": 15,
     "peak_a": 70.0,
-    "mean_a": 66.49458496768676,
+    "mean_a": 66.21366419287682,
     "lift_loss_frac": 0.0
    },
    "wires": [
     {
      "branch": "pack to star (both leads)",
      "awg": 10,
-     "peak_a": 71.94390201705744,
-     "drop_v": 0.14158559916956903,
+     "peak_a": 71.94390201705743,
+     "drop_v": 0.141585599169569,
      "ok_burst": true
     },
     {
      "branch": "star to 4-in-1 ESC",
      "awg": 10,
-     "peak_a": 69.94390201705744,
-     "drop_v": 0.06882479958478452,
+     "peak_a": 69.94390201705743,
+     "drop_v": 0.0688247995847845,
      "ok_burst": true
     },
     {
@@ -495,7 +508,7 @@
     {
      "branch": "pod extension, one phase lead",
      "awg": 18,
-     "peak_a": 14.338499913496774,
+     "peak_a": 14.338499913496772,
      "drop_v": 0.08990239445762477,
      "ok_burst": true
     }
@@ -511,27 +524,27 @@
   },
   "mass": {
    "ledger_g_by_basis": {
-    "printed (area x density)": 794.0836403609786,
-    "class": 347.6955193429632,
+    "printed (area x density)": 738.7053729287376,
+    "class": 368.8572321251746,
     "vendor": 198.0,
     "allowance": 100.0,
     "battery (class)": 580.0
    },
-   "mass_g": 2019.7791597039418,
-   "cg_x_mm": 346.00000000000006,
+   "mass_g": 1985.5626050539122,
+   "cg_x_mm": 347.1700226408602,
    "monte_carlo": {
     "n": 4000,
     "mass_g_p10_p50_p90": [
-     1849.849744269284,
-     2017.1404639664656,
-     2183.226578431556
+     1836.8162688673547,
+     1989.9018453779468,
+     2137.271926144485
     ],
     "pack_shift_mm_p50_p95": [
-     21.372404825322732,
-     62.503184064481225
+     21.089135663592337,
+     64.73078002166282
     ],
-    "p_tw_ge_1p9": 0.444,
-    "fan_kg_needed_p90": 1.037032624754989
+    "p_tw_ge_1p9": 0.536,
+    "fan_kg_needed_p90": 1.0152041649186303
    }
   }
  }

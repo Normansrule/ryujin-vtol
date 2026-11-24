@@ -7,37 +7,37 @@
   "pack": "4S2P",
   "rotor_tmax_kg": 0.95,
   "gear": "skid",
-  "battery_x_mm": 117.65235209110008,
-  "mass_g": 2019.7791597039418,
-  "added_g": 305.54534941284277,
-  "hull_g": 182.2941984874111,
-  "tw": 1.8813938057252764,
-  "tw_ok": false,
-  "fan_kg_for_gate": 0.9593951008593723,
+  "battery_x_mm": 125.5,
+  "mass_g": 1985.5626050539122,
+  "added_g": 271.3287947628132,
+  "hull_g": 152.08482206393424,
+  "tw": 1.9138152533331085,
+  "tw_ok": true,
+  "fan_kg_for_gate": 0.9431422374006082,
   "rotor_limit": "motor and prop",
-  "hover_min": 17.38769507573791,
-  "hover_w": 357.77024918502593,
-  "cruise_min": 23.92142245718612,
-  "range_km": 25.14616457440276,
+  "hover_min": 17.83908061877926,
+  "hover_w": 348.7175226648925,
+  "cruise_min": 24.45645970833339,
+  "range_km": 25.552135268721567,
   "cg_m": [
-   0.34600000000000003,
-   -3.210678726087272e-07,
-   -0.010745504314890453
+   0.3471700226408603,
+   -3.2660073084392484e-07,
+   -0.00992433630565397
   ],
-  "cg_offset_mm": 0.0,
-  "battery_x_clipped": false,
-  "sm_pct": 7.30798198000568,
+  "cg_offset_mm": 1.1700226408602354,
+  "battery_x_clipped": true,
+  "sm_pct": 7.134340355328717,
   "sm_ok": true,
-  "payload_max_g": 240.51495794311694,
+  "payload_max_g": 274.73151259314665,
   "s9_free_for_payload": true,
   "corridor_ok": true,
   "airspeeds": {
    "AIRSPEED_MIN": 15,
    "Q_ASSIST_SPEED": 13,
-   "AIRSPEED_CRUISE": 18,
+   "AIRSPEED_CRUISE": 17,
    "AIRSPEED_MAX": 22
   },
-  "stall_ms": 10.590624369809793,
+  "stall_ms": 10.483946112446686,
   "battery_wh_usable": 103.68,
   "battery_p_max_w": 1009.8,
   "cruise_static_n": 11.76798,
@@ -60,11 +60,11 @@
     "alpha_deg": 0.0,
     "pitch_surfaces_deg": 0.0,
     "wing_share": -0.0,
-    "front_duct_load": 0.532,
-    "rear_duct_load": 0.532,
-    "fan_kw": 0.3578,
+    "front_duct_load": 0.516,
+    "rear_duct_load": 0.529,
+    "fan_kw": 0.3487,
     "cruise_kw": 0.0,
-    "total_kw": 0.3578,
+    "total_kw": 0.3487,
     "drag_n": 0.0,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
@@ -74,16 +74,16 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 11.64,
-    "alpha_deg": 14.0,
-    "pitch_surfaces_deg": -4.0,
+    "alpha_deg": 7.5,
+    "pitch_surfaces_deg": 19.0,
     "wing_share": 0.003,
-    "front_duct_load": 0.534,
-    "rear_duct_load": 0.53,
-    "fan_kw": 0.3582,
+    "front_duct_load": 0.52,
+    "rear_duct_load": 0.526,
+    "fan_kw": 0.3491,
     "cruise_kw": 0.0,
-    "total_kw": 0.3582,
+    "total_kw": 0.3491,
     "drag_n": 0.0,
-    "ram_drag_n": 0.79,
+    "ram_drag_n": 0.78,
     "vane_deg": 5.0
    },
    {
@@ -91,16 +91,16 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 11.52,
-    "alpha_deg": 14.0,
-    "pitch_surfaces_deg": -4.0,
+    "alpha_deg": 13.5,
+    "pitch_surfaces_deg": -2.0,
     "wing_share": 0.012,
-    "front_duct_load": 0.534,
-    "rear_duct_load": 0.521,
-    "fan_kw": 0.3535,
+    "front_duct_load": 0.519,
+    "rear_duct_load": 0.518,
+    "fan_kw": 0.3444,
     "cruise_kw": 0.0,
-    "total_kw": 0.3535,
+    "total_kw": 0.3444,
     "drag_n": 0.0,
-    "ram_drag_n": 1.57,
+    "ram_drag_n": 1.56,
     "vane_deg": 5.0
    },
    {
@@ -108,16 +108,16 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 11.4,
-    "alpha_deg": 14.0,
-    "pitch_surfaces_deg": -4.0,
-    "wing_share": 0.026,
-    "front_duct_load": 0.54,
-    "rear_duct_load": 0.511,
-    "fan_kw": 0.3518,
+    "alpha_deg": 13.5,
+    "pitch_surfaces_deg": -2.0,
+    "wing_share": 0.027,
+    "front_duct_load": 0.526,
+    "rear_duct_load": 0.506,
+    "fan_kw": 0.3425,
     "cruise_kw": 0.0,
-    "total_kw": 0.3518,
+    "total_kw": 0.3425,
     "drag_n": 0.0,
-    "ram_drag_n": 2.35,
+    "ram_drag_n": 2.33,
     "vane_deg": 10.0
    },
    {
@@ -125,16 +125,16 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 11.28,
-    "alpha_deg": 14.0,
-    "pitch_surfaces_deg": -4.0,
-    "wing_share": 0.047,
-    "front_duct_load": 0.541,
-    "rear_duct_load": 0.488,
-    "fan_kw": 0.3409,
-    "cruise_kw": 0.0003,
-    "total_kw": 0.3412,
-    "drag_n": 0.04,
-    "ram_drag_n": 3.1,
+    "alpha_deg": 13.5,
+    "pitch_surfaces_deg": -2.0,
+    "wing_share": 0.048,
+    "front_duct_load": 0.528,
+    "rear_duct_load": 0.482,
+    "fan_kw": 0.3317,
+    "cruise_kw": 0.0007,
+    "total_kw": 0.3324,
+    "drag_n": 0.08,
+    "ram_drag_n": 3.07,
     "vane_deg": 10.0
    },
    {
@@ -142,16 +142,16 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 11.15,
-    "alpha_deg": 14.0,
-    "pitch_surfaces_deg": -4.0,
-    "wing_share": 0.073,
-    "front_duct_load": 0.552,
-    "rear_duct_load": 0.468,
-    "fan_kw": 0.337,
+    "alpha_deg": 13.5,
+    "pitch_surfaces_deg": -2.0,
+    "wing_share": 0.075,
+    "front_duct_load": 0.541,
+    "rear_duct_load": 0.46,
+    "fan_kw": 0.3275,
     "cruise_kw": 0.0,
-    "total_kw": 0.337,
+    "total_kw": 0.3275,
     "drag_n": 0.0,
-    "ram_drag_n": 3.86,
+    "ram_drag_n": 3.82,
     "vane_deg": 15.0
    },
    {
@@ -161,14 +161,14 @@
     "cruise_thrust_avail_n": 11.03,
     "alpha_deg": 14.0,
     "pitch_surfaces_deg": -4.0,
-    "wing_share": 0.106,
-    "front_duct_load": 0.552,
-    "rear_duct_load": 0.432,
-    "fan_kw": 0.3205,
-    "cruise_kw": 0.0074,
-    "total_kw": 0.3279,
-    "drag_n": 0.4,
-    "ram_drag_n": 4.54,
+    "wing_share": 0.108,
+    "front_duct_load": 0.536,
+    "rear_duct_load": 0.43,
+    "fan_kw": 0.3111,
+    "cruise_kw": 0.0086,
+    "total_kw": 0.3197,
+    "drag_n": 0.45,
+    "ram_drag_n": 4.5,
     "vane_deg": 15.0
    },
    {
@@ -177,15 +177,15 @@
     "forward_ok": true,
     "cruise_thrust_avail_n": 10.91,
     "alpha_deg": 14.0,
-    "pitch_surfaces_deg": -7.0,
-    "wing_share": 0.134,
-    "front_duct_load": 0.535,
-    "rear_duct_load": 0.417,
-    "fan_kw": 0.3052,
-    "cruise_kw": 0.0408,
-    "total_kw": 0.3461,
-    "drag_n": 1.37,
-    "ram_drag_n": 5.21,
+    "pitch_surfaces_deg": -6.0,
+    "wing_share": 0.14,
+    "front_duct_load": 0.525,
+    "rear_duct_load": 0.406,
+    "fan_kw": 0.2948,
+    "cruise_kw": 0.0437,
+    "total_kw": 0.3385,
+    "drag_n": 1.44,
+    "ram_drag_n": 5.15,
     "vane_deg": 15.0
    },
    {
@@ -195,14 +195,14 @@
     "cruise_thrust_avail_n": 10.78,
     "alpha_deg": 14.0,
     "pitch_surfaces_deg": -11.0,
-    "wing_share": 0.159,
-    "front_duct_load": 0.5,
-    "rear_duct_load": 0.426,
-    "fan_kw": 0.2914,
-    "cruise_kw": 0.0851,
-    "total_kw": 0.3765,
-    "drag_n": 2.27,
-    "ram_drag_n": 5.88,
+    "wing_share": 0.162,
+    "front_duct_load": 0.483,
+    "rear_duct_load": 0.424,
+    "fan_kw": 0.2824,
+    "cruise_kw": 0.0868,
+    "total_kw": 0.3692,
+    "drag_n": 2.3,
+    "ram_drag_n": 5.82,
     "vane_deg": 15.0
    },
    {
@@ -212,14 +212,14 @@
     "cruise_thrust_avail_n": 10.66,
     "alpha_deg": 14.0,
     "pitch_surfaces_deg": -13.0,
-    "wing_share": 0.191,
-    "front_duct_load": 0.467,
-    "rear_duct_load": 0.424,
-    "fan_kw": 0.2747,
-    "cruise_kw": 0.1411,
-    "total_kw": 0.4157,
-    "drag_n": 3.2,
-    "ram_drag_n": 6.49,
+    "wing_share": 0.194,
+    "front_duct_load": 0.451,
+    "rear_duct_load": 0.422,
+    "fan_kw": 0.266,
+    "cruise_kw": 0.1425,
+    "total_kw": 0.4084,
+    "drag_n": 3.22,
+    "ram_drag_n": 6.42,
     "vane_deg": 15.0
    },
    {
@@ -229,14 +229,14 @@
     "cruise_thrust_avail_n": 10.54,
     "alpha_deg": 7.0,
     "pitch_surfaces_deg": 18.0,
-    "wing_share": 0.277,
-    "front_duct_load": 0.793,
-    "rear_duct_load": 0.003,
-    "fan_kw": 0.3261,
-    "cruise_kw": 0.1185,
-    "total_kw": 0.4446,
-    "drag_n": 2.78,
-    "ram_drag_n": 5.09,
+    "wing_share": 0.282,
+    "front_duct_load": 0.777,
+    "rear_duct_load": 0.0,
+    "fan_kw": 0.316,
+    "cruise_kw": 0.1106,
+    "total_kw": 0.4266,
+    "drag_n": 2.64,
+    "ram_drag_n": 4.87,
     "vane_deg": 15.0
    },
    {
@@ -246,14 +246,14 @@
     "cruise_thrust_avail_n": 10.41,
     "alpha_deg": 9.0,
     "pitch_surfaces_deg": 10.0,
-    "wing_share": 0.327,
-    "front_duct_load": 0.737,
-    "rear_duct_load": 0.003,
-    "fan_kw": 0.2921,
-    "cruise_kw": 0.1768,
-    "total_kw": 0.4689,
-    "drag_n": 3.65,
-    "ram_drag_n": 5.44,
+    "wing_share": 0.333,
+    "front_duct_load": 0.721,
+    "rear_duct_load": 0.001,
+    "fan_kw": 0.2824,
+    "cruise_kw": 0.1683,
+    "total_kw": 0.4507,
+    "drag_n": 3.52,
+    "ram_drag_n": 5.22,
     "vane_deg": 15.0
    },
    {
@@ -261,16 +261,16 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 10.29,
-    "alpha_deg": 12.5,
-    "pitch_surfaces_deg": 1.0,
-    "wing_share": 0.421,
-    "front_duct_load": 0.636,
-    "rear_duct_load": 0.002,
-    "fan_kw": 0.2342,
-    "cruise_kw": 0.2574,
-    "total_kw": 0.4915,
-    "drag_n": 4.72,
-    "ram_drag_n": 5.44,
+    "alpha_deg": 8.5,
+    "pitch_surfaces_deg": 7.0,
+    "wing_share": 0.351,
+    "front_duct_load": 0.701,
+    "rear_duct_load": 0.001,
+    "fan_kw": 0.2712,
+    "cruise_kw": 0.2042,
+    "total_kw": 0.4754,
+    "drag_n": 3.99,
+    "ram_drag_n": 5.58,
     "vane_deg": 15.0
    },
    {
@@ -280,14 +280,14 @@
     "cruise_thrust_avail_n": 10.17,
     "alpha_deg": 12.5,
     "pitch_surfaces_deg": -2.0,
-    "wing_share": 0.461,
-    "front_duct_load": 0.59,
-    "rear_duct_load": 0.004,
-    "fan_kw": 0.2093,
-    "cruise_kw": 0.3207,
-    "total_kw": 0.5299,
-    "drag_n": 5.45,
-    "ram_drag_n": 5.82,
+    "wing_share": 0.469,
+    "front_duct_load": 0.574,
+    "rear_duct_load": 0.001,
+    "fan_kw": 0.2006,
+    "cruise_kw": 0.3083,
+    "total_kw": 0.5089,
+    "drag_n": 5.3,
+    "ram_drag_n": 5.58,
     "vane_deg": 15.0
    },
    {
@@ -295,16 +295,16 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 10.05,
-    "alpha_deg": 13.0,
-    "pitch_surfaces_deg": -5.0,
-    "wing_share": 0.518,
-    "front_duct_load": 0.529,
+    "alpha_deg": 7.0,
+    "pitch_surfaces_deg": 4.0,
+    "wing_share": 0.371,
+    "front_duct_load": 0.68,
     "rear_duct_load": 0.001,
-    "fan_kw": 0.1778,
-    "cruise_kw": 0.3644,
-    "total_kw": 0.5422,
-    "drag_n": 5.91,
-    "ram_drag_n": 5.7,
+    "fan_kw": 0.259,
+    "cruise_kw": 0.2858,
+    "total_kw": 0.5447,
+    "drag_n": 4.96,
+    "ram_drag_n": 6.43,
     "vane_deg": 15.0
    },
    {
@@ -314,14 +314,14 @@
     "cruise_thrust_avail_n": 9.92,
     "alpha_deg": 13.0,
     "pitch_surfaces_deg": -7.0,
-    "wing_share": 0.566,
-    "front_duct_load": 0.472,
-    "rear_duct_load": 0.006,
-    "fan_kw": 0.15,
-    "cruise_kw": 0.453,
-    "total_kw": 0.603,
-    "drag_n": 6.84,
-    "ram_drag_n": 6.18,
+    "wing_share": 0.576,
+    "front_duct_load": 0.456,
+    "rear_duct_load": 0.003,
+    "fan_kw": 0.1422,
+    "cruise_kw": 0.4393,
+    "total_kw": 0.5815,
+    "drag_n": 6.69,
+    "ram_drag_n": 5.94,
     "vane_deg": 15.0
    },
    {
@@ -331,14 +331,14 @@
     "cruise_thrust_avail_n": 9.8,
     "alpha_deg": 14.0,
     "pitch_surfaces_deg": -10.0,
-    "wing_share": 0.652,
-    "front_duct_load": 0.379,
-    "rear_duct_load": 0.004,
-    "fan_kw": 0.1078,
-    "cruise_kw": 0.5151,
-    "total_kw": 0.6229,
-    "drag_n": 7.42,
-    "ram_drag_n": 5.84,
+    "wing_share": 0.664,
+    "front_duct_load": 0.363,
+    "rear_duct_load": 0.001,
+    "fan_kw": 0.1008,
+    "cruise_kw": 0.493,
+    "total_kw": 0.5938,
+    "drag_n": 7.19,
+    "ram_drag_n": 5.52,
     "vane_deg": 15.0
    },
    {
@@ -348,14 +348,14 @@
     "cruise_thrust_avail_n": 9.68,
     "alpha_deg": 12.5,
     "pitch_surfaces_deg": -9.0,
-    "wing_share": 0.656,
-    "front_duct_load": 0.375,
-    "rear_duct_load": 0.003,
-    "fan_kw": 0.1062,
-    "cruise_kw": 0.5485,
-    "total_kw": 0.6547,
-    "drag_n": 7.65,
-    "ram_drag_n": 6.15,
+    "wing_share": 0.667,
+    "front_duct_load": 0.359,
+    "rear_duct_load": 0.001,
+    "fan_kw": 0.0992,
+    "cruise_kw": 0.5193,
+    "total_kw": 0.6185,
+    "drag_n": 7.38,
+    "ram_drag_n": 5.79,
     "vane_deg": 15.0
    },
    {
@@ -363,16 +363,16 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 9.55,
-    "alpha_deg": 10.5,
-    "pitch_surfaces_deg": -7.0,
-    "wing_share": 0.63,
-    "front_duct_load": 0.407,
-    "rear_duct_load": 0.0,
-    "fan_kw": 0.1199,
-    "cruise_kw": 0.5455,
-    "total_kw": 0.6654,
-    "drag_n": 7.53,
-    "ram_drag_n": 6.38,
+    "alpha_deg": 14.0,
+    "pitch_surfaces_deg": -18.0,
+    "wing_share": 0.668,
+    "front_duct_load": 0.006,
+    "rear_duct_load": 0.353,
+    "fan_kw": 0.097,
+    "cruise_kw": 0.6034,
+    "total_kw": 0.7004,
+    "drag_n": 8.05,
+    "ram_drag_n": 6.52,
     "vane_deg": 15.0
    },
    {
@@ -380,15 +380,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 9.43,
-    "alpha_deg": 13.2,
-    "pitch_surfaces_deg": -6.4,
+    "alpha_deg": 12.9,
+    "pitch_surfaces_deg": -6.2,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2811,
-    "total_kw": 0.2811,
-    "drag_n": 4.62,
+    "cruise_kw": 0.2712,
+    "total_kw": 0.2712,
+    "drag_n": 4.5,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -397,15 +397,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 9.31,
-    "alpha_deg": 11.9,
-    "pitch_surfaces_deg": -5.8,
+    "alpha_deg": 11.6,
+    "pitch_surfaces_deg": -5.6,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2648,
-    "total_kw": 0.2648,
-    "drag_n": 4.37,
+    "cruise_kw": 0.256,
+    "total_kw": 0.256,
+    "drag_n": 4.26,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -414,15 +414,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 9.18,
-    "alpha_deg": 10.8,
-    "pitch_surfaces_deg": -5.3,
+    "alpha_deg": 10.6,
+    "pitch_surfaces_deg": -5.0,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2528,
-    "total_kw": 0.2528,
-    "drag_n": 4.17,
+    "cruise_kw": 0.2449,
+    "total_kw": 0.2449,
+    "drag_n": 4.07,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -431,15 +431,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 9.06,
-    "alpha_deg": 9.8,
-    "pitch_surfaces_deg": -4.8,
+    "alpha_deg": 9.6,
+    "pitch_surfaces_deg": -4.6,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2444,
-    "total_kw": 0.2444,
-    "drag_n": 4.02,
+    "cruise_kw": 0.2371,
+    "total_kw": 0.2371,
+    "drag_n": 3.93,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -448,15 +448,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 8.94,
-    "alpha_deg": 9.0,
-    "pitch_surfaces_deg": -4.4,
+    "alpha_deg": 8.8,
+    "pitch_surfaces_deg": -4.2,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2389,
-    "total_kw": 0.2389,
-    "drag_n": 3.9,
+    "cruise_kw": 0.2322,
+    "total_kw": 0.2322,
+    "drag_n": 3.82,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -465,15 +465,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 8.82,
-    "alpha_deg": 8.2,
-    "pitch_surfaces_deg": -4.0,
+    "alpha_deg": 8.1,
+    "pitch_surfaces_deg": -3.9,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2358,
-    "total_kw": 0.2358,
-    "drag_n": 3.82,
+    "cruise_kw": 0.2297,
+    "total_kw": 0.2297,
+    "drag_n": 3.74,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -482,15 +482,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 8.69,
-    "alpha_deg": 7.6,
-    "pitch_surfaces_deg": -3.7,
+    "alpha_deg": 7.4,
+    "pitch_surfaces_deg": -3.6,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.235,
-    "total_kw": 0.235,
-    "drag_n": 3.76,
+    "cruise_kw": 0.2293,
+    "total_kw": 0.2293,
+    "drag_n": 3.69,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -499,15 +499,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 8.57,
-    "alpha_deg": 7.0,
-    "pitch_surfaces_deg": -3.4,
+    "alpha_deg": 6.9,
+    "pitch_surfaces_deg": -3.3,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.236,
-    "total_kw": 0.236,
-    "drag_n": 3.73,
+    "cruise_kw": 0.2307,
+    "total_kw": 0.2307,
+    "drag_n": 3.66,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -516,15 +516,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 8.45,
-    "alpha_deg": 6.5,
-    "pitch_surfaces_deg": -3.2,
+    "alpha_deg": 6.4,
+    "pitch_surfaces_deg": -3.0,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2388,
-    "total_kw": 0.2388,
-    "drag_n": 3.72,
+    "cruise_kw": 0.2338,
+    "total_kw": 0.2338,
+    "drag_n": 3.66,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -533,15 +533,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 8.32,
-    "alpha_deg": 6.1,
-    "pitch_surfaces_deg": -3.0,
+    "alpha_deg": 5.9,
+    "pitch_surfaces_deg": -2.8,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2432,
-    "total_kw": 0.2432,
-    "drag_n": 3.73,
+    "cruise_kw": 0.2385,
+    "total_kw": 0.2385,
+    "drag_n": 3.67,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -550,15 +550,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 8.2,
-    "alpha_deg": 5.6,
-    "pitch_surfaces_deg": -2.8,
+    "alpha_deg": 5.5,
+    "pitch_surfaces_deg": -2.6,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.249,
-    "total_kw": 0.249,
-    "drag_n": 3.75,
+    "cruise_kw": 0.2446,
+    "total_kw": 0.2446,
+    "drag_n": 3.7,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -567,15 +567,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 8.08,
-    "alpha_deg": 5.3,
-    "pitch_surfaces_deg": -2.6,
+    "alpha_deg": 5.2,
+    "pitch_surfaces_deg": -2.5,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2562,
-    "total_kw": 0.2562,
-    "drag_n": 3.79,
+    "cruise_kw": 0.252,
+    "total_kw": 0.252,
+    "drag_n": 3.74,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -584,15 +584,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 7.95,
-    "alpha_deg": 4.9,
-    "pitch_surfaces_deg": -2.4,
+    "alpha_deg": 4.8,
+    "pitch_surfaces_deg": -2.3,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2647,
-    "total_kw": 0.2647,
-    "drag_n": 3.85,
+    "cruise_kw": 0.2607,
+    "total_kw": 0.2607,
+    "drag_n": 3.8,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -601,15 +601,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 7.83,
-    "alpha_deg": 4.6,
-    "pitch_surfaces_deg": -2.3,
+    "alpha_deg": 4.5,
+    "pitch_surfaces_deg": -2.2,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2756,
-    "total_kw": 0.2756,
-    "drag_n": 3.91,
+    "cruise_kw": 0.2711,
+    "total_kw": 0.2711,
+    "drag_n": 3.87,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -618,15 +618,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 7.71,
-    "alpha_deg": 4.4,
-    "pitch_surfaces_deg": -2.1,
+    "alpha_deg": 4.3,
+    "pitch_surfaces_deg": -2.0,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.2907,
-    "total_kw": 0.2907,
-    "drag_n": 3.99,
+    "cruise_kw": 0.2863,
+    "total_kw": 0.2863,
+    "drag_n": 3.95,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -635,15 +635,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 7.58,
-    "alpha_deg": 4.1,
-    "pitch_surfaces_deg": -2.0,
+    "alpha_deg": 4.0,
+    "pitch_surfaces_deg": -1.9,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.3078,
-    "total_kw": 0.3078,
-    "drag_n": 4.08,
+    "cruise_kw": 0.3036,
+    "total_kw": 0.3036,
+    "drag_n": 4.04,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -652,15 +652,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 7.46,
-    "alpha_deg": 3.9,
-    "pitch_surfaces_deg": -1.9,
+    "alpha_deg": 3.8,
+    "pitch_surfaces_deg": -1.8,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.327,
-    "total_kw": 0.327,
-    "drag_n": 4.18,
+    "cruise_kw": 0.3229,
+    "total_kw": 0.3229,
+    "drag_n": 4.14,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -669,15 +669,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 7.34,
-    "alpha_deg": 3.7,
-    "pitch_surfaces_deg": -1.8,
+    "alpha_deg": 3.6,
+    "pitch_surfaces_deg": -1.7,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.3484,
-    "total_kw": 0.3484,
-    "drag_n": 4.29,
+    "cruise_kw": 0.3443,
+    "total_kw": 0.3443,
+    "drag_n": 4.25,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -686,15 +686,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 7.22,
-    "alpha_deg": 3.5,
-    "pitch_surfaces_deg": -1.7,
+    "alpha_deg": 3.4,
+    "pitch_surfaces_deg": -1.6,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.3721,
-    "total_kw": 0.3721,
-    "drag_n": 4.41,
+    "cruise_kw": 0.368,
+    "total_kw": 0.368,
+    "drag_n": 4.37,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -703,15 +703,15 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 7.09,
-    "alpha_deg": 3.3,
-    "pitch_surfaces_deg": -1.6,
+    "alpha_deg": 3.2,
+    "pitch_surfaces_deg": -1.5,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.3982,
-    "total_kw": 0.3982,
-    "drag_n": 4.53,
+    "cruise_kw": 0.3942,
+    "total_kw": 0.3942,
+    "drag_n": 4.5,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -726,9 +726,9 @@
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.4269,
-    "total_kw": 0.4269,
-    "drag_n": 4.66,
+    "cruise_kw": 0.4229,
+    "total_kw": 0.4229,
+    "drag_n": 4.63,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    },
@@ -737,70 +737,70 @@
     "hover_ok": true,
     "forward_ok": true,
     "cruise_thrust_avail_n": 6.85,
-    "alpha_deg": 3.0,
+    "alpha_deg": 2.9,
     "pitch_surfaces_deg": -1.4,
     "wing_share": 1.0,
     "front_duct_load": 0.0,
     "rear_duct_load": 0.0,
     "fan_kw": 0.0,
-    "cruise_kw": 0.4583,
-    "total_kw": 0.4583,
-    "drag_n": 4.8,
+    "cruise_kw": 0.4544,
+    "total_kw": 0.4544,
+    "drag_n": 4.78,
     "ram_drag_n": 0.0,
     "vane_deg": 0.0
    }
   ],
   "hydro": {
    "hull": "vbelly",
-   "mass_kg": 2.019779159703942,
+   "mass_kg": 1.9855626050539121,
    "rho": 1000.0,
    "wings_buoyant": false,
-   "displacement_l": 2.019779159703942,
+   "displacement_l": 1.9855626050539121,
    "volume_sealed_l": 9.326442876428278,
    "volume_wings_l": 11.095673322406633,
-   "reserve_sealed_pct": 361.7555751884945,
-   "reserve_with_wings_pct": 911.106392533943,
+   "reserve_sealed_pct": 369.71285884864085,
+   "reserve_with_wings_pct": 928.5304601755636,
    "addon_volume_l": 2.658425705017725,
    "sinks": false,
-   "trim_nose_up_deg": -0.595733642578125,
+   "trim_nose_up_deg": -0.500518798828125,
    "trim_found": true,
-   "cb_minus_cg_mm": -0.0002481195273240644,
-   "waterline_z_at_cg_mm": -39.11712020630405,
+   "cb_minus_cg_mm": 0.0006825955085165702,
+   "waterline_z_at_cg_mm": -39.5536765455895,
    "freeboard_mm": {
-    "lift-fan exits (bottom louvres)": 22.365981548814666,
-    "EDF side intakes (lower lip)": 21.97608181683956,
-    "EDF nozzle (lower lip)": 26.729945363837825
+    "lift-fan exits (bottom louvres)": 23.072081149215823,
+    "EDF side intakes (lower lip)": 22.744496527930373,
+    "EDF nozzle (lower lip)": 26.019343241741986
    },
    "openings_dry": true,
-   "wetted_m2_mini": 0.15543374677327138,
+   "wetted_m2_mini": 0.153367495544488,
    "taxi": [
     {
      "V": 0.5,
      "Fn": 0.15363769708987984,
-     "friction_n": 0.13075301020320684,
-     "wave_n": 0.002845790242231269,
-     "total_n": 0.13359880044543812
+     "friction_n": 0.12901485118942724,
+     "wave_n": 0.002807959863005789,
+     "total_n": 0.13182281105243301
     },
     {
      "V": 1.0,
      "Fn": 0.3072753941797597,
-     "friction_n": 0.4478565116215213,
-     "wave_n": 0.1559588648810781,
-     "total_n": 0.6038153765025994
+     "friction_n": 0.4419029520717638,
+     "wave_n": 0.15388563301933672,
+     "total_n": 0.5957885850911004
     },
     {
      "V": 1.5,
      "Fn": 0.46091309126963953,
-     "friction_n": 0.9251347386802301,
-     "wave_n": 1.6309520679294085,
-     "total_n": 2.5560868066096387
+     "friction_n": 0.9128365033853134,
+     "wave_n": 1.609271083044179,
+     "total_n": 2.5221075864294926
     },
     {
      "V": 2.0,
      "Fn": 0.6145507883595194,
-     "friction_n": 1.551235879486021,
-     "wave_n": 8.643089227002859,
-     "total_n": 10.19432510648888
+     "friction_n": 1.530614598016198,
+     "wave_n": 8.528192725396748,
+     "total_n": 10.058807323412946
     }
    ]
   },
@@ -817,63 +817,63 @@
    {
     "V": 0.5,
     "Fn": 0.15363769708987984,
-    "friction_n": 0.13075301020320684,
-    "wave_n": 0.002845790242231269,
-    "total_n": 0.13359880044543812,
-    "edf_thrust_frac": 0.01135273857071801
+    "friction_n": 0.12901485118942724,
+    "wave_n": 0.002807959863005789,
+    "total_n": 0.13182281105243301,
+    "edf_thrust_frac": 0.011201821472540998
    },
    {
     "V": 1.0,
     "Fn": 0.3072753941797597,
-    "friction_n": 0.4478565116215213,
-    "wave_n": 0.1559588648810781,
-    "total_n": 0.6038153765025994,
-    "edf_thrust_frac": 0.051310027422089385
+    "friction_n": 0.4419029520717638,
+    "wave_n": 0.15388563301933672,
+    "total_n": 0.5957885850911004,
+    "edf_thrust_frac": 0.050627939977047925
    },
    {
     "V": 1.5,
     "Fn": 0.46091309126963953,
-    "friction_n": 0.9251347386802301,
-    "wave_n": 1.6309520679294085,
-    "total_n": 2.5560868066096387,
-    "edf_thrust_frac": 0.2172069298732356
+    "friction_n": 0.9128365033853134,
+    "wave_n": 1.609271083044179,
+    "total_n": 2.5221075864294926,
+    "edf_thrust_frac": 0.2143194997297321
    },
    {
     "V": 2.0,
     "Fn": 0.6145507883595194,
-    "friction_n": 1.551235879486021,
-    "wave_n": 8.643089227002859,
-    "total_n": 10.19432510648888,
-    "edf_thrust_frac": 0.8662765492878879
+    "friction_n": 1.530614598016198,
+    "wave_n": 8.528192725396748,
+    "total_n": 10.058807323412946,
+    "edf_thrust_frac": 0.8547607425754417
    }
   ],
   "gates": {
    "lift T/W >= 1.9": [
-    1.8813938057252764,
-    false
+    1.9138152533331085,
+    true
    ],
    "static margin >= 5 %": [
-    7.30798198000568,
+    7.134340355328717,
     true
    ],
    "CG within 3 mm of fan centroid": [
-    0.0,
+    1.1700226408602354,
     true
    ],
    "reserve buoyancy >= 100 % (sealed)": [
-    361.7555751884945,
+    369.71285884864085,
     true
    ],
    "freeboard >= 20 mm: lift-fan exits (bottom louvres)": [
-    22.365981548814666,
+    23.072081149215823,
     true
    ],
    "freeboard >= 20 mm: EDF side intakes (lower lip)": [
-    21.97608181683956,
+    22.744496527930373,
     true
    ],
    "freeboard >= 20 mm: EDF nozzle (lower lip)": [
-    26.729945363837825,
+    26.019343241741986,
     true
    ]
   },
@@ -882,56 +882,56 @@
    "rows": [
     {
      "heel_deg": 2,
-     "gz_mm": 27.155825454083132,
-     "lowest_fan_exit_mm": 16.2196425793496
+     "gz_mm": 27.771664268289186,
+     "lowest_fan_exit_mm": 16.585027546922785
     },
     {
      "heel_deg": 4,
-     "gz_mm": 47.428791488115934,
-     "lowest_fan_exit_mm": 6.886324033336606
+     "gz_mm": 48.80478524233836,
+     "lowest_fan_exit_mm": 7.274458147320712
     },
     {
      "heel_deg": 5,
-     "gz_mm": 53.664415200304184,
-     "lowest_fan_exit_mm": 0.8695453654904818
+     "gz_mm": 55.08546945521103,
+     "lowest_fan_exit_mm": 1.248244984872621
     },
     {
      "heel_deg": 6,
-     "gz_mm": 59.60524862109715,
-     "lowest_fan_exit_mm": -5.085697484793256
+     "gz_mm": 61.05447521197806,
+     "lowest_fan_exit_mm": -4.714147677506631
     },
     {
      "heel_deg": 8,
-     "gz_mm": 69.61938486202787,
-     "lowest_fan_exit_mm": -16.740702831177202
+     "gz_mm": 71.02925827505429,
+     "lowest_fan_exit_mm": -16.373325074794007
     },
     {
      "heel_deg": 10,
-     "gz_mm": 72.46404263664381,
-     "lowest_fan_exit_mm": -27.796502505088817
+     "gz_mm": 73.56954852985358,
+     "lowest_fan_exit_mm": -27.378343004413264
     },
     {
      "heel_deg": 15,
-     "gz_mm": 68.97498370629228,
-     "lowest_fan_exit_mm": -54.445424642842426
+     "gz_mm": 69.97871978944391,
+     "lowest_fan_exit_mm": -53.996480257300774
     },
     {
      "heel_deg": 20,
-     "gz_mm": 64.9283972113706,
-     "lowest_fan_exit_mm": -80.52778553833036
+     "gz_mm": 65.79193181515839,
+     "lowest_fan_exit_mm": -80.07379784915723
     },
     {
      "heel_deg": 30,
-     "gz_mm": 55.842972098492396,
-     "lowest_fan_exit_mm": -129.8637337989834
+     "gz_mm": 56.38376026936524,
+     "lowest_fan_exit_mm": -129.4391337720657
     }
    ],
-   "downflooding_heel_deg": 5.15,
+   "downflooding_heel_deg": 5.21,
    "righting_all": true
   }
  },
  "pack": {
-  "battery_x_m": 1.1765235209110008,
+  "battery_x_m": 1.255,
   "fits": true,
   "axis": "x",
   "grid": [
@@ -942,13 +942,13 @@
   "bundles": {
    "half_spacing": 0.36,
    "front": [
-    0.82,
-    0.039999999999999994,
+    0.89,
+    -0.039999999999999925,
     1.0
    ],
    "rear": [
-    1.54,
-    0.08,
+    1.61,
+    0.03000000000000004,
     1.0
    ]
   },
@@ -956,20 +956,20 @@
    {
     "half_spacing": 0.36,
     "front": [
-     0.82,
-     0.039999999999999994,
+     0.89,
+     -0.039999999999999925,
      1.0
     ],
     "rear": [
-     1.54,
-     0.08,
+     1.61,
+     0.03000000000000004,
      1.0
     ]
    }
   ],
   "z_range": [
-   -0.177,
-   0.297
+   -0.2569999999999999,
+   0.24700000000000005
   ],
   "below_fuselage_bottom_m": 0.0
  },
@@ -983,13 +983,13 @@
   "strut_embed_mm": 15.0,
   "strut_embed_wing_mm": {
    "F": 15.0,
-   "A": 11.653688323497772
+   "A": 12.153688323497772
   },
   "primary_spar": {
-   "name": "spar_centre_10mm",
+   "name": "spar_centre_9mm",
    "od_id_mm": [
-    10.0,
-    9.0
+    9.0,
+    8.0
    ],
    "x_mm": 346.0,
    "z_mm": 1.2,
@@ -1027,6 +1027,61 @@
   },
   "door_servo": "in the drop module, not the base aircraft",
   "wing_top_z_mm_at_aft_strut": 15.274077653884888
+ },
+ "g20_seal": {
+  "coaming_cm3": 6.921649917530151,
+  "skirt_cm3": 12.691918779332909,
+  "lift_out_margin_mm": 0.970348624100976,
+  "x_mm": [
+   43.30000190734863,
+   207.69999713897707
+  ],
+  "band_z_mm": [
+   13.899999999999999,
+   24.0
+  ],
+  "drawn": true,
+  "pack_g19": {
+   "battery_x_m": 1.255,
+   "fits": true,
+   "axis": "x",
+   "grid": [
+    2,
+    2,
+    2
+   ],
+   "bundles": {
+    "half_spacing": 0.36,
+    "front": [
+     0.89,
+     0.039999999999999994,
+     1.0
+    ],
+    "rear": [
+     1.61,
+     0.08,
+     1.0
+    ]
+   },
+   "z_range": [
+    -0.177,
+    0.297
+   ],
+   "below_fuselage_bottom_m": 0.0
+  },
+  "geo_mm": {
+   "skin": 1.2,
+   "coaming_t": 1.6,
+   "gap": 0.3,
+   "skirt_t": 3.8500000000000005,
+   "band": 8.1,
+   "lead": 2.0,
+   "keepout": 7.95,
+   "lift": 1.0
+  },
+  "hatch_end_mm": 10.950000000000001,
+  "perimeter_mm": 443.8,
+  "pack_fits_with_seal_band": true
  },
  "checks": {
   "internal_collisions": [],
@@ -1085,6 +1140,8 @@
    "duct_pod_rear_R": true,
    "duct_pod_rear_L": true,
    "nose_hatch": true,
+   "hatch_coaming": true,
+   "hatch_skirt": true,
    "battery_4S2P_21700": true,
    "fc_speedybee_f405_wing": true,
    "esc_4in1": true,
@@ -1104,7 +1161,7 @@
    "servo_ruddervator_L": true,
    "spar_main_6mm_R": true,
    "spar_main_6mm_L": true,
-   "spar_centre_10mm": true
+   "spar_centre_9mm": true
   },
   "P1S": {
    "bay_door_R": {
@@ -1384,8 +1441,18 @@
    },
    "nose_hatch": {
     "fits": true,
-    "footprint_mm": 49.4,
-    "height_mm": 154.5
+    "footprint_mm": 49.6,
+    "height_mm": 164.4
+   },
+   "hatch_coaming": {
+    "fits": true,
+    "footprint_mm": 55.0,
+    "height_mm": 162.0
+   },
+   "hatch_skirt": {
+    "fits": true,
+    "footprint_mm": 50.9,
+    "height_mm": 158.2
    },
    "stand_base": {
     "fits": true,
@@ -1447,7 +1514,7 @@
     87.9
    ],
    "centroid_mm": [
-    536.0,
+    536.3,
     -0.0,
     -3.4
    ]
@@ -1477,7 +1544,7 @@
     69.8
    ],
    "centroid_mm": [
-    559.0,
+    558.9,
     119.7,
     -0.0
    ]
@@ -1492,7 +1559,7 @@
     69.8
    ],
    "centroid_mm": [
-    559.0,
+    558.9,
     -119.7,
     -0.0
    ]
@@ -1879,12 +1946,12 @@
    "bbox_mm": [
     4.0,
     4.0,
-    31.9
+    32.4
    ],
    "centroid_mm": [
     346.0,
     275.0,
-    -20.3
+    -20.0
    ]
   },
   {
@@ -1909,12 +1976,12 @@
    "bbox_mm": [
     4.0,
     4.0,
-    31.9
+    32.4
    ],
    "centroid_mm": [
     346.0,
     -275.0,
-    -20.3
+    -20.0
    ]
   },
   {
@@ -2042,14 +2109,44 @@
    "layer": "skin",
    "note": "",
    "bbox_mm": [
-    154.5,
-    69.8,
-    11.8
+    164.4,
+    70.2,
+    11.9
    ],
    "centroid_mm": [
-    127.6,
+    135.8,
     -0.0,
-    28.1
+    28.2
+   ]
+  },
+  {
+   "name": "hatch_coaming",
+   "layer": "skin",
+   "note": "",
+   "bbox_mm": [
+    162.0,
+    67.7,
+    10.1
+   ],
+   "centroid_mm": [
+    130.1,
+    -0.0,
+    18.9
+   ]
+  },
+  {
+   "name": "hatch_skirt",
+   "layer": "skin",
+   "note": "",
+   "bbox_mm": [
+    158.2,
+    63.9,
+    8.1
+   ],
+   "centroid_mm": [
+    129.6,
+    -0.0,
+    19.9
    ]
   },
   {
@@ -2299,12 +2396,12 @@
    "bbox_mm": [
     142.5,
     43.0,
-    47.0
+    50.0
    ],
    "centroid_mm": [
-    117.7,
+    125.5,
     0.0,
-    6.0
+    -0.5
    ]
   },
   {
@@ -2578,17 +2675,17 @@
    ]
   },
   {
-   "name": "spar_centre_10mm",
+   "name": "spar_centre_9mm",
    "layer": "structure",
    "note": "carbon tube",
    "bbox_mm": [
-    10.0,
+    9.0,
     580.0,
-    10.0
+    9.0
    ],
    "centroid_mm": [
     346.0,
-    -0.0,
+    0.0,
     1.2
    ]
   }

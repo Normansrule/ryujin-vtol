@@ -104,9 +104,10 @@ STRUT_KG_G15 = 0.004             # per float: two rods (about 0.9 g each) + boss
 #    thrust tube inside the wing's depth): 10 x 9 mm carbon tube to y +/-290 mm, over the aft float strut. It sits in
 #    two replaceable printed saddle blocks at the body sides (the breakaway fuse, rated in tools/v21/g14.py); the
 #    main-spar halves stay as aft pitch/torsion pins in their loose sockets.
-CENTRE_SPAR_G15 = {"name": "spar_centre_10mm", "r": 0.05, "y": 2.90, "z": 0.012}   # raised 1.2 mm: clears the EDF intake ducts
-SPAR_OD_ID_MM = (10.0, 9.0)         # 0.5 mm wall. An 8 x 7 tube left no fuse window in g14 (flight ultimate = 80 % of the
-                                    # spar); 10 x 9 is 62 % stronger for 2.8 g more. Tube availability UNCONFIRMED
+SPAR_OD_ID_MM = (9.0, 8.0)          # 0.5 mm wall. An 8 x 7 tube left no fuse window in g14 (flight ultimate = 80 % of the
+                                    # spar). G15 drew 10 x 9; G20 takes 9 x 8 (window x1.27, passes both G16 checks, 1.4 g
+                                    # lighter). Tube availability UNCONFIRMED for both sizes
+CENTRE_SPAR_G15 = {"name": "spar_centre_9mm", "r": SPAR_OD_ID_MM[0] / 200, "y": 2.90, "z": 0.012}   # raised 1.2 mm: clears the EDF intake ducts
 SADDLE = {"dx": 0.07, "y0": 0.40, "y1": 0.52, "dz": 0.075}    # each saddle block (full-scale half sizes / y span)
 SADDLE_KG = 0.002                # each, solid PETG: 1.9 g at 1.27 g/cm3 (ESTIMATE)
 SPAR_STRUT_GAP = 0.005           # the aft strut socket stops 0.5 mm (mini) under the spar tube
@@ -126,6 +127,22 @@ PACK_CLEAR = 0.025                     # cell to outer skin (mini 2.5 mm: 1.2 mm
 WING_BOLTS = [(3.10, 0.66), (4.90, 0.66)]   # (x, |y|): clear of the front duct (x 2.32-2.80 at this y) and the intake
 PETG_KG_M2 = AM.PETG_SHELL_KG_M2
 PETG_SOLID_KG_M3 = 1270.0
+LINER_KG_M3 = AM.MATERIALS["lw_asa"]["rho"] * 1000   # G20: pod liners in LW-ASA (were PETG)
+# G20 nose-hatch radial seal (sized in tools/v21/g18.py): a coaming bonded inside the opening and a skirt bonded under
+# the lid, both in one band under the cut; the pack is refitted to keep clear of the band.
+import g18  # noqa: E402
+DRAW_SEAL = True                 # G21: drawn. G20 found no pack fit because the hatch ran only 6 mm past the pack ends,
+                                 # inside the seal's end band; with HATCH_END the 2 x 2 pack fits from a centre of 125 mm
+_SD0 = g18.seal_design({"perimeter_mm": g18.SEAL_PERIMETER_G18_MM})
+# G21: each hatch end runs past the pack by the seal's pack keep-out plus the pack clearance plus 0.5 mm, so the seal's
+# end bands clear the cells. G18 measured the outline (424 mm) on a hatch 6 mm past each pack end: making both ends
+# longer by e lengthens each of the two long sides by 2e, so the loop grows by 4e.
+HATCH_END = (_SD0["pack_clear_needed_mm"] / 100 + PACK_CLEAR + 0.005) if DRAW_SEAL else 0.06
+_SD = g18.seal_design({"perimeter_mm": g18.SEAL_PERIMETER_G18_MM + 4 * (HATCH_END - 0.06) * 100})
+SEAL_GEO = {"skin": g18.SKIN / 100, "coaming_t": g18.COAMING_T / 100, "gap": g18.GAP / 100,
+            "skirt_t": _SD["skirt_t_mm"] / 100, "band": _SD["band_mm"] / 100, "lead": g18.LEAD_IN / 100,
+            "keepout": _SD["pack_clear_needed_mm"] / 100, "lift": g18.LIFT_CLEAR / 100}
+SEAL_INFO: dict = {}             # filled while building: drawn volumes, pack lift-out margin
 
 
 NOSE_STRETCH = 0.50                    # full-scale m inserted ahead of the 1.05 m station (mini 50 mm): room for the pack (40 mm was enough before the V-tail grew)
@@ -221,16 +238,19 @@ def g5_mass_items(oml) -> list:
     """Extra V21 hardware (mini kg) for the sizing: pod liners, drain holes are free, wing bolts."""
     s = 0.1
     liner = pod_liner()
-    liner_kg = abs(float(liner.volume)) * s ** 3 * PETG_SOLID_KG_M3   # G19: a 0.8 mm wall prints solid (was counted as a skin)
+    liner_kg = abs(float(liner.volume)) * s ** 3 * LINER_KG_M3   # G19: a 0.8 mm wall prints solid; G20: in LW-ASA
     xc = float(np.mean([x for _n, x, _y in P.duct_centres()]))
     od, idd = SPAR_OD_ID_MM
     spar_kg = math.pi / 4 * (od ** 2 - idd ** 2) * 2 * CENTRE_SPAR_G15["y"] * 100 * 1.55e-6
     old_kg = math.pi / 4 * (4.0 ** 2 - 2.0 ** 2) * 460 * 1.55e-6
-    return [("G5 drop-in fan pod liners x4 (PETG, ESTIMATE)", xc, 0.0, 0.0, 4 * liner_kg, "propulsion"),
+    return [("G5 drop-in fan pod liners x4 (LW-ASA, ESTIMATE)", xc, 0.0, 0.0, 4 * liner_kg, "propulsion"),
             ("G5 nylon M4 wing shear bolts x4 + heat-set inserts (ESTIMATE)", 4.0, 0.0, 0.0, 0.006, "airframe"),
             (f"G15 centre spar {SPAR_OD_ID_MM[0]:.0f}x{SPAR_OD_ID_MM[1]:.0f} mm one-piece (added over the 4 mm tube, ESTIMATE)", GEO.SPAR_CENTRE_X, 0.0, 0.0, spar_kg - old_kg, "airframe"),
             ("G15 spar saddle blocks x2 (breakaway fuse, PETG, ESTIMATE)", GEO.SPAR_CENTRE_X, 0.0, 0.0, 2 * SADDLE_KG, "airframe"),
-            ("G15 ESC heat patch, 0.5 mm aluminium + pads (ESTIMATE)", sum(PATCH_X) / 2, 0.0, ESC4_POS[1] - 0.05, PATCH_KG, "systems")]
+            ("G15 ESC heat patch, 0.5 mm aluminium + pads (ESTIMATE)", sum(PATCH_X) / 2, 0.0, ESC4_POS[1] - 0.05, PATCH_KG, "systems"),
+] + ([("G20 hatch seal: coaming + skirt (PETG) + 2 latches (ESTIMATE; cord in the seal item)", BAY_FWD, 0.0,
+             HATCH_Z - SEAL_GEO["band"] / 2, (_SD["mass_g"]["coaming"] + _SD["mass_g"]["skirt"] + _SD["mass_g"]["latches"]) / 1000, "systems")]
+           if DRAW_SEAL else [])
 
 
 def pod_liner():
@@ -241,7 +261,9 @@ def pod_liner():
 
 
 # --- sizing + float ------------------------------------------------------------------------------------------------
-BAY_FWD = 1.00                         # forward limit of the pack centre (full-scale m); the fit search decides if it is real
+BAY_FWD = 1.255 if DRAW_SEAL else 1.00   # forward limit of the pack centre (full-scale m). G21: with the seal band kept
+                                         # clear the 2 x 2 pack fits from 1.25 (fit scan, 0.01 steps), so the sizing clips
+                                         # the pack here and reports the CG offset this leaves (gate: 3 mm)
 BELLY_V21: dict = {"x1": 7.0}                   # overrides of the G4 belly (hydro.BELLY keys)
 FLOAT_V21: dict = {"x0": 1.55, "x1": 3.55}                   # overrides of the G4 float x0 / x1 (full-scale m)
 
@@ -328,13 +350,15 @@ def _probe(cells):
     return np.array(pts)
 
 
-def fit_pack(oml, battery_x: float) -> dict:
+def fit_pack(oml, battery_x: float, extra_keep_out: tuple = (), seal_fus=None) -> dict:
     """The 4S2P as two 4-cell bundles (2 x 2 cells lying fore-aft, wired in series), each free to sit at its own
     height, their mean x on the sizing's battery x. Tries the closest spacing first and, for each bundle, the highest
-    position that clears the skin (fuselage + belly), the payload bay and the intake ducts by PACK_CLEAR."""
+    position that clears the skin (fuselage + belly), the payload bay and the intake ducts by PACK_CLEAR.
+    G21: with seal_fus (the fuselage) the pair must also clear the hatch seal band, whose length follows the pack
+    itself, so each pair of bundle heights (highest first) is checked against its own seal_keep_out."""
     parts = {n: m for n, m, _l in oml}
     env = union(parts["fuselage"], H.belly())
-    keep_out = [GEO.bay_box(), GEO.intake_duct(1), GEO.intake_duct(-1)]
+    keep_out = [GEO.bay_box(), GEO.intake_duct(1), GEO.intake_duct(-1), *extra_keep_out]
 
     def frac(cells):
         pts = _probe(cells)
@@ -352,11 +376,29 @@ def fit_pack(oml, battery_x: float) -> dict:
             best = max(best, (f, float(zc)))
         return None, best[0]
 
+    def heights(x):
+        return [float(z) for z in np.arange(0.10, -0.80, -0.01) if frac(_cells("x", (2, 2, 1), x, float(z))) >= 0.999]
+
+    def sealed(xf, xr):
+        hr = heights(xr)
+        for zf in heights(xf):
+            for zr in hr:
+                c = _cells("x", (2, 2, 1), xf, zf) + _cells("x", (2, 2, 1), xr, zr)
+                ko = seal_keep_out(seal_fus, {"mesh": union(*[cyl(p0, p1, CELL_D / 2 - 0.002, 24) for p0, p1 in c])})
+                pts = _probe(c)
+                if float((~ko.contains(pts)).mean()) >= 0.999:
+                    return zf, zr
+        return None, None
+
     tried = []
     for half in np.arange(0.36, 0.84, 0.04):
         xf, xr = battery_x - half, battery_x + half
-        zf, ff = highest(xf)
-        zr, fr = highest(xr)
+        if seal_fus is not None:
+            zf, zr = sealed(xf, xr)
+            ff = fr = 1.0 if zf is not None else 0.0
+        else:
+            zf, ff = highest(xf)
+            zr, fr = highest(xr)
         tried.append({"half_spacing": round(float(half), 2), "front": [round(xf, 2), zf, round(ff, 3)], "rear": [round(xr, 2), zr, round(fr, 3)]})
         if zf is not None and zr is not None:
             cells = _cells("x", (2, 2, 1), xf, zf) + _cells("x", (2, 2, 1), xr, zr)
@@ -423,6 +465,63 @@ def heat_patch():
                 pts += [[x, sg * y, z], [x, sg * y, z + t]]
         plates.append(trimesh.convex.convex_hull(np.array(pts)))
     return union(*plates)
+
+
+def half_widths(mesh, xs, z: float) -> np.ndarray:
+    """Outer half-width of a body (full-scale m) at each x, on the plane z."""
+    sec = mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+    out = []
+    for x in xs:
+        ys = []
+        if sec is not None:
+            for e in sec.entities:
+                v = sec.vertices[e.points]
+                for a, b in zip(v[:-1], v[1:]):
+                    if (a[0] - x) * (b[0] - x) < 0:
+                        ys.append(abs(a[1] + (x - a[0]) / (b[0] - a[0]) * (b[1] - a[1])))
+        out.append(max(ys) if ys else 0.0)
+    return np.array(out)
+
+
+def hatch_x(pack: dict) -> tuple:
+    return pack["mesh"].bounds[0][0] - HATCH_END, pack["mesh"].bounds[1][0] + HATCH_END
+
+
+def seal_prism(fus, x0: float, x1: float, inset: float, z0: float, z1: float, n: int = 40):
+    """A prism inside the hatch opening, inset from the outer skin (at the cut, the narrowest) and the two ends."""
+    xs = np.linspace(x0 + inset, x1 - inset, n)
+    w = np.minimum(half_widths(fus, xs, HATCH_Z), half_widths(fus, xs, z0)) - inset
+    w = np.maximum(w, 0.005)
+    return loft_rings([np.array([[x, -y, z0], [x, y, z0], [x, y, z1], [x, -y, z1]]) for x, y in zip(xs, w)])
+
+
+def seal_keep_out(fus, pack: dict):
+    """Where the pack may not go: the seal band, out to the seal's radial build plus the lift-out clearance."""
+    g = SEAL_GEO
+    x0, x1 = hatch_x(pack)
+    z0 = HATCH_Z - g["band"] - g["lead"]
+    return diff(box(x0 - 0.05, x1 + 0.05, -1, 1, z0, HATCH_Z + 0.001), seal_prism(fus, x0, x1, g["keepout"], z0 - 0.01, HATCH_Z + 0.01))
+
+
+def seal_parts(fus, pack: dict) -> list:
+    g = SEAL_GEO
+    x0, x1 = hatch_x(pack)
+    zc0 = HATCH_Z - g["band"] - g["lead"]
+    zs0 = HATCH_Z - g["band"]
+    i1 = g["skin"]
+    i2 = i1 + g["coaming_t"]
+    i3 = i2 + g["gap"]
+    i4 = i3 + g["skirt_t"]
+    coaming = diff(seal_prism(fus, x0, x1, i1, zc0, HATCH_Z), seal_prism(fus, x0, x1, i2, zc0 - 0.01, HATCH_Z + 0.01))
+    skirt = diff(seal_prism(fus, x0, x1, i3, zs0, HATCH_Z), seal_prism(fus, x0, x1, i4, zs0 - 0.01, HATCH_Z + 0.01))
+    # pack lift-out: the cells (no clearance) must pass the coaming bore with g["lift"] a side
+    pb = pack["mesh"].bounds
+    xs = np.linspace(pb[0][0], pb[1][0], 30)
+    bore = np.minimum(half_widths(fus, xs, HATCH_Z), half_widths(fus, xs, zc0)) - i2
+    SEAL_INFO.update({"coaming_cm3": float(coaming.volume) * 1000, "skirt_cm3": float(skirt.volume) * 1000,
+                      "lift_out_margin_mm": float((bore - CELL_D - g["lift"]).min() * 100),
+                      "x_mm": [x0 * 100, x1 * 100], "band_z_mm": [zc0 * 100, HATCH_Z * 100]})
+    return [("hatch_coaming", coaming, "skin"), ("hatch_skirt", skirt, "skin")]
 
 
 def hull_oml(oml_base, pack: dict) -> list:
@@ -498,13 +597,15 @@ def hull_oml(oml_base, pack: dict) -> list:
         parts.append((f"duct_pod_{dn}", lp, "propulsion"))
     # nose hatch over the pack (gasketed lid, well above the waterline): the pack lifts out upwards
     if pack.get("fits"):
-        x0, x1 = pack["mesh"].bounds[0][0] - 0.06, pack["mesh"].bounds[1][0] + 0.06
+        x0, x1 = hatch_x(pack)
         zcut = HATCH_Z
         i = names["fuselage"]
         n, m, layer = parts[i]
         lid = box(x0, x1, -1, 1, zcut, 2)
         parts[i] = (n, diff(m, lid), layer)
         parts.append(("nose_hatch", inter(m, lid), "skin"))
+        if DRAW_SEAL:
+            parts += seal_parts(m, pack)      # G20: the radial seal's coaming and skirt
     # nylon shear bolts (hardware, not printed)
     for x, y in WING_BOLTS:
         for sd, sg in (("R", 1), ("L", -1)):
@@ -577,7 +678,10 @@ def main(argv) -> int:
     c["roll"] = roll
     print("  roll (wings flooded): " + ", ".join(f"{r['heel_deg']} deg GZ {r.get('gz_mm', float('nan')):+.1f} mm" for r in roll["rows"])
           + f"; a low-side fan exit reaches the water at {roll['downflooding_heel_deg']} deg (exit scarf {EXIT_SCARF * 100:.0f} mm)")
-    pack = fit_pack(oml, c["battery_x_mm"] / 100)
+    pack_g19 = {k: v for k, v in fit_pack(oml, c["battery_x_mm"] / 100).items() if k not in ("mesh", "tried")}
+    fus = next(m for n, m, _l in oml if n == "fuselage")
+    # G21: the pack clear of the hatch seal band (the band's length follows the pack)
+    pack = fit_pack(oml, c["battery_x_mm"] / 100, seal_fus=fus if DRAW_SEAL else None)
     print("  pack fit:", {k: v for k, v in pack.items() if k not in ("mesh", "tried")})
     if not pack["fits"]:
         print("  tries:", pack["tried"])
@@ -598,6 +702,9 @@ def main(argv) -> int:
     if "--no-build" not in argv:
         r = build(c, pack)
         out["g15"]["strut_embed_wing_mm"] = {k: v * 100 for k, v in STRUT_EMBED_ACTUAL.items() if k in ("F", "A")}  # set while building
+        out["g20_seal"] = dict(SEAL_INFO, drawn=DRAW_SEAL, pack_g19=pack_g19, geo_mm={k: v * 100 for k, v in SEAL_GEO.items()},
+                               hatch_end_mm=HATCH_END * 100, perimeter_mm=g18.SEAL_PERIMETER_G18_MM + 4 * (HATCH_END - 0.06) * 100,
+                               pack_fits_with_seal_band=False if not DRAW_SEAL else pack["fits"])
         out["g15"]["wing_top_z_mm_at_aft_strut"] = STRUT_EMBED_ACTUAL.get("wing_top_z", float("nan")) * 100
         ch = r["checks"]
         out["checks"] = ch

@@ -13,17 +13,17 @@
    "area": "hatch",
    "item": "vertical lid end faces",
    "status": "PASS",
-   "value": "721 mm2 of vertical end face (CAD) lies outside the seal loop",
+   "value": "764 mm2 of vertical end face (CAD) lies outside the seal loop",
    "basis": "The seal loop runs in one horizontal band 8.1 mm tall under the 24 mm cut; the skirt's end bars close the lid's two vertical ends as bulkheads.",
    "action": ""
   },
   {
    "area": "hatch",
    "item": "seal in the CAD: mass and pack room",
-   "status": "FLAG",
-   "value": "+21.8 g (lift T/W 1.881 -> 1.861); the pack needs 8.0 mm to the skin in the seal band, G5 leaves 2.5 mm",
-   "basis": "Seal outline from the CAD cut face: 424 mm round, 154 x 70 mm. Coaming 1.6 mm + skirt 3.85 mm, solid PETG; the cord is already in the G5 20 g seal item.",
-   "action": "Not drawn yet: the G5 pack fit has to keep out of the seal band (the bundles drop) and the mass has to be found first, or the 1.9 lift T/W gate is accepted lower. Alek's call."
+   "status": "PASS",
+   "value": "drawn (G21): 22.7 g in the ledger, lift T/W 1.914; the pack clears the seal band (8.0 mm from the skin) and lifts out with 0.97 mm to spare; hatch ends 11.0 mm past the pack",
+   "basis": "Seal outline from the CAD cut face: 446 mm round, 164 x 70 mm. Coaming 1.6 mm + skirt 3.85 mm, solid PETG; the cord is already in the G5 20 g seal item. G20's 'no fit' came from the hatch running only 6 mm past the pack ends, inside the seal's end band. G21 lengthens both ends, refits the 2 x 2 pack clear of the band (centre 12.6 mm, so the CG sits +1.2 mm from the fan centre, gate 3 mm) and draws hatch_coaming + hatch_skirt.",
+   "action": "Not leak-tested, so not waterproof: seal coupon, then the W3 leak test on the real hatch."
   },
   {
    "area": "fits",
@@ -37,16 +37,16 @@
  "data": {
   "outline": {
    "z_mm": 24.0,
-   "perimeter_mm": 423.9301768865151,
-   "area_mm2": 9436.215635707122,
-   "length_mm": 154.49999237060547,
-   "width_mm": 69.81203079223633,
+   "perimeter_mm": 446.2752772148433,
+   "area_mm2": 10207.230617517722,
+   "length_mm": 164.39999389648438,
+   "width_mm": 70.17515563964844,
    "x_mm": [
-    40.40235137939453,
-    194.90234375
+    43.30000305175781,
+    207.6999969482422
    ],
-   "vertical_end_face_mm2": 721.4264509043194,
-   "height_mm": 11.799530029296875
+   "vertical_end_face_mm2": 763.7753979661037,
+   "height_mm": 11.929157257080078
   },
   "seal": {
    "gland_range_mm": [
@@ -156,14 +156,18 @@
    "pack_clear_needed_mm": 7.95,
    "pack_clear_g5_mm": 2.5,
    "mass_g": {
-    "coaming": 8.700403806277327,
-    "skirt": 8.08663769618103,
+    "coaming": 9.158996769335673,
+    "skirt": 8.512879422984021,
     "latches": 5.0,
-    "cord (in the G5 20 g seal item)": 6.126353274971807
+    "cord (in the G5 20 g seal item)": 6.44926960893374
    },
-   "added_g": 21.787041502458358,
-   "tw_after": 1.8613160806416702,
-   "tw_now": 1.8813938057252764
+   "added_g": 22.671876192319694,
+   "tw_after": 1.9138152533331085,
+   "tw_now": 1.9138152533331085,
+   "g20": {
+    "drawn": true,
+    "pack_fits_with_seal_band": true
+   }
   },
   "wing_bolts": {
    "hole_mm": 4.8,
