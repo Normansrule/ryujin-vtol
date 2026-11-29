@@ -63,6 +63,7 @@ class World:
         self.rc_ok = True
         self.volts = {}
         self.adc_pin = None
+        self.pack_c = None                 # battery-monitor temperature (degC); None = no thermistor
 
     def install(self, L):
         g = L.globals()
@@ -79,7 +80,8 @@ class World:
                     airspeed_EAS=lambda _s: w.airspeed)
         adc = mk(set_pin=lambda _s, pin: setattr(w, "adc_pin", pin) or True, voltage_average=lambda _s: w.volts.get(w.adc_pin, 0.0))
         g.analog = mk(channel=lambda _s: adc)
-        g.battery = mk(capacity_remaining_pct=lambda _s, i: w.batt, current_amps=lambda _s, i: w.amps)
+        g.battery = mk(capacity_remaining_pct=lambda _s, i: w.batt, current_amps=lambda _s, i: w.amps,
+                       get_temperature=lambda _s, i: w.pack_c)
         g.gpio = mk(pinMode=lambda _s, pin, mode: None, read=lambda _s, pin: bool(w.gpio_level.get(pin, 0)))
         sw = mk(get_aux_switch_pos=lambda _s: w.switch)
         ych = mk(norm_input=lambda _s: w.yaw)
@@ -90,7 +92,8 @@ class World:
                       set_aux_auth_passed=lambda _s, i: setattr(w, "auth", (True, "")),
                       set_aux_auth_failed=lambda _s, i, msg: setattr(w, "auth", (False, msg)))
         g.quadplane = mk(in_vtol_mode=lambda _s: w.vtol, in_assisted_flight=lambda _s: w.assisted)
-        g.vehicle = mk(set_mode=lambda _s, m: setattr(w, "mode", m) or True, get_likely_flying=lambda _s: w.flying)
+        g.vehicle = mk(set_mode=lambda _s, m: setattr(w, "mode", m) or True, get_likely_flying=lambda _s: w.flying,
+                       get_mode=lambda _s: w.mode)
         g.SRV_Channels = mk(find_channel=lambda _s, f: w.functions.get(f),
                             set_output_pwm=lambda _s, f, pwm: w.pwm_out.__setitem__(f, pwm),
                             get_output_pwm=lambda _s, f: w.edf_pwm if f == 70 else None,
@@ -302,6 +305,55 @@ def test_current_share():
           "no current reading: does nothing and warns once")
 
 
+def test_pack_heat():
+    print("pack heat guard (G25)")
+    import g14
+    w = World()
+    _L, fn = load("ryujin_heat.lua", w)
+    w.amps = 26.5
+    fn = run(fn, w, n=1, dt=200)                     # first call starts the clock at RYH_TAMB
+    fn = run(fn, w, n=5 * 60 * 5, dt=200)            # 5 min at the G14 hover current
+    want = g14.pack_temp_after(26.5, 300.0, 0.015) - g14.T_AMB + w.params["RYH_TAMB"]
+    check(abs(w.params["RYH_TEMP"] - want) < 0.05,
+          f"5 min at 26.5 A matches the G14 model: {w.params['RYH_TEMP']:.2f} vs {want:.2f} degC")
+    mins = g14.pack_minutes_to_limit(26.5, 0.015) - 5.0            # RYH_TAMB 35 = g14.T_AMB
+    check(abs(w.params["RYH_MIN"] - mins) < 0.05, f"hover minutes left match G14: {w.params['RYH_MIN']:.2f} vs {mins:.2f}")
+    check(not any("RYH:" in m and "pack about" in m for _s, m in w.text), "under RYH_WARN: no warning yet")
+    fn = run(fn, w, n=5 * 60 * 5, dt=200)            # 10 min: past 55 and 60 degC
+    warns = [m for _s, m in w.text if "pack about" in m]
+    check(len(warns) == 1, f"one warning at RYH_WARN ({warns[:1]})")
+    check(not any("PACK HOT" in m for _s, m in w.text), "disarmed: no repeating limit message")
+    w.armed, w.vtol, w.mode = True, True, 19         # QLOITER
+    fn = run(fn, w, n=1, dt=200)
+    check(any(s == 2 and "PACK HOT" in m for s, m in w.text), "armed over RYH_LIMIT: a critical message")
+    check(w.mode == 19, "RYH_ACT 0 (default): warns only, the mode is left alone")
+    n0 = sum("PACK HOT" in m for _s, m in w.text)
+    fn = run(fn, w, n=25, dt=200)                    # 5 s: no repeat yet
+    fn2 = run(fn, w, n=30, dt=200)                   # 11 s in all: one repeat
+    check(sum("PACK HOT" in m for _s, m in w.text) == n0 + 1, "the limit message repeats every 10 s, not every loop")
+    w.params["RYH_ACT"] = 1
+    fn2 = run(fn2, w, n=1, dt=200)
+    check(w.mode == 20, "RYH_ACT 1, in VTOL over the limit: QLAND")
+    w.mode = 19
+    fn2 = run(fn2, w, n=10, dt=200)
+    check(w.mode == 19, "switches only once: the pilot can take the mode back")
+    w2 = World()
+    _L, fn3 = load("ryujin_heat.lua", w2)
+    w2.amps, w2.pack_c = 2.0, 58.0
+    fn3 = run(fn3, w2, n=3, dt=200)
+    check(abs(w2.params["RYH_TEMP"] - 58.0) < 0.01 and any("pack about" in m for _s, m in w2.text),
+          "a pack thermistor reading above the model is used")
+    w2.armed, w2.vtol, w2.mode, w2.params["RYH_ACT"] = True, False, 5, 1
+    w2.pack_c = 61.0
+    fn3 = run(fn3, w2, n=3, dt=200)
+    check(w2.mode == 5, "RYH_ACT 1 does not change modes in forward flight (not VTOL)")
+    w3 = World()
+    _L, fn4 = load("ryujin_heat.lua", w3)
+    fn4 = run(fn4, w3, n=5, dt=200)
+    check(sum("no battery current" in m for _s, m in w3.text) == 1 and w3.params["RYH_TEMP"] == 0,
+          "no current reading: does nothing and warns once")
+
+
 def test_param_file():
     print("bench param file")
     txt = (ROOT / "config" / "ardupilot" / "ryujin_v21_mini_BENCH_ONLY.param").read_text()
@@ -317,6 +369,7 @@ if __name__ == "__main__":
     test_water_mode()
     test_vanes()
     test_current_share()
+    test_pack_heat()
     test_param_file()
     print(f"G6 tests: {len(FAILS)} FAIL")
     sys.exit(1 if FAILS else 0)

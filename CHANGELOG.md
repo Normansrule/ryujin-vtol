@@ -2,6 +2,29 @@
 
 ## Unreleased (branch v21-g14-build-readiness)
 
+V21 G25: pack heat guard (ESTIMATE, bench only). config/ardupilot/scripts/ryujin_heat.lua runs G14's adiabatic pack
+model on board from the battery current (or a pack thermistor if higher): a warning at RYH_WARN 55 degC with the
+minutes left, a critical message at RYH_LIMIT 60 degC, and an optional QLAND in hover (RYH_ACT 1, off by default).
+13 off-board Lua checks, matched to the G14 model. The G14 pack-heat FLAG stays until a thermocouple confirms it.
+See docs/V21_G25_PACK_HEAT.md.
+
+V21 G24: the weigh-in kit (ESTIMATE). tools/v21/g24_weighin.py: 98 rows (each print piece, each bought item, the
+pack) with expected grams; `--set <row> <grams>` records one weight, rolls complete parts into measured_g for G14, flags
+weights more than 3 sigma off, ranks what to weigh first, and gives the trim (nose ballast, or how far aft to cut the
+nose piece's pack bay). Generated bench sheet docs/V21_WEIGH_SHEET.md. Fixed G14: the trim target no longer moves with
+weighed parts, and a weighed pack is read. No design change: G14 0 FAIL, 12 FLAG, 19 PASS. See docs/V21_G24_WEIGHIN.md.
+
+V21 G23: blueprint sheets (ESTIMATE). tools/v21/g23_blueprint.py draws a general arrangement (top, side, front, 14
+numbered systems) from the CAD meshes and a power-and-signal schematic from the bench param file, in light line work on
+blue (docs/blueprint/*.svg). Fixed the setup sheet datum: the CG target is 396 mm behind the nose tip (model x 346),
+not 346 mm; the pack 176 mm (model x 126). No design change: 1,989.9 g, T/W 1.910, G14 0 FAIL, 12 FLAG, 19 PASS. See
+docs/V21_G23_BLUEPRINT.md.
+
+V21 G22: CG trim (ESTIMATE). A 109 g nose ballast cup (4.3 g empty), and the nose piece printed after the weigh-in so
+its hatch goes where the weighed CG puts the pack (up to 20 mm aft). 1,989.9 g, lift T/W 1.910, CG +0.4 mm. G14 0 FAIL,
+12 FLAG, 19 PASS: the trim FLAG stays (tail ballast in 23 % of cases, P(T/W >= 1.9) 52 % after trim). The weigh-in is
+the next real step. See docs/V21_G22_TRIM.md.
+
 V21 G21: the nose-hatch seal is drawn (ESTIMATE, not leak-tested). The hatch ends now clear the seal's end bands, and
 the 2x2 pack sits 12.6 mm further aft (centre 125.5 mm). The mini is 1,985.6 g, lift T/W 1.914, and the CG is 1.2 mm aft
 of the fan centre (gate 3 mm). G14 0 FAIL, 12 FLAG, 19 PASS; G18 4 PASS; G17 3 PASS. See docs/V21_G21_SEAL.md.

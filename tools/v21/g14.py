@@ -525,8 +525,10 @@ def thermal(sizing: dict, g15: dict | None = None) -> tuple[list, dict]:
                        f"{nom['hover_min_to_limit']:.1f} min; a 10 mOhm cell reaches it after {lo['hover_min_to_limit']:.1f} min",
                        f"{i_hover:.1f} A through 2 cells in parallel ({i_hover / 2:.1f} A each), adiabatic (the sealed nose sheds "
                        "almost nothing). 4S2P doubles each cell's current against the V20 4S3P, and heat goes with the square.",
-                       "Choose a cell with DCIR <= 10 mOhm; keep hover segments short (a normal QuadPlane sortie hovers 1-3 min); "
-                       "measure the pack temperature at the end of the W1 full-length hover on the stand."))
+                       "Choose a cell with DCIR <= 10 mOhm; keep hover segments short (a normal QuadPlane sortie hovers 1-3 min). "
+                       "G25: ryujin_heat.lua runs this same model on board (warns at RYH_WARN 55 degC, critical at RYH_LIMIT; "
+                       "RYH_ACT 1 = QLAND in hover, off by default); set RYH_DCIR from the cell's datasheet. Stays a FLAG until "
+                       "a thermocouple on the pack at the end of the W1 full-length hover confirms the model."))
     return out, data
 
 
@@ -679,6 +681,7 @@ PRINTED_COMMON = 0.15           # plus one shared factor on every printed part: 
 VENDOR_KEYS = ("EDF Freewing E7206", "4-in-1 ESC (Hobbywing", "EDF ESC (Hobbywing")
 ALLOWANCE_KEYS = ("wiring", "glue", "sealed bay", "conformal", "linkages", "hinge wires")
 PRINTED_HINT = ("hull:", "G5 drop-in", "spray rails", "skid shoe")
+BATTERY_KEY = "battery"         # G24: the weighed pack goes under this name in config/v21_part_masses.json measured_g
 
 
 def basis_of(name: str, group: str, measured: dict) -> str:
@@ -700,29 +703,57 @@ def load_measured() -> dict:
     return {k: v / 1000 for k, v in d.items() if isinstance(v, (int, float))}
 
 
+TRIM_TOL_MM = 1.0              # G22: trim the CG to within this of the fan centre (the gate is 3 mm)
+TAIL_BALLAST_X_MM = 1000.0     # where tail ballast would go (aft fuselage, no pocket drawn; ESTIMATE)
+
+
+def trim_ballast(m: float, x: float, target: float, trim: dict) -> tuple[float, float]:
+    """Ballast (kg) in the nose cup and at the tail to bring a CG at x (mm, mass m kg) to within TRIM_TOL_MM of target.
+    A forward CG first uses the pack's aft room (the nose piece printed after the weigh-in)."""
+    if not trim:
+        return 0.0, 0.0
+    off = x - target
+    if off > TRIM_TOL_MM:                                    # aft: the pack cannot go forward, so nose ballast
+        e = off - TRIM_TOL_MM
+        return m * e / (target + TRIM_TOL_MM - trim["cup_x_mm"]), 0.0
+    if off < -TRIM_TOL_MM:                                   # forward: slide the pack aft, then tail ballast
+        e = -off - TRIM_TOL_MM - trim["pack_aft_room_mm"] * PACK_KG / m
+        return (0.0, m * e / (TAIL_BALLAST_X_MM - target + TRIM_TOL_MM)) if e > 0 else (0.0, 0.0)
+    return 0.0, 0.0
+
+
 def mass_cg(ledger: list, sizing: dict, n: int = 4000, seed: int = 21) -> tuple[list, dict]:
     out, data = [], {}
     measured = load_measured()
-    batt_kg = 0.58
+    batt_kg = measured.get(BATTERY_KEY, PACK_KG)                # G24: the pack can be weighed too
+    batt_band = BASIS_BAND["measured"] if BATTERY_KEY in measured else 0.03
     batt_x = sizing["battery_x_mm"]
     rows = []
     for name, kg, p, g in ledger:
+        if name == BATTERY_KEY:
+            continue
         b = basis_of(name, g, measured)
         rows.append({"name": name, "kg": measured.get(name, kg), "x_mm": p[0] * 100, "basis": b})
     by_basis = {}
     for r in rows:
         by_basis[r["basis"]] = by_basis.get(r["basis"], 0.0) + r["kg"] * 1000
-    by_basis["battery (class)"] = batt_kg * 1000
+    bb = "measured" if BATTERY_KEY in measured else "battery (class)"
+    by_basis[bb] = by_basis.get(bb, 0.0) + batt_kg * 1000
     m0 = sum(r["kg"] for r in rows) + batt_kg
     x0 = (sum(r["kg"] * r["x_mm"] for r in rows) + batt_kg * batt_x) / m0
     data["ledger_g_by_basis"] = by_basis
     data["mass_g"] = m0 * 1000
     data["cg_x_mm"] = x0
+    # the fan centre: fixed by the sizing (G21: its CG can sit off it, inside 3 mm). G24: not from x0, which moves as
+    # parts are weighed
+    target = sizing["cg_m"][0] * 1000 - sizing.get("cg_offset_mm", 0.0)
+    trim = json.loads(G5_JSON.read_text()).get("g22_trim", {}) if G5_JSON.exists() else {}
     rng = random.Random(seed)
     masses, shifts, tws = [], [], []
+    nose_g, tail_g, tws_trim = [], [], []
     t_fan = HOVER_FAN_T_MAX_KG
     for _ in range(n):
-        m = batt_kg * (1 + rng.gauss(0, 0.03))
+        m = batt_kg * (1 + rng.gauss(0, batt_band))
         mx = m * batt_x
         common = rng.gauss(0, PRINTED_COMMON)
         for r in rows:
@@ -731,9 +762,13 @@ def mass_cg(ledger: list, sizing: dict, n: int = 4000, seed: int = 21) -> tuple[
             m += k
             mx += k * r["x_mm"]
         # the pack is slid to put the CG back on the fan centre: how far?
-        shifts.append((x0 * m - mx) / batt_kg)
+        shifts.append((target * m - mx) / batt_kg)
         masses.append(m)
         tws.append(4 * t_fan / m)
+        nb, tb = trim_ballast(m, mx / m, target, trim)
+        nose_g.append(1000 * nb)
+        tail_g.append(1000 * tb)
+        tws_trim.append(4 * t_fan / (m + nb + tb))
     masses.sort()
     shifts_abs = sorted(abs(s) for s in shifts)
     p = lambda arr, q: arr[min(len(arr) - 1, int(q * len(arr)))]  # noqa: E731
@@ -742,6 +777,13 @@ def mass_cg(ledger: list, sizing: dict, n: int = 4000, seed: int = 21) -> tuple[
     data["monte_carlo"] = {"n": n, "mass_g_p10_p50_p90": [1000 * p(masses, q) for q in (0.1, 0.5, 0.9)],
                            "pack_shift_mm_p50_p95": [p(shifts_abs, 0.5), p(shifts_abs, 0.95)],
                            "p_tw_ge_1p9": p_tw, "fan_kg_needed_p90": fan_p90}
+    if trim:
+        nose_s, tail_s = sorted(nose_g), sorted(tail_g)
+        data["monte_carlo"]["g22_trim"] = {
+            "nose_ballast_g_p50_p90_p95": [p(nose_s, q) for q in (0.5, 0.9, 0.95)],
+            "p_nose_fits_cup": sum(1 for g in nose_g if g <= trim["cup_capacity_g"]) / n,
+            "tail_ballast_g_p95": p(tail_s, 0.95), "p_tail_needed": sum(1 for g in tail_g if g > 0) / n,
+            "p_tw_ge_1p9_after_trim": sum(1 for t in tws_trim if t >= 1.9) / n}
     out.append(finding("mass", "ledger reproduces the G5 sizing", PASS if abs(m0 * 1000 - sizing["mass_g"]) < 1 and abs(x0 - sizing["cg_m"][0] * 1000) < 1.5 else FAIL,
                        f"{m0 * 1000:.1f} g, CG x {x0:.1f} mm (G5 {sizing['mass_g']:.1f} g, {sizing['cg_m'][0] * 1000:.1f} mm)",
                        "analysis/v21_mass_ledger.json is the G5 item list with positions; weighed parts in config/v21_part_masses.json "
@@ -751,7 +793,8 @@ def mass_cg(ledger: list, sizing: dict, n: int = 4000, seed: int = 21) -> tuple[
                        f"{est:.0f} of {m0 * 1000:.0f} g unweighed; " + ", ".join(f"{k} {v:.0f} g" for k, v in by_basis.items()),
                        f"1-sigma bands: {', '.join(f'{k} {100 * v:.1f} %' for k, v in BASIS_BAND.items())}, plus "
                        f"{100 * PRINTED_COMMON:.0f} % shared by all printed parts (ESTIMATE).",
-                       "Weigh every printed part off the P1S and every bought part on arrival into config/v21_part_masses.json, "
+                       "Weigh every printed part off the P1S and every bought part on arrival: "
+                       "python3 tools/v21/g24_weighin.py --set <row> <grams> (docs/V21_WEIGH_SHEET.md lists the rows), "
                        "then re-run this tool."))
     out.append(finding("mass", "lift T/W >= 1.9 across the mass uncertainty", PASS if p_tw >= 0.9 else (FLAG if p_tw >= 0.5 else FAIL),
                        f"P(T/W >= 1.9) = {100 * p_tw:.0f} %; mass P10/P50/P90 "
@@ -760,11 +803,28 @@ def mass_cg(ledger: list, sizing: dict, n: int = 4000, seed: int = 21) -> tuple[
                        "Fan thrust held at the 0.95 kg ESTIMATE; G10 found only 5.9 g of mass headroom at T/W 1.9.",
                        "W1 measured thrust and W2 weighed mass decide it; water tests without the 25 g payload module (G10)."))
     s95 = data["monte_carlo"]["pack_shift_mm_p50_p95"][1]
-    out.append(finding("mass", "pack travel needed to put the CG back on the fan centre", PASS if s95 <= 10 else FLAG,
-                       f"P50 {data['monte_carlo']['pack_shift_mm_p50_p95'][0]:.1f} mm, P95 {s95:.1f} mm",
-                       "The sizing slides the 580 g pack to set the CG; the printed nose has no slide range designed in. Since G21 "
-                       "the pack sits at its forward limit (the seal band) inside a hatch sized round it, so it cannot slide at all.",
-                       "Trim with a ballast pocket in the nose tip (forward) and the pack's aft room only if the hatch is lengthened aft."))
+    t = data["monte_carlo"].get("g22_trim")
+    if not t:
+        out.append(finding("mass", "pack travel needed to put the CG back on the fan centre", PASS if s95 <= 10 else FLAG,
+                           f"P50 {data['monte_carlo']['pack_shift_mm_p50_p95'][0]:.1f} mm, P95 {s95:.1f} mm",
+                           "The sizing slides the 580 g pack to set the CG; the printed nose has no slide range designed in.",
+                           "Re-run the full G5 build: it sizes the G22 trim (nose ballast cup, pack placed by the weigh-in)."))
+    else:
+        nb = t["nose_ballast_g_p50_p90_p95"]
+        ok = t["p_nose_fits_cup"] >= 0.95 and t["p_tail_needed"] <= 0.05
+        out.append(finding("mass", "CG trim: nose ballast cup + pack placed by the weigh-in (G22)", PASS if ok else FLAG,
+                           f"aft CG: nose ballast P50/P90/P95 {nb[0]:.0f}/{nb[1]:.0f}/{nb[2]:.0f} g against a {trim['cup_capacity_g']:.0f} g "
+                           f"cup (fits in {100 * t['p_nose_fits_cup']:.0f} % of cases); forward CG: pack up to "
+                           f"{trim['pack_aft_room_mm']:.0f} mm aft, then tail ballast in {100 * t['p_tail_needed']:.0f} % of cases "
+                           f"(P95 {t['tail_ballast_g_p95']:.0f} g); P(T/W >= 1.9) after trim {100 * t['p_tw_ge_1p9_after_trim']:.0f} %",
+                           f"Trim to within {TRIM_TOL_MM:.0f} mm of the fan centre. The pack cannot go forward of the seal band, so an "
+                           f"aft CG takes ballast in the nose cup (x {trim['cup_x_mm']:.0f} mm, lead shot in epoxy at "
+                           f"{trim['ballast_rho_g_cm3']} g/cm3, ESTIMATE). A forward CG is met by printing the nose piece "
+                           f"({trim['nose_piece']}) last, with its hatch and pack bay cut where the weighed CG puts the pack, up to "
+                           f"{trim['pack_aft_room_mm']:.0f} mm aft before the hatch reaches the joint. Past that, tail ballast "
+                           f"(x {TAIL_BALLAST_X_MM:.0f} mm, no pocket drawn).",
+                           "Weigh every part, re-run G5 with the weighed masses, then print the nose piece; hang-check and fill "
+                           "the cup (setup sheet)."))
     return out, data
 
 

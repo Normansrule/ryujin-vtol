@@ -21,8 +21,8 @@
    "area": "hatch",
    "item": "seal in the CAD: mass and pack room",
    "status": "PASS",
-   "value": "drawn (G21): 22.7 g in the ledger, lift T/W 1.914; the pack clears the seal band (8.0 mm from the skin) and lifts out with 0.97 mm to spare; hatch ends 11.0 mm past the pack",
-   "basis": "Seal outline from the CAD cut face: 446 mm round, 164 x 70 mm. Coaming 1.6 mm + skirt 3.85 mm, solid PETG; the cord is already in the G5 20 g seal item. G20's 'no fit' came from the hatch running only 6 mm past the pack ends, inside the seal's end band. G21 lengthens both ends, refits the 2 x 2 pack clear of the band (centre 12.6 mm, so the CG sits +1.2 mm from the fan centre, gate 3 mm) and draws hatch_coaming + hatch_skirt.",
+   "value": "drawn (G21): 22.7 g in the ledger, lift T/W 1.910; the pack clears the seal band (8.0 mm from the skin) and lifts out with 0.97 mm to spare; hatch ends 11.0 mm past the pack",
+   "basis": "Seal outline from the CAD cut face: 446 mm round, 164 x 70 mm. Coaming 1.6 mm + skirt 3.85 mm, solid PETG; the cord is already in the G5 20 g seal item. G20's 'no fit' came from the hatch running only 6 mm past the pack ends, inside the seal's end band. G21 lengthens both ends, refits the 2 x 2 pack clear of the band (centre 12.6 mm, so the CG sits +0.4 mm from the fan centre, gate 3 mm) and draws hatch_coaming + hatch_skirt.",
    "action": "Not leak-tested, so not waterproof: seal coupon, then the W3 leak test on the real hatch."
   },
   {
@@ -162,8 +162,8 @@
     "cord (in the G5 20 g seal item)": 6.44926960893374
    },
    "added_g": 22.671876192319694,
-   "tw_after": 1.9138152533331085,
-   "tw_now": 1.9138152533331085,
+   "tw_after": 1.9096636511827871,
+   "tw_now": 1.9096636511827871,
    "g20": {
     "drawn": true,
     "pack_fits_with_seal_band": true

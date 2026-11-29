@@ -238,6 +238,7 @@ def g5_mass_items(oml) -> list:
     """Extra V21 hardware (mini kg) for the sizing: pod liners, drain holes are free, wing bolts."""
     s = 0.1
     liner = pod_liner()
+    cup = nose_pocket()[0]
     liner_kg = abs(float(liner.volume)) * s ** 3 * LINER_KG_M3   # G19: a 0.8 mm wall prints solid; G20: in LW-ASA
     xc = float(np.mean([x for _n, x, _y in P.duct_centres()]))
     od, idd = SPAR_OD_ID_MM
@@ -248,9 +249,31 @@ def g5_mass_items(oml) -> list:
             (f"G15 centre spar {SPAR_OD_ID_MM[0]:.0f}x{SPAR_OD_ID_MM[1]:.0f} mm one-piece (added over the 4 mm tube, ESTIMATE)", GEO.SPAR_CENTRE_X, 0.0, 0.0, spar_kg - old_kg, "airframe"),
             ("G15 spar saddle blocks x2 (breakaway fuse, PETG, ESTIMATE)", GEO.SPAR_CENTRE_X, 0.0, 0.0, 2 * SADDLE_KG, "airframe"),
             ("G15 ESC heat patch, 0.5 mm aluminium + pads (ESTIMATE)", sum(PATCH_X) / 2, 0.0, ESC4_POS[1] - 0.05, PATCH_KG, "systems"),
+            ("G22 nose ballast cup, empty (PETG, ESTIMATE)", float(cup.center_mass[0]), 0.0, 0.0,
+             abs(float(cup.volume)) * s ** 3 * PETG_SOLID_KG_M3, "airframe"),
 ] + ([("G20 hatch seal: coaming + skirt (PETG) + 2 latches (ESTIMATE; cord in the seal item)", BAY_FWD, 0.0,
              HATCH_Z - SEAL_GEO["band"] / 2, (_SD["mass_g"]["coaming"] + _SD["mass_g"]["skirt"] + _SD["mass_g"]["latches"]) / 1000, "systems")]
            if DRAW_SEAL else [])
+
+
+# G22 CG trim. The pack cannot slide since G21 (its forward limit is the seal band), so an aft CG is trimmed with
+# ballast in a printed cup in the nose tip, filled through the hatch bay (open end aft) and capped with a glued disc.
+# A forward CG is trimmed by placing the pack further aft: print the nose piece (fuselage_p6, hatch and pack bay) last,
+# after the weigh-in, so its hatch is cut where the weighed CG puts the pack. Full-scale m.
+NOSE_POCKET = {"x0": -0.12, "x_step": 0.0, "x1": 0.32, "r_small": 0.08, "r_big": 0.12, "wall": 0.010}
+BALLAST_RHO_G_CM3 = 6.5          # lead shot set in epoxy (about 60 % packed lead + resin): ESTIMATE, UNCONFIRMED
+JOINT_MARGIN_MM = 5.0            # the hatch's aft end stays this far ahead of the nose piece's joint
+
+
+def nose_pocket():
+    """The ballast cup (shell) and its cavity, on the nose axis (z 0), closed at the tip and open aft."""
+    a = NOSE_POCKET
+    w = a["wall"]
+    outer = union(cyl([a["x0"] - w, 0, 0], [a["x_step"] + 0.005, 0, 0], a["r_small"] + w, 48),
+                  cyl([a["x_step"], 0, 0], [a["x1"], 0, 0], a["r_big"] + w, 48))
+    cavity = union(cyl([a["x0"], 0, 0], [a["x_step"] + 0.005, 0, 0], a["r_small"], 48),
+                   cyl([a["x_step"], 0, 0], [a["x1"] + 0.01, 0, 0], a["r_big"], 48))
+    return diff(outer, cavity), inter(outer, cavity)
 
 
 def pod_liner():
@@ -606,6 +629,7 @@ def hull_oml(oml_base, pack: dict) -> list:
         parts.append(("nose_hatch", inter(m, lid), "skin"))
         if DRAW_SEAL:
             parts += seal_parts(m, pack)      # G20: the radial seal's coaming and skirt
+    parts.append(("nose_ballast_cup", nose_pocket()[0], "skin"))   # G22: printed solid, bonded in the nose tip
     # nylon shear bolts (hardware, not printed)
     for x, y in WING_BOLTS:
         for sd, sg in (("R", 1), ("L", -1)):
@@ -725,6 +749,23 @@ def main(argv) -> int:
         out_dir.mkdir(parents=True, exist_ok=True)
         plain.export(out_dir / "duct_pod_PLAIN_W1_test_and_fallback.stl")
         print(f"  wrote cad/v21/mini/test/duct_pod_PLAIN_W1_test_and_fallback.stl (watertight {plain.is_watertight})")
+        # G22 CG trim: the ballast cup's capacity, and how far aft the pack (and its hatch) can go inside the nose piece
+        import trimesh
+        hx0, hx1 = (v * 100 for v in hatch_x(pack)) if pack.get("fits") else (float("nan"), float("nan"))
+        piece = None
+        for f in sorted((ROOT / "cad" / "v21" / "mini" / "stl").glob("fuselage_p*.stl")):
+            b = trimesh.load(f).bounds
+            if b[0][0] <= hx0 <= b[1][0]:
+                piece = (f.stem, float(b[1][0]))
+        cup, cav = nose_pocket()
+        cap_cm3 = abs(float(cav.volume)) * 1e3      # full-scale m3 -> mini cm3 (x 0.1^3 x 1e6)
+        out["g22_trim"] = {"nose_piece": piece[0] if piece else None, "nose_piece_end_mm": piece[1] if piece else None,
+                           "hatch_x_mm": [hx0, hx1], "joint_margin_mm": JOINT_MARGIN_MM,
+                           "pack_aft_room_mm": (piece[1] - JOINT_MARGIN_MM - hx1) if piece else 0.0,
+                           "cup_x_mm": float(cav.center_mass[0]) * 100, "cup_cavity_cm3": cap_cm3,
+                           "ballast_rho_g_cm3": BALLAST_RHO_G_CM3, "cup_capacity_g": cap_cm3 * BALLAST_RHO_G_CM3,
+                           "cup_empty_g": abs(float(cup.volume)) * 1e3 * PETG_SOLID_KG_M3 / 1000}
+        print("  G22 trim:", out["g22_trim"])
     (ROOT / "analysis" / "v21_g5.json").write_text(json.dumps(out, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)))
     print(f"wrote analysis/v21_g5.json ({time.time() - t0:.0f} s)")
     return 0

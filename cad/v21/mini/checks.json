@@ -57,6 +57,7 @@
   "nose_hatch": true,
   "hatch_coaming": true,
   "hatch_skirt": true,
+  "nose_ballast_cup": true,
   "battery_4S2P_21700": true,
   "fc_speedybee_f405_wing": true,
   "esc_4in1": true,
@@ -368,6 +369,11 @@
    "fits": true,
    "footprint_mm": 50.9,
    "height_mm": 158.2
+  },
+  "nose_ballast_cup": {
+   "fits": true,
+   "footprint_mm": 25.9,
+   "height_mm": 45.0
   },
   "stand_base": {
    "fits": true,

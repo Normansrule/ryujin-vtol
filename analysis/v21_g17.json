@@ -10,7 +10,7 @@
    "area": "benchmark",
    "item": "wing loading vs H-King Darkwing FPV flying wing",
    "status": "PASS",
-   "value": "mini 35.0 g/dm2 (1986 g on 56.8 dm2) vs reference 28.4 dry, 43-46 ready to fly (ESTIMATE)",
+   "value": "mini 35.0 g/dm2 (1990 g on 56.8 dm2) vs reference 28.4 dry, 43-46 ready to fly (ESTIMATE)",
    "basis": "Reference figures from its vendor page (2026-11-23): 49.3 dm2, 1400 g dry; ready-to-fly adds a 3700-5000 mAh 4S LiPo pack and a power and FPV set (class masses, ESTIMATE). A delta of this size flies at the mini's loading.",
    "action": "None: a sanity reference. The mini's own stall speed comes from its trimmed CL (G4), 10.5 m/s."
   },
@@ -26,7 +26,7 @@
    "area": "setup",
    "item": "CG check: hang from loops round the wing at the aft float struts",
    "status": "PASS",
-   "value": "CG target x 346.0 mm, aft struts x 346 mm; hang point 25.2 mm above the CG: 2.3 deg of tilt per mm, the 3 mm gate is 7 deg; the sizing puts the CG +1.2 mm from it (about 2.7 deg nose-up)",
+   "value": "CG target x 346.0 mm, aft struts x 346 mm; hang point 25.2 mm above the CG: 2.3 deg of tilt per mm, the 3 mm gate is 7 deg; the sizing puts the CG +0.4 mm from it (about 1.0 deg nose-up)",
    "basis": "The CG target and the aft float struts share one line, so the struts mark the CG on the outside and the aircraft hangs level when the CG is right. The hang height is from the CAD mass model (+/-25 %, ESTIMATE): it scales the reading, not the level point.",
    "action": "Pack in, hatch shut; two string loops round the wing tight against the aft struts; read the tilt with a phone inclinometer on the canopy; move the pack until it hangs level (g17.py --tilt converts). Since G21 the pack sits at its forward limit (the hatch seal band): trim an aft CG with nose ballast."
   }
@@ -36,12 +36,12 @@
    "span_mm": 1000.0,
    "area_dm2": 56.80842924126173,
    "AR": 1.760302147684923,
-   "mass_g": 1985.5626050539122,
-   "g_dm2": 34.951901180392724,
-   "stall_ms": 10.483946112446686,
+   "mass_g": 1989.8792112665476,
+   "g_dm2": 35.02788649226084,
+   "stall_ms": 10.50572844219243,
    "pack": "4S2P",
    "edf_a": 59.09090909090909,
-   "hover_a": 26.417994141279735
+   "hover_a": 26.504189887575446
   },
   "references": [
    {
@@ -88,21 +88,22 @@
   ],
   "cg": {
    "x_mm": 346.00000000000006,
-   "predicted_x_mm": 347.1700226408603,
-   "predicted_offset_mm": 1.1700226408602354,
-   "z_mm": -9.92433630565397,
+   "predicted_x_mm": 346.43803347084753,
+   "predicted_offset_mm": 0.43803347084749866,
+   "z_mm": -9.902807636219807,
    "aft_strut_x_mm": 346.0,
    "hang_z_mm": 15.274077653884888,
-   "dz_mm": 25.198413959538858,
-   "tilt_per_mm_deg": 2.272592615518814,
-   "pack_mm_per_cg_mm": 3.42338380181709
+   "dz_mm": 25.176885290104693,
+   "tilt_per_mm_deg": 2.274533861621892,
+   "pack_mm_per_cg_mm": 3.4308262263216336
   },
   "sheet": {
-   "mass_g": 1985.5626050539122,
+   "mass_g": 1989.8792112665476,
    "cg_x_mm": 346.00000000000006,
-   "sm_pct": 7.134340355328717,
+   "sm_pct": 7.242973970002624,
    "x_np_mm": 395.2422504771675,
    "battery_x_mm": 125.5,
+   "nose_tip_x_mm": -50.0,
    "pack": "4S2P",
    "airspeeds": {
     "AIRSPEED_MIN": 15,
@@ -110,10 +111,10 @@
     "AIRSPEED_CRUISE": 17,
     "AIRSPEED_MAX": 22
    },
-   "stall_ms": 10.483946112446686,
-   "hover_min": 17.83908061877926,
-   "cruise_min": 24.45645970833339,
-   "payload_max_g": 274.73151259314665,
+   "stall_ms": 10.50572844219243,
+   "hover_min": 17.781065155047393,
+   "cruise_min": 24.376237323566848,
+   "payload_max_g": 270.41490638051124,
    "params": {
     "Q_M_BAT_CURR_MAX": 76.0,
     "BATT_CAPACITY": 9000.0,
@@ -129,10 +130,25 @@
     "capacity_ah_min": 4.5,
     "continuous_a_min": 45.0,
     "dcir_mohm_max": 10.0,
-    "sortie_end_c": 54.40447274643595
+    "sortie_end_c": 54.531065694318926
    },
-   "transition_s": 6.079999999999958,
-   "touchdown_ms": 0.5
+   "transition_s": 6.059999999999959,
+   "touchdown_ms": 0.5,
+   "trim": {
+    "nose_piece": "fuselage_p6",
+    "nose_piece_end_mm": 232.5,
+    "hatch_x_mm": [
+     43.30000190734863,
+     207.69999713897707
+    ],
+    "joint_margin_mm": 5.0,
+    "pack_aft_room_mm": 19.800002861022932,
+    "cup_x_mm": 12.857142464959109,
+    "cup_cavity_cm3": 16.841010590955573,
+    "ballast_rho_g_cm3": 6.5,
+    "cup_capacity_g": 109.46656884121123,
+    "cup_empty_g": 4.316606212635327
+   }
   }
  }
 }

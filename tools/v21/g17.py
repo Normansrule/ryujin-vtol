@@ -37,6 +37,17 @@ G16_JSON = ROOT / "analysis" / "v21_g16.json"
 OUT_JSON = ROOT / "analysis" / "v21_g17.json"
 SHEET = ROOT / "docs" / "V21_SETUP_SHEET.md"
 PASS, FLAG, FAIL, finding = g14.PASS, g14.FLAG, g14.FAIL, g14.finding
+NOSE_STL = ROOT / "cad" / "v21" / "mini" / "stl" / "fuselage_p6.stl"
+NOSE_TIP_X_MM = -50.0   # model x of the nose tip (g5.NOSE_STRETCH 0.50 m full scale = 50 mm ahead of x 0); fallback only
+
+
+def nose_tip_x_mm() -> float:
+    """Model x of the nose tip, from the printed nose piece's STL (G23). The setup sheet measures from the tip, the
+    analysis files from model x 0, which is 50 mm aft of the tip since the G7 nose stretch."""
+    if not NOSE_STL.exists():
+        return NOSE_TIP_X_MM
+    import g18  # local import: g18 imports g14 too
+    return min(v[0] for tri in g18.read_stl(NOSE_STL) for v in tri[1:])
 
 # Reference AUW: the listed dry weight plus what the listing says to add. Pack and equipment masses are class
 # figures, not listed (ESTIMATE): 4S LiPo about 0.108 g per mAh, 42 mm outrunner + 60-80 A ESC + prop about 260 g,
@@ -132,13 +143,14 @@ def run() -> dict:
     g16 = json.loads(G16_JSON.read_text()) if G16_JSON.exists() else {}
     data["sheet"] = {
         "mass_g": mass, "cg_x_mm": cg_x, "sm_pct": sz["sm_pct"], "x_np_mm": w["x_np_m"] * 1000,
-        "battery_x_mm": sz["battery_x_mm"], "pack": sz["pack"], "airspeeds": sz["airspeeds"], "stall_ms": sz["stall_ms"],
+        "battery_x_mm": sz["battery_x_mm"], "nose_tip_x_mm": nose_tip_x_mm(), "pack": sz["pack"], "airspeeds": sz["airspeeds"], "stall_ms": sz["stall_ms"],
         "hover_min": sz["hover_min"], "cruise_min": sz["cruise_min"], "payload_max_g": sz["payload_max_g"],
         "params": {k: params.get(k) for k in ("Q_M_BAT_CURR_MAX", "BATT_CAPACITY", "BATT_LOW_VOLT", "BATT_CRT_VOLT",
                                               "Q_ASSIST_SPEED", "Q_TRANS_FAIL", "BATT_CURR_PIN", "BATT_VOLT_PIN")},
         "cell_spec": g16.get("data", {}).get("cell_spec"),
         "transition_s": (g16.get("data", {}).get("transition", {}).get("share") or {}).get("t_s"),
         "touchdown_ms": 0.5,
+        "trim": g5.get("g22_trim", {}),
     }
     counts = {s: sum(1 for f in out if f["status"] == s) for s in (PASS, FLAG, FAIL)}
     return {"basis": "ESTIMATE: G17 reference benchmark and setup sheet (tools/v21/g17.py); nothing built or flown",
@@ -153,8 +165,10 @@ def sheet_md(res: dict) -> str:
     cs = s["cell_spec"] or {}
     dz = cg["dz_mm"]
     k = cg["pack_mm_per_cg_mm"]
-    rows = "\n".join(f"| {t:.0f} deg | {spar_hang_offset_mm(t, dz):.1f} mm | {k * spar_hang_offset_mm(t, dz):.0f} mm |"
-                     for t in (1, 2, 4, 7, 10))
+    trm = s.get("trim") or {}
+    ballast_per_mm = s["mass_g"] / max(1.0, cg["x_mm"] - trm.get("cup_x_mm", 0.0))
+    rows = "\n".join(f"| {t:.0f} deg | {spar_hang_offset_mm(t, dz):.1f} mm | {ballast_per_mm * spar_hang_offset_mm(t, dz):.0f} g | "
+                     f"{k * spar_hang_offset_mm(t, dz):.0f} mm |" for t in (1, 2, 4, 7, 10))
     tr = f"{s['transition_s']:.1f} s" if s["transition_s"] else "see G16"
     return f"""# Ryujin V21 mini: setup sheet
 
@@ -166,11 +180,15 @@ CAD and the sizing until the aircraft is weighed, hung and flown. BENCH ONLY: no
 | Item | Value |
 |---|---|
 | All-up mass (model) | {s['mass_g']:.0f} g |
-| CG target | **{s['cg_x_mm']:.0f} mm behind the nose tip**, on the centreline: the line of the aft float struts and the primary spar |
+| CG target | **{s['cg_x_mm'] - s['nose_tip_x_mm']:.0f} mm behind the nose tip** (model x {s['cg_x_mm']:.0f}), on the centreline: the line of the aft float struts and the primary spar |
 | CG predicted (model) | {cg['predicted_offset_mm']:+.1f} mm from the target (+ = aft): about {spar_hang_tilt_deg(abs(cg['predicted_offset_mm']), dz):.1f} deg nose-{'up' if cg['predicted_offset_mm'] > 0 else 'down'} on the hang check |
 | CG tolerance | ±{CG_TOL_MM:.0f} mm (the lift fans' centre; outside it the hover trim runs out) |
-| Neutral point (louvres shut) | {s['x_np_mm']:.0f} mm, static margin {s['sm_pct']:.1f} % |
-| Pack (cell block centre) | {s['battery_x_mm']:.0f} mm behind the nose; no tray travel since G21 (forward limit: the hatch seal band); trim with nose ballast |
+| Neutral point (louvres shut) | model x {s['x_np_mm']:.0f} mm, static margin {s['sm_pct']:.1f} % |
+| Pack (cell block centre) | {s['battery_x_mm'] - s['nose_tip_x_mm']:.0f} mm behind the nose tip (model x {s['battery_x_mm']:.0f}); no tray travel since G21 (forward limit: the hatch seal band) |
+| Trim (G22) | nose ballast cup at model x {trm.get('cup_x_mm', float('nan')):.0f} mm, up to {trm.get('cup_capacity_g', float('nan')):.0f} g; the pack up to {trm.get('pack_aft_room_mm', float('nan')):.0f} mm further aft if the nose piece is printed after the weigh-in |
+
+Model x is the CAD and analysis datum: it starts {-s['nose_tip_x_mm']:.0f} mm aft of the nose tip (the G7 nose stretch).
+Measure on the aircraft from the nose tip.
 
 **Quick check.** The aft float struts sit on the CG line. Lift the aircraft on two fingertips under the wing, just
 inboard of the aft struts: it should balance level.
@@ -181,11 +199,14 @@ inboard of the aft struts: it should balance level.
 3. The loops bear on the top skin about {dz:.0f} mm above the CG, so the aircraft hangs **level** when the CG is on
    target. Nose down means the CG is forward; nose up means it is aft.
 4. Read the angle with a phone inclinometer on the canopy, or run `python3 tools/v21/g17.py --tilt <degrees>`.
-5. Move the pack about {k:.1f} mm for each 1 mm of CG offset, then hang it again. Since G21 the pack is boxed in by
-   the hatch seal band, so in practice trim with ballast: nose-tip ballast for an aft CG, a tail pocket for a forward one.
+5. **Nose up (CG aft):** add lead shot set in epoxy to the nose cup, about {ballast_per_mm:.1f} g per mm of offset,
+   then hang it again. **Nose down (CG forward):** the pack cannot move inside a printed nose. This is why the nose piece
+   ({trm.get('nose_piece')}) is printed last: weigh every other part into `config/v21_part_masses.json`, re-run G5, and
+   print the nose with its hatch cut where the weighed CG puts the pack ({k:.1f} mm of pack per 1 mm of CG, up to
+   {trm.get('pack_aft_room_mm', float('nan')):.0f} mm aft). Past that, tail ballast (no pocket drawn).
 
-| Nose-down tilt | CG forward by (ESTIMATE) | Move the pack aft by |
-|---|---|---|
+| Tilt | CG off by (ESTIMATE) | Nose up: nose ballast | Nose down: pack aft by (nose piece re-cut) |
+|---|---|---|---|
 {rows}
 
 The 3 mm gate is about {spar_hang_tilt_deg(CG_TOL_MM, dz):.0f} deg of tilt. The hang height comes from the CAD
@@ -216,13 +237,13 @@ The 3 mm gate is about {spar_hang_tilt_deg(CG_TOL_MM, dz):.0f} deg of tilt. The 
 ## Param load order
 
 1. Load `config/ardupilot/ryujin_v21_mini_BENCH_ONLY.param`. Reboot after Q_ENABLE, then after SCR_ENABLE.
-2. Copy `ryujin_water.lua`, `ryujin_vanes.lua` and `ryujin_current.lua` to APM/scripts on the SD card. Reboot, then
+2. Copy `ryujin_water.lua`, `ryujin_vanes.lua`, `ryujin_current.lua` and `ryujin_heat.lua` to APM/scripts on the SD card. Reboot, then
    re-load the file so that the RYW_ / RYV_ / RYC_ parameters take.
 3. Second load: RYW_LEAK_ANA 15, and the BATT_AMP_PERVLT / BATT_AMP_OFFSET lines from the calibration.
 
 ## Before every flight (all must pass)
 
-- The CG hangs level at the aft struts (above), the pack is against its marked stop, and the hatch is latched.
+- The CG hangs level at the aft struts (above), the nose ballast cup is capped, and the hatch is latched.
 - Battery at least {water.MIN_BATTERY_PCT:g} % before any water operation (the water gate refuses below it).
 - Wind at most {water.MAX_WIND_M_S:g} m/s and waves at most {1000 * water.MAX_WAVE_HEIGHT_M:.0f} mm for water operations. Wave height is the pilot's reading (RYW_WAVE_MM).
 - The leak sensor reads dry, and the bilge is dry after the last flight.
@@ -242,7 +263,10 @@ def main(argv) -> int:
         except (IndexError, ValueError):
             print("usage: g17.py --tilt <nose-down degrees, negative for nose-up>")
             return 2
-        cg = run()["data"]["cg"]
+        res = run()
+        cg = res["data"]["cg"]
+        sh = res["data"]["sheet"]
+        cup_x = (sh.get("trim") or {}).get("cup_x_mm")
         dz = cg["dz_mm"]
         off = spar_hang_offset_mm(t, dz)
         lo, hi = sorted(abs(spar_hang_offset_mm(t, dz * f)) for f in (1 - HANG_DZ_BAND, 1 + HANG_DZ_BAND))
@@ -250,7 +274,9 @@ def main(argv) -> int:
         move = "aft" if off > 0 else "forward"
         print(f"CG about {abs(off):.1f} mm {side} of the strut line ({lo:.1f}-{hi:.1f} mm, ESTIMATE)"
               + (f"; move the pack about {abs(off) * cg['pack_mm_per_cg_mm']:.0f} mm {move}" if off else "")
-              + ("; since G21 the pack cannot go forward (the hatch seal band): use nose ballast" if off < 0 else ""))
+              + (f" (it cannot go forward: add about {abs(off) * sh['mass_g'] / (cg['x_mm'] - cup_x):.0f} g to the nose cup)"
+                 if off < 0 and cup_x is not None else "")
+              + (" (in a printed nose: re-cut the nose piece after the weigh-in, or tail ballast)" if off > 0 else ""))
         return 0
     res = run()
     OUT_JSON.write_text(json.dumps(res, indent=1, default=float))

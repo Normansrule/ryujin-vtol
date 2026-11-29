@@ -48,6 +48,8 @@ jobs:
           git diff --exit-code docs/V21_SETUP_SHEET.md
           python3 tools/v21/g18.py --selftest
           python3 tools/v21/g18.py
+          python3 tools/v21/g24_weighin.py
+          git diff --exit-code docs/V21_WEIGH_SHEET.md
   firmware:
     runs-on: ubuntu-latest
     steps:

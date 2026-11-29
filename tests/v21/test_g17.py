@@ -65,3 +65,12 @@ def test_committed_g17_json_is_current(res):
     committed = json.loads(g17.OUT_JSON.read_text())
     assert committed["counts"] == res["counts"]
     assert [f["item"] for f in committed["findings"]] == [f["item"] for f in res["findings"]]
+
+
+def test_setup_sheet_measures_from_the_nose_tip(res):
+    """G23: the sheet's distances are from the nose tip, which sits at model x -50 (the G7 nose stretch)."""
+    assert g17.nose_tip_x_mm() == pytest.approx(-50.0, abs=0.01)
+    s = res["data"]["sheet"]
+    text = g17.SHEET.read_text()
+    assert f"**{s['cg_x_mm'] - s['nose_tip_x_mm']:.0f} mm behind the nose tip** (model x {s['cg_x_mm']:.0f})" in text
+    assert f"{s['battery_x_mm'] - s['nose_tip_x_mm']:.0f} mm behind the nose tip" in text

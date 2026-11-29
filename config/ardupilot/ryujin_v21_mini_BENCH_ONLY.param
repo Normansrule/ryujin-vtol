@@ -128,3 +128,7 @@ BATT_FS_CRT_ACT,4
 # The leak sensor goes on ADC 15 only (ADC 14 now carries the current sensor):  RYW_LEAK_ANA,15
 # G16 current share: defaults RYC_ENABLE 1, RYC_AMAX 70, RYC_KP 10, RYC_REL 400, RYC_FLOOR 1100 (KP and REL tuned on
 # the stand, docs/V21_G16_POWER.md). It needs BATT_AMP_PERVLT / BATT_AMP_OFFSET from tools/v21/g16.py --calibrate.
+# G25 pack heat guard (ryujin_heat.lua): defaults RYH_ENABLE 1, RYH_DCIR 15 (mOhm per cell: set it from the chosen
+# cell's datasheet), RYH_RX 5, RYH_CJK 580, RYH_TAMB 35, RYH_WARN 55, RYH_LIMIT 60 (the cell's discharge limit),
+# RYH_ACT 0 (warn only; 1 = QLAND once in hover at the limit, UNCONFIRMED: the pilot's call). Needs the same current
+# sensor calibration as RYC_.

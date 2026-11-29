@@ -7,12 +7,16 @@ CAD and the sizing until the aircraft is weighed, hung and flown. BENCH ONLY: no
 
 | Item | Value |
 |---|---|
-| All-up mass (model) | 1986 g |
-| CG target | **346 mm behind the nose tip**, on the centreline: the line of the aft float struts and the primary spar |
-| CG predicted (model) | +1.2 mm from the target (+ = aft): about 2.7 deg nose-up on the hang check |
+| All-up mass (model) | 1990 g |
+| CG target | **396 mm behind the nose tip** (model x 346), on the centreline: the line of the aft float struts and the primary spar |
+| CG predicted (model) | +0.4 mm from the target (+ = aft): about 1.0 deg nose-up on the hang check |
 | CG tolerance | ±3 mm (the lift fans' centre; outside it the hover trim runs out) |
-| Neutral point (louvres shut) | 395 mm, static margin 7.1 % |
-| Pack (cell block centre) | 126 mm behind the nose; no tray travel since G21 (forward limit: the hatch seal band); trim with nose ballast |
+| Neutral point (louvres shut) | model x 395 mm, static margin 7.2 % |
+| Pack (cell block centre) | 176 mm behind the nose tip (model x 126); no tray travel since G21 (forward limit: the hatch seal band) |
+| Trim (G22) | nose ballast cup at model x 13 mm, up to 109 g; the pack up to 20 mm further aft if the nose piece is printed after the weigh-in |
+
+Model x is the CAD and analysis datum: it starts 50 mm aft of the nose tip (the G7 nose stretch).
+Measure on the aircraft from the nose tip.
 
 **Quick check.** The aft float struts sit on the CG line. Lift the aircraft on two fingertips under the wing, just
 inboard of the aft struts: it should balance level.
@@ -23,16 +27,19 @@ inboard of the aft struts: it should balance level.
 3. The loops bear on the top skin about 25 mm above the CG, so the aircraft hangs **level** when the CG is on
    target. Nose down means the CG is forward; nose up means it is aft.
 4. Read the angle with a phone inclinometer on the canopy, or run `python3 tools/v21/g17.py --tilt <degrees>`.
-5. Move the pack about 3.4 mm for each 1 mm of CG offset, then hang it again. Since G21 the pack is boxed in by
-   the hatch seal band, so in practice trim with ballast: nose-tip ballast for an aft CG, a tail pocket for a forward one.
+5. **Nose up (CG aft):** add lead shot set in epoxy to the nose cup, about 6.0 g per mm of offset,
+   then hang it again. **Nose down (CG forward):** the pack cannot move inside a printed nose. This is why the nose piece
+   (fuselage_p6) is printed last: weigh every other part into `config/v21_part_masses.json`, re-run G5, and
+   print the nose with its hatch cut where the weighed CG puts the pack (3.4 mm of pack per 1 mm of CG, up to
+   20 mm aft). Past that, tail ballast (no pocket drawn).
 
-| Nose-down tilt | CG forward by (ESTIMATE) | Move the pack aft by |
-|---|---|---|
-| 1 deg | 0.4 mm | 2 mm |
-| 2 deg | 0.9 mm | 3 mm |
-| 4 deg | 1.8 mm | 6 mm |
-| 7 deg | 3.1 mm | 11 mm |
-| 10 deg | 4.4 mm | 15 mm |
+| Tilt | CG off by (ESTIMATE) | Nose up: nose ballast | Nose down: pack aft by (nose piece re-cut) |
+|---|---|---|---|
+| 1 deg | 0.4 mm | 3 g | 2 mm |
+| 2 deg | 0.9 mm | 5 g | 3 mm |
+| 4 deg | 1.8 mm | 11 g | 6 mm |
+| 7 deg | 3.1 mm | 18 g | 11 mm |
+| 10 deg | 4.4 mm | 27 g | 15 mm |
 
 The 3 mm gate is about 7 deg of tilt. The hang height comes from the CAD
 (ESTIMATE), so it scales these offsets, but it does not move the level point.
@@ -46,8 +53,8 @@ The 3 mm gate is about 7 deg of tilt. The hang height comes from the CAD
 | Low / critical voltage | 13.2 V / 12.4 V |
 | Current sensor | BATT_CURR_PIN 14, BATT_VOLT_PIN 10; scale from `g16.py --calibrate` |
 | Lift motor current cap | Q_M_BAT_CURR_MAX 76 A; the EDF gives way first at RYC_AMAX 70 A |
-| Hover / cruise endurance (model) | 17.8 min / 24.5 min |
-| Payload, most (model) | 275 g, at the CG |
+| Hover / cruise endurance (model) | 17.8 min / 24.4 min |
+| Payload, most (model) | 270 g, at the CG |
 
 ## Speeds and limits
 
@@ -62,13 +69,13 @@ The 3 mm gate is about 7 deg of tilt. The hang height comes from the CAD
 ## Param load order
 
 1. Load `config/ardupilot/ryujin_v21_mini_BENCH_ONLY.param`. Reboot after Q_ENABLE, then after SCR_ENABLE.
-2. Copy `ryujin_water.lua`, `ryujin_vanes.lua` and `ryujin_current.lua` to APM/scripts on the SD card. Reboot, then
+2. Copy `ryujin_water.lua`, `ryujin_vanes.lua`, `ryujin_current.lua` and `ryujin_heat.lua` to APM/scripts on the SD card. Reboot, then
    re-load the file so that the RYW_ / RYV_ / RYC_ parameters take.
 3. Second load: RYW_LEAK_ANA 15, and the BATT_AMP_PERVLT / BATT_AMP_OFFSET lines from the calibration.
 
 ## Before every flight (all must pass)
 
-- The CG hangs level at the aft struts (above), the pack is against its marked stop, and the hatch is latched.
+- The CG hangs level at the aft struts (above), the nose ballast cup is capped, and the hatch is latched.
 - Battery at least 50 % before any water operation (the water gate refuses below it).
 - Wind at most 5 m/s and waves at most 15 mm for water operations. Wave height is the pilot's reading (RYW_WAVE_MM).
 - The leak sensor reads dry, and the bilge is dry after the last flight.

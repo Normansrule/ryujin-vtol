@@ -192,3 +192,27 @@ def test_monte_carlo_is_repeatable():
     a = g14.mass_cg(ledger, sizing, n=300, seed=1)[1]["monte_carlo"]
     b = g14.mass_cg(ledger, sizing, n=300, seed=1)[1]["monte_carlo"]
     assert a == b
+
+
+def test_g22_trim_ballast_math():
+    """Nose ballast brings an aft CG back to the tolerance edge; a forward CG uses the pack's aft room first."""
+    trim = {"cup_x_mm": 13.0, "pack_aft_room_mm": 20.0, "cup_capacity_g": 109.0}
+    m, target = 2.0, 346.0
+    nb, tb = g14.trim_ballast(m, target + 5.0, target, trim)
+    assert tb == 0 and (m * (target + 5.0) + nb * trim["cup_x_mm"]) / (m + nb) == pytest.approx(target + g14.TRIM_TOL_MM)
+    room_cg = trim["pack_aft_room_mm"] * g14.PACK_KG / m          # CG shift the pack's aft room buys
+    assert g14.trim_ballast(m, target - g14.TRIM_TOL_MM - 0.9 * room_cg, target, trim) == (0.0, 0.0)
+    assert g14.trim_ballast(m, target - g14.TRIM_TOL_MM - room_cg - 2.0, target, trim)[1] > 0
+    assert g14.trim_ballast(m, target, target, {}) == (0.0, 0.0)
+
+
+def test_g22_trim_is_sized_from_the_build():
+    sizing, ledger = g14.load_inputs()
+    out, d = g14.mass_cg(ledger, sizing, n=500)
+    t = d["monte_carlo"]["g22_trim"]
+    trim = json.loads(g14.G5_JSON.read_text())["g22_trim"]
+    assert trim["nose_piece"] and trim["pack_aft_room_mm"] > 0 and trim["cup_capacity_g"] > 0
+    assert t["p_nose_fits_cup"] >= 0.95                      # the cup holds the aft-CG ballast in 95 % of cases
+    st = {f["item"]: f["status"] for f in out}
+    assert st["CG trim: nose ballast cup + pack placed by the weigh-in (G22)"] == (
+        g14.PASS if t["p_nose_fits_cup"] >= 0.95 and t["p_tail_needed"] <= 0.05 else g14.FLAG)

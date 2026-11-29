@@ -53,6 +53,7 @@ def page_data() -> dict | None:
     p.update(script_defaults("ryujin_water.lua", "RYW_"))
     p.update(script_defaults("ryujin_vanes.lua", "RYV_"))
     p.update(script_defaults("ryujin_current.lua", "RYC_"))
+    p.update(script_defaults("ryujin_heat.lua", "RYH_"))
     return {
         "basis": "ESTIMATE: the G5 model and the G8 bench param file. A teaching model, not ArduPilot; nothing flown.",
         "mass_kg": s["mass_g"] / 1000,

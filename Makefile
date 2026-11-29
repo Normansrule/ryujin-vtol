@@ -84,8 +84,9 @@ clean: ## remove caches and build outputs that are not committed
 v21-test: ## V21 Ryujin tests (pytest + lupa): water gate, Lua scripts, G7, G14 build readiness, G16 power, G18 hatch + bolts
 	$(PY) -m pytest tests/v21 -q
 
-v21-check: ## V21 G14 build readiness, G16 power, G17 setup sheet, G18 hatch seal + wing bolts -> analysis/, docs/V21_SETUP_SHEET.md
+v21-check: ## V21 G14 build readiness, G16 power, G17 setup sheet, G18 hatch seal + wing bolts, G24 weigh-in -> analysis/, docs/V21_SETUP_SHEET.md, docs/V21_WEIGH_SHEET.md
 	$(PY) tools/v21/g14.py
 	$(PY) tools/v21/g16.py
 	$(PY) tools/v21/g17.py
 	$(PY) tools/v21/g18.py
+	$(PY) tools/v21/g24_weighin.py

@@ -73,6 +73,16 @@ measurements replace the model assumptions V19 rests on.
   clear the 4S2P fits nowhere in the nose.
 - **G21 hatch seal drawn** ([docs/V21_G21_SEAL.md](docs/V21_G21_SEAL.md)): longer hatch ends, the pack 12.6 mm aft.
   1,986 g, lift T/W 1.914, CG +1.2 mm (gate 3 mm), G14 0 FAIL, 12 FLAG, 19 PASS. Not leak-tested: not waterproof.
+- **G22 CG trim** ([docs/V21_G22_TRIM.md](docs/V21_G22_TRIM.md)): nose ballast cup (109 g), nose piece printed after
+  the weigh-in. 1,990 g, lift T/W 1.910. Trim FLAG: tail ballast in 23 % of cases; P(T/W >= 1.9) 52 % after trim.
+- **G23 blueprint sheets** ([docs/V21_G23_BLUEPRINT.md](docs/V21_G23_BLUEPRINT.md)): GA and systems schematic
+  generated from the CAD and the param file. Setup sheet now measures from the nose tip (CG target 396 mm, was
+  printed as 346 mm). No design change.
+- **G24 weigh-in kit** ([docs/V21_G24_WEIGHIN.md](docs/V21_G24_WEIGHIN.md)): one command per weighed part, a
+  generated bench sheet ([docs/V21_WEIGH_SHEET.md](docs/V21_WEIGH_SHEET.md)), outlier check, weigh-first ranking and
+  the nose re-cut / ballast answer. G14 trim target fixed. No design change.
+- **G25 pack heat guard** ([docs/V21_G25_PACK_HEAT.md](docs/V21_G25_PACK_HEAT.md)): `ryujin_heat.lua` warns at
+  55 degC and calls the limit at 60 degC from the G14 pack model; QLAND in hover only if RYH_ACT 1. Bench only.
 
 ## Deliverables
 

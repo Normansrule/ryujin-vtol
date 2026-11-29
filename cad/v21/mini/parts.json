@@ -675,6 +675,21 @@
   ]
  },
  {
+  "name": "nose_ballast_cup",
+  "layer": "skin",
+  "note": "",
+  "bbox_mm": [
+   45.0,
+   26.0,
+   26.0
+  ],
+  "centroid_mm": [
+   9.7,
+   -0.0,
+   0.0
+  ]
+ },
+ {
   "name": "wing_bolt_M4_nylon_R_3.1",
   "layer": "hardware",
   "note": "",

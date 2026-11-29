@@ -1,0 +1,896 @@
+{
+ "basis": "ESTIMATE: V21 G24 weigh-in kit; expected grams from the CAD and G5",
+ "rows": [
+  {
+   "id": "bay_door_R",
+   "item": "bay_door_R",
+   "what": "bay_door_R (print piece)",
+   "expected_g": 1.230214097049638,
+   "x_mm": 335.0000028889295,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "bay_door_L",
+   "item": "bay_door_L",
+   "what": "bay_door_L (print piece)",
+   "expected_g": 1.2303283810213483,
+   "x_mm": 335.00000290868417,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "fuselage_p1",
+   "item": "fuselage",
+   "what": "fuselage_p1 (print piece)",
+   "expected_g": 15.781310573602099,
+   "x_mm": 957.4502352106751,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "fuselage_p2",
+   "item": "fuselage",
+   "what": "fuselage_p2 (print piece)",
+   "expected_g": 10.359066636150569,
+   "x_mm": 751.8671024802682,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "fuselage_p3",
+   "item": "fuselage",
+   "what": "fuselage_p3 (print piece)",
+   "expected_g": 11.092283130493342,
+   "x_mm": 611.3411883447914,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "fuselage_p4",
+   "item": "fuselage",
+   "what": "fuselage_p4 (print piece)",
+   "expected_g": 11.226521646856499,
+   "x_mm": 470.94147857123187,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "fuselage_p5",
+   "item": "fuselage",
+   "what": "fuselage_p5 (print piece)",
+   "expected_g": 12.10094917928742,
+   "x_mm": 332.30713887219787,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "fuselage_p6",
+   "item": "fuselage",
+   "what": "fuselage_p6 (print piece)",
+   "expected_g": 13.770847468441191,
+   "x_mm": 155.29673624130024,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "nose_hatch",
+   "item": "fuselage",
+   "what": "nose_hatch (print piece)",
+   "expected_g": 4.3641616078885,
+   "x_mm": 157.85648344328567,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "canopy",
+   "item": "canopy",
+   "what": "canopy (print piece)",
+   "expected_g": 16.316193177859056,
+   "x_mm": 353.62887446094385,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_R_p1",
+   "item": "wing_R",
+   "what": "wing_R_p1 (print piece)",
+   "expected_g": 16.264802965296624,
+   "x_mm": 652.0606916819771,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_R_p2",
+   "item": "wing_R",
+   "what": "wing_R_p2 (print piece)",
+   "expected_g": 18.15964467390169,
+   "x_mm": 895.6299376742453,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_R_p3",
+   "item": "wing_R",
+   "what": "wing_R_p3 (print piece)",
+   "expected_g": 33.79456368434202,
+   "x_mm": 693.3958867614032,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_R_p4",
+   "item": "wing_R",
+   "what": "wing_R_p4 (print piece)",
+   "expected_g": 14.132195300941746,
+   "x_mm": 512.622193292975,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_R_p5",
+   "item": "wing_R",
+   "what": "wing_R_p5 (print piece)",
+   "expected_g": 7.309269352324051,
+   "x_mm": 322.65444591054836,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_R_p6",
+   "item": "wing_R",
+   "what": "wing_R_p6 (print piece)",
+   "expected_g": 30.182411004521672,
+   "x_mm": 467.7843832145158,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_R_p7",
+   "item": "wing_R",
+   "what": "wing_R_p7 (print piece)",
+   "expected_g": 23.666571224876325,
+   "x_mm": 257.55341744854996,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_L_p1",
+   "item": "wing_L",
+   "what": "wing_L_p1 (print piece)",
+   "expected_g": 18.159644673897706,
+   "x_mm": 895.6299376746618,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_L_p2",
+   "item": "wing_L",
+   "what": "wing_L_p2 (print piece)",
+   "expected_g": 33.794563684334584,
+   "x_mm": 693.3958867618197,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_L_p3",
+   "item": "wing_L",
+   "what": "wing_L_p3 (print piece)",
+   "expected_g": 16.264802965293033,
+   "x_mm": 652.0606916823949,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_L_p4",
+   "item": "wing_L",
+   "what": "wing_L_p4 (print piece)",
+   "expected_g": 30.1824110045708,
+   "x_mm": 467.7843832129516,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_L_p5",
+   "item": "wing_L",
+   "what": "wing_L_p5 (print piece)",
+   "expected_g": 23.666571224868203,
+   "x_mm": 257.55341744895975,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_L_p6",
+   "item": "wing_L",
+   "what": "wing_L_p6 (print piece)",
+   "expected_g": 14.132195300938662,
+   "x_mm": 512.6221932933902,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "wing_L_p7",
+   "item": "wing_L",
+   "what": "wing_L_p7 (print piece)",
+   "expected_g": 7.309269352301148,
+   "x_mm": 322.65444591087186,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "elevon_R",
+   "item": "elevon_R",
+   "what": "elevon_R (print piece)",
+   "expected_g": 8.724790150037483,
+   "x_mm": 693.8845999272062,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "elevon_L",
+   "item": "elevon_L",
+   "what": "elevon_L (print piece)",
+   "expected_g": 8.724790150037483,
+   "x_mm": 693.8845999272062,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "B01",
+   "item": "ruddervator_R",
+   "what": "ruddervator_R",
+   "expected_g": 10.563148063958119,
+   "x_mm": 995.619420399143,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "B02",
+   "item": "ruddervator_L",
+   "what": "ruddervator_L",
+   "expected_g": 10.563148063958119,
+   "x_mm": 995.619420399143,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "spine_p1",
+   "item": "spine",
+   "what": "spine_p1 (print piece)",
+   "expected_g": 4.775985058664609,
+   "x_mm": 826.6934956956117,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "spine_p2",
+   "item": "spine",
+   "what": "spine_p2 (print piece)",
+   "expected_g": 5.959163930640329,
+   "x_mm": 606.5033057968238,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "intake_R",
+   "item": "intake_R",
+   "what": "intake_R (print piece)",
+   "expected_g": 3.6330915736316136,
+   "x_mm": 179.23449002227485,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "intake_L",
+   "item": "intake_L",
+   "what": "intake_L (print piece)",
+   "expected_g": 3.6330915736316136,
+   "x_mm": 179.23449002227485,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "nozzle",
+   "item": "nozzle",
+   "what": "nozzle (print piece)",
+   "expected_g": 10.58785609183015,
+   "x_mm": 1061.1142210576477,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "nozzle_cone",
+   "item": "nozzle_cone",
+   "what": "nozzle_cone (print piece)",
+   "expected_g": 2.083278018187764,
+   "x_mm": 1059.0000000000039,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "duct_front_R",
+   "item": "duct_front_R",
+   "what": "duct_front_R (print piece)",
+   "expected_g": 7.676261264605192,
+   "x_mm": 257.4920794037752,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "louvres_front_R",
+   "item": "louvres_front_R",
+   "what": "louvres_front_R (print piece)",
+   "expected_g": 9.410303890012402,
+   "x_mm": 256.15491905966303,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "vanes_front_R",
+   "item": "vanes_front_R",
+   "what": "vanes_front_R (print piece)",
+   "expected_g": 9.448150683787992,
+   "x_mm": 256.15772689021037,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "duct_front_L",
+   "item": "duct_front_L",
+   "what": "duct_front_L (print piece)",
+   "expected_g": 7.676261265093187,
+   "x_mm": 257.4920796470611,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "louvres_front_L",
+   "item": "louvres_front_L",
+   "what": "louvres_front_L (print piece)",
+   "expected_g": 9.410303833525559,
+   "x_mm": 256.15491923468767,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "vanes_front_L",
+   "item": "vanes_front_L",
+   "what": "vanes_front_L (print piece)",
+   "expected_g": 9.448150685815808,
+   "x_mm": 256.15772687988795,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "duct_rear_R",
+   "item": "duct_rear_R",
+   "what": "duct_rear_R (print piece)",
+   "expected_g": 7.810083443062167,
+   "x_mm": 435.997972049623,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "louvres_rear_R",
+   "item": "louvres_rear_R",
+   "what": "louvres_rear_R (print piece)",
+   "expected_g": 9.432141538545947,
+   "x_mm": 436.00000102817245,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "vanes_rear_R",
+   "item": "vanes_rear_R",
+   "what": "vanes_rear_R (print piece)",
+   "expected_g": 9.470396859388766,
+   "x_mm": 435.99999336696084,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "duct_rear_L",
+   "item": "duct_rear_L",
+   "what": "duct_rear_L (print piece)",
+   "expected_g": 7.8100834436921005,
+   "x_mm": 435.9979712544378,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "louvres_rear_L",
+   "item": "louvres_rear_L",
+   "what": "louvres_rear_L (print piece)",
+   "expected_g": 9.432141538545935,
+   "x_mm": 436.0000010281731,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "vanes_rear_L",
+   "item": "vanes_rear_L",
+   "what": "vanes_rear_L (print piece)",
+   "expected_g": 9.470396859388735,
+   "x_mm": 435.9999933669626,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "B03",
+   "item": "lift motor front_R (2207-class, 1900-2100 KV)",
+   "what": "lift motor front_R",
+   "expected_g": 33.0,
+   "x_mm": 256.0,
+   "basis": "class"
+  },
+  {
+   "id": "B04",
+   "item": "lift prop front_R (6-inch 3-blade)",
+   "what": "lift prop front_R",
+   "expected_g": 5.5,
+   "x_mm": 256.0,
+   "basis": "class"
+  },
+  {
+   "id": "B05",
+   "item": "lift motor front_L (2207-class, 1900-2100 KV)",
+   "what": "lift motor front_L",
+   "expected_g": 33.0,
+   "x_mm": 256.0,
+   "basis": "class"
+  },
+  {
+   "id": "B06",
+   "item": "lift prop front_L (6-inch 3-blade)",
+   "what": "lift prop front_L",
+   "expected_g": 5.5,
+   "x_mm": 256.0,
+   "basis": "class"
+  },
+  {
+   "id": "B07",
+   "item": "lift motor rear_R (2207-class, 1900-2100 KV)",
+   "what": "lift motor rear_R",
+   "expected_g": 33.0,
+   "x_mm": 436.00000000000006,
+   "basis": "class"
+  },
+  {
+   "id": "B08",
+   "item": "lift prop rear_R (6-inch 3-blade)",
+   "what": "lift prop rear_R",
+   "expected_g": 5.5,
+   "x_mm": 436.00000000000006,
+   "basis": "class"
+  },
+  {
+   "id": "B09",
+   "item": "lift motor rear_L (2207-class, 1900-2100 KV)",
+   "what": "lift motor rear_L",
+   "expected_g": 33.0,
+   "x_mm": 436.00000000000006,
+   "basis": "class"
+  },
+  {
+   "id": "B10",
+   "item": "lift prop rear_L (6-inch 3-blade)",
+   "what": "lift prop rear_L",
+   "expected_g": 5.5,
+   "x_mm": 436.00000000000006,
+   "basis": "class"
+  },
+  {
+   "id": "B11",
+   "item": "4-in-1 ESC (Hobbywing XRotor Micro 60A)",
+   "what": "4-in-1 ESC",
+   "expected_g": 16.0,
+   "x_mm": 271.0,
+   "basis": "vendor"
+  },
+  {
+   "id": "B12",
+   "item": "EDF Freewing E7206 64 mm 4S",
+   "what": "EDF Freewing E7206 64 mm 4S",
+   "expected_g": 142.0,
+   "x_mm": 440.00000000000006,
+   "basis": "vendor"
+  },
+  {
+   "id": "B13",
+   "item": "EDF thrust tube + nozzle liner (0.2 mm PET film)",
+   "what": "EDF thrust tube + nozzle liner",
+   "expected_g": 12.0,
+   "x_mm": 753.5,
+   "basis": "class"
+  },
+  {
+   "id": "B14",
+   "item": "intake ducts (0.2 mm PET film, two)",
+   "what": "intake ducts",
+   "expected_g": 6.0,
+   "x_mm": 290.0,
+   "basis": "class"
+  },
+  {
+   "id": "B15",
+   "item": "EDF ESC (Hobbywing Skywalker 60A V2)",
+   "what": "EDF ESC",
+   "expected_g": 40.0,
+   "x_mm": 222.00000000000003,
+   "basis": "vendor"
+  },
+  {
+   "id": "B16",
+   "item": "flight controller SpeedyBee F405 WING",
+   "what": "flight controller SpeedyBee F405 WING",
+   "expected_g": 25.0,
+   "x_mm": 298.0,
+   "basis": "class"
+  },
+  {
+   "id": "B17",
+   "item": "GPS + compass (M10), under the front of the canopy",
+   "what": "GPS + compass",
+   "expected_g": 12.0,
+   "x_mm": 263.0,
+   "basis": "class"
+  },
+  {
+   "id": "B18",
+   "item": "ELRS receiver",
+   "what": "ELRS receiver",
+   "expected_g": 3.0,
+   "x_mm": 200.0,
+   "basis": "class"
+  },
+  {
+   "id": "B19",
+   "item": "FPV camera 19 mm (pilot's eye)",
+   "what": "FPV camera 19 mm",
+   "expected_g": 8.0,
+   "x_mm": 322.0,
+   "basis": "class"
+  },
+  {
+   "id": "B20",
+   "item": "VTX 400 mW",
+   "what": "VTX 400 mW",
+   "expected_g": 6.0,
+   "x_mm": 220.00000000000003,
+   "basis": "class"
+  },
+  {
+   "id": "B21",
+   "item": "airspeed sensor + pitot",
+   "what": "airspeed sensor + pitot",
+   "expected_g": 6.0,
+   "x_mm": 60.0,
+   "basis": "class"
+  },
+  {
+   "id": "B22",
+   "item": "servo x2 elevons (5 g digital)",
+   "what": "servo x2 elevons",
+   "expected_g": 11.0,
+   "x_mm": 610.0,
+   "basis": "class"
+  },
+  {
+   "id": "B23",
+   "item": "servo x2 ruddervators (5 g digital, in the dorsal spine)",
+   "what": "servo x2 ruddervators",
+   "expected_g": 11.0,
+   "x_mm": 786.5,
+   "basis": "class"
+  },
+  {
+   "id": "B24",
+   "item": "servo x2 bottom louvres / exit vanes (5 g, one per side, front + rear linked)",
+   "what": "servo x2 bottom louvres / exit vanes",
+   "expected_g": 11.0,
+   "x_mm": 436.00000000000006,
+   "basis": "class"
+  },
+  {
+   "id": "B25",
+   "item": "top louvre hinge wires + elastic closers (suction-opened)",
+   "what": "top louvre hinge wires + elastic closers",
+   "expected_g": 6.0,
+   "x_mm": 346.0,
+   "basis": "allowance"
+  },
+  {
+   "id": "B26",
+   "item": "linkages, horns, hinges, 2 mm ruddervator pivot rods",
+   "what": "linkages, horns, hinges, 2 mm ruddervator pivot rods",
+   "expected_g": 12.0,
+   "x_mm": 680.0,
+   "basis": "allowance"
+  },
+  {
+   "id": "B27",
+   "item": "wiring, XT60, connectors",
+   "what": "wiring, XT60, connectors",
+   "expected_g": 30.0,
+   "x_mm": 346.0,
+   "basis": "allowance"
+  },
+  {
+   "id": "B28",
+   "item": "carbon tubes: 6 mm main spar (2 halves), 4 mm centre spar",
+   "what": "carbon tubes: 6 mm main spar",
+   "expected_g": 18.0,
+   "x_mm": 490.00000000000006,
+   "basis": "class"
+  },
+  {
+   "id": "B29",
+   "item": "glue, screws, magnets",
+   "what": "glue, screws, magnets",
+   "expected_g": 20.0,
+   "x_mm": 500.0,
+   "basis": "allowance"
+  },
+  {
+   "id": "B30",
+   "item": "payload module: 4K action camera (RunCam Thumb 2 class) on a 5 g tilt servo, window door",
+   "what": "payload module: 4K action camera",
+   "expected_g": 25.0,
+   "x_mm": 334.99999999999994,
+   "basis": "class"
+  },
+  {
+   "id": "B31",
+   "item": "sealed bay: gasket, vent membrane, hatch O-ring",
+   "what": "sealed bay: gasket, vent membrane, hatch O-ring",
+   "expected_g": 20.0,
+   "x_mm": 300.0,
+   "basis": "allowance"
+  },
+  {
+   "id": "B32",
+   "item": "conformal coat + potted connectors + bilge leak sensor",
+   "what": "conformal coat + potted connectors + bilge leak sensor",
+   "expected_g": 12.0,
+   "x_mm": 340.0,
+   "basis": "allowance"
+  },
+  {
+   "id": "duct_pod_front_L",
+   "item": "G5 drop-in fan pod liners x4 (LW-ASA, ESTIMATE)",
+   "what": "duct_pod_front_L (print piece)",
+   "expected_g": 6.596685867176115,
+   "x_mm": 256.0000155399049,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "duct_pod_front_R",
+   "item": "G5 drop-in fan pod liners x4 (LW-ASA, ESTIMATE)",
+   "what": "duct_pod_front_R (print piece)",
+   "expected_g": 6.596685867176116,
+   "x_mm": 256.0000155399051,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "duct_pod_rear_L",
+   "item": "G5 drop-in fan pod liners x4 (LW-ASA, ESTIMATE)",
+   "what": "duct_pod_rear_L (print piece)",
+   "expected_g": 6.596684419676043,
+   "x_mm": 436.00000420864956,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "duct_pod_rear_R",
+   "item": "G5 drop-in fan pod liners x4 (LW-ASA, ESTIMATE)",
+   "what": "duct_pod_rear_R (print piece)",
+   "expected_g": 6.596684419676043,
+   "x_mm": 436.0000042086502,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "B33",
+   "item": "G5 nylon M4 wing shear bolts x4 + heat-set inserts (ESTIMATE)",
+   "what": "G5 nylon M4 wing shear bolts x4 + heat-set inserts",
+   "expected_g": 6.0,
+   "x_mm": 400.0,
+   "basis": "class"
+  },
+  {
+   "id": "B34",
+   "item": "G15 centre spar 9x8 mm one-piece (added over the 4 mm tube, ESTIMATE)",
+   "what": "G15 centre spar 9x8 mm one-piece",
+   "expected_g": 5.283373445174635,
+   "x_mm": 346.0,
+   "basis": "class"
+  },
+  {
+   "id": "spar_saddle_L",
+   "item": "G15 spar saddle blocks x2 (breakaway fuse, PETG, ESTIMATE)",
+   "what": "spar_saddle_L (print piece)",
+   "expected_g": 2.0,
+   "x_mm": 346.0,
+   "basis": "class"
+  },
+  {
+   "id": "spar_saddle_R",
+   "item": "G15 spar saddle blocks x2 (breakaway fuse, PETG, ESTIMATE)",
+   "what": "spar_saddle_R (print piece)",
+   "expected_g": 2.0,
+   "x_mm": 346.0,
+   "basis": "class"
+  },
+  {
+   "id": "B35",
+   "item": "G15 ESC heat patch, 0.5 mm aluminium + pads (ESTIMATE)",
+   "what": "G15 ESC heat patch, 0.5 mm aluminium + pads",
+   "expected_g": 8.0,
+   "x_mm": 247.5,
+   "basis": "class"
+  },
+  {
+   "id": "nose_ballast_cup",
+   "item": "G22 nose ballast cup, empty (PETG, ESTIMATE)",
+   "what": "nose_ballast_cup (print piece)",
+   "expected_g": 4.316606212635329,
+   "x_mm": 9.735945838356287,
+   "basis": "class"
+  },
+  {
+   "id": "hatch_coaming",
+   "item": "G20 hatch seal: coaming + skirt (PETG) + 2 latches (ESTIMATE; cord in the seal item)",
+   "what": "hatch_coaming (print piece)",
+   "expected_g": 11.471355953280948,
+   "x_mm": 125.64561175000112,
+   "basis": "class"
+  },
+  {
+   "id": "hatch_skirt",
+   "item": "G20 hatch seal: coaming + skirt (PETG) + 2 latches (ESTIMATE; cord in the seal item)",
+   "what": "hatch_skirt (print piece)",
+   "expected_g": 11.102502726719054,
+   "x_mm": 125.34955065931003,
+   "basis": "class"
+  },
+  {
+   "id": "belly_p1",
+   "item": "hull: belly shell (PETG, from mesh area)",
+   "what": "belly_p1 (print piece)",
+   "expected_g": 56.167328828869955,
+   "x_mm": 550.0196258472449,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "belly_p2",
+   "item": "hull: belly shell (PETG, from mesh area)",
+   "what": "belly_p2 (print piece)",
+   "expected_g": 46.24637279109657,
+   "x_mm": 276.68704052389893,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "float_R",
+   "item": "hull: float_R shell (LW-ASA, from mesh area)",
+   "what": "float_R (print piece)",
+   "expected_g": 15.83556022198385,
+   "x_mm": 254.99999999999997,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "B36",
+   "item": "hull: float_R strut + mount",
+   "what": "hull: float_R strut + mount",
+   "expected_g": 4.0,
+   "x_mm": 254.99999999999997,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "float_L",
+   "item": "hull: float_L shell (LW-ASA, from mesh area)",
+   "what": "float_L (print piece)",
+   "expected_g": 15.83556022198385,
+   "x_mm": 254.99999999999997,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "B37",
+   "item": "hull: float_L strut + mount",
+   "what": "hull: float_L strut + mount",
+   "expected_g": 4.0,
+   "x_mm": 254.99999999999997,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "B38",
+   "item": "spray rails along the belly chines (PETG)",
+   "what": "spray rails along the belly chines",
+   "expected_g": 10.0,
+   "x_mm": 350.0,
+   "basis": "printed (area x density)"
+  },
+  {
+   "id": "skid_shoe_p1",
+   "item": "replaceable skid shoe under the belly keel (PETG/TPU, ESTIMATE)",
+   "what": "skid_shoe_p1 (print piece)",
+   "expected_g": 7.455395928464369,
+   "x_mm": 456.02149689925744,
+   "basis": "class"
+  },
+  {
+   "id": "skid_shoe_p2",
+   "item": "replaceable skid shoe under the belly keel (PETG/TPU, ESTIMATE)",
+   "what": "skid_shoe_p2 (print piece)",
+   "expected_g": 7.54460407153563,
+   "x_mm": 265.1138707558357,
+   "basis": "class"
+  },
+  {
+   "id": "PACK",
+   "item": "battery",
+   "what": "4S2P pack, wrapped, with its leads",
+   "expected_g": 580.0,
+   "x_mm": 125.5,
+   "basis": "battery (class)"
+  }
+ ],
+ "analysis": {
+  "mass_g": 1989.8792112665476,
+  "cg_x_mm": 346.4380334708475,
+  "target_x_mm": 346.00000000000006,
+  "cg_offset_mm": 0.4380334708474152,
+  "tw": 1.9096636511827871,
+  "rows": 98,
+  "rows_weighed": 0,
+  "expected_g_weighed": 0,
+  "expected_g_total": 1989.8792112665476,
+  "outliers": [],
+  "weigh_first": [
+   {
+    "id": "PACK",
+    "what": "4S2P pack, wrapped, with its leads",
+    "sigma_mass_g": 17.4,
+    "sigma_cg_mm": 1.931937255601487,
+    "score": 0.40915178930377183
+   },
+   {
+    "id": "belly_p1",
+    "what": "belly_p1 (print piece)",
+    "sigma_mass_g": 11.914889728808584,
+    "sigma_cg_mm": 1.2189947059329893,
+    "score": 0.17664312749645766
+   },
+   {
+    "id": "wing_L_p2",
+    "what": "wing_L_p2 (print piece)",
+    "sigma_mass_g": 7.168909544530086,
+    "sigma_cg_mm": 1.2499801253886968,
+    "score": 0.12293033702609565
+   },
+   {
+    "id": "wing_R_p3",
+    "what": "wing_R_p3 (print piece)",
+    "sigma_mass_g": 7.168909544531664,
+    "sigma_cg_mm": 1.2499801253874714,
+    "score": 0.12293033702593378
+   },
+   {
+    "id": "B27",
+    "what": "wiring, XT60, connectors",
+    "sigma_mass_g": 12.0,
+    "sigma_cg_mm": 0.002641568201933218,
+    "score": 0.09240125474622186
+   },
+   {
+    "id": "wing_L_p1",
+    "what": "wing_L_p1 (print piece)",
+    "sigma_mass_g": 3.8522423678553714,
+    "sigma_cg_mm": 1.0631903230500717,
+    "score": 0.07459963961436185
+   },
+   {
+    "id": "wing_R_p2",
+    "what": "wing_R_p2 (print piece)",
+    "sigma_mass_g": 3.852242367856216,
+    "sigma_cg_mm": 1.0631903230494981,
+    "score": 0.07459963961429582
+   },
+   {
+    "id": "belly_p2",
+    "what": "belly_p2 (print piece)",
+    "sigma_mass_g": 9.810337141759629,
+    "sigma_cg_mm": 0.34388054958698827,
+    "score": 0.06856436869465812
+   },
+   {
+    "id": "fuselage_p1",
+    "what": "fuselage_p1 (print piece)",
+    "sigma_mass_g": 3.3477215167815024,
+    "sigma_cg_mm": 1.0279511857800214,
+    "score": 0.06802629454671703
+   },
+   {
+    "id": "B29",
+    "what": "glue, screws, magnets",
+    "sigma_mass_g": 8.0,
+    "sigma_cg_mm": 0.6173720119681482,
+    "score": 0.06301033894123824
+   },
+   {
+    "id": "B26",
+    "what": "linkages, horns, hinges, 2 mm ruddervator pivot rods",
+    "sigma_mass_g": 4.800000000000001,
+    "sigma_cg_mm": 0.8046204162919227,
+    "score": 0.05205676551690553
+   },
+   {
+    "id": "B31",
+    "what": "sealed bay: gasket, vent membrane, hatch O-ring",
+    "sigma_mass_g": 8.0,
+    "sigma_cg_mm": 0.1866968937930254,
+    "score": 0.04307374423705935
+   }
+  ],
+  "sigma_mass_open_g": 39.476919476413144,
+  "sigma_cg_open_mm": 4.167696014266608,
+  "trim": {
+   "nose_ballast_g": 0.0,
+   "tail_ballast_g": 0.0,
+   "pack_aft_mm": 0.0,
+   "cup_capacity_g": 109.46656884121123,
+   "pack_aft_room_mm": 19.800002861022932
+  }
+ }
+}

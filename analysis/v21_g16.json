@@ -10,7 +10,7 @@
    "area": "power",
    "item": "transition at full EDF throttle (no current share)",
    "status": "FLAG",
-   "value": "peak 86 A vs Q_M_BAT_CURR_MAX 76 A; the lift fans would lose up to 27 % of the weight in thrust; 5.6 s to 15 m/s",
+   "value": "peak 86 A vs Q_M_BAT_CURR_MAX 76 A; the lift fans would lose up to 27 % of the weight in thrust; 5.5 s to 15 m/s",
    "basis": "Quasi-steady corridor from the G5 sizing, level, EDF at 780 W. Q_M_BAT_CURR_MAX cuts the lift motors, so over the cap the aircraft sinks while the wing is not yet flying.",
    "action": "Fly with ryujin_current.lua (below), or confirm in SITL that Plane never asks for full EDF in a transition."
   },
@@ -18,7 +18,7 @@
    "area": "power",
    "item": "transition with the EDF current share (ryujin_current.lua)",
    "status": "PASS",
-   "value": "peak 70 A (RYC_AMAX 70 A, lift cap 76 A); 6.1 s to 15 m/s (+0.4 s; Q_TRANS_FAIL 15 s); 35 A per cell vs 45 A",
+   "value": "peak 70 A (RYC_AMAX 70 A, lift cap 76 A); 6.1 s to 15 m/s (+0.5 s; Q_TRANS_FAIL 15 s); 35 A per cell vs 45 A",
    "basis": "The EDF gives way first: the lift fans keep their full share and never meet Q_M_BAT_CURR_MAX. The script is mode-independent (current only), lowers but never raises the EDF output, and does nothing without a current reading.",
    "action": "SITL: a transition with RYC_ACTIVE logged; bench: hold the stand at hover current and run the EDF up, the total must settle under RYC_AMAX. How the override and the water taxi cap interact is UNCONFIRMED until then."
   },
@@ -34,7 +34,7 @@
    "area": "power",
    "item": "pack heat over a normal sortie at the G16 cell spec (2 min hover, 15 min cruise)",
    "status": "PASS",
-   "value": "spec cell (<= 10 mOhm) 54 degC; for comparison 10 mOhm 54 degC, 15 mOhm 62 degC, 25 mOhm 78 degC (limit 60 degC)",
+   "value": "spec cell (<= 10 mOhm) 55 degC; for comparison 10 mOhm 55 degC, 15 mOhm 62 degC, 25 mOhm 78 degC (limit 60 degC)",
    "basis": "Adiabatic from 35 degC: no cooling, so high. A 15 mOhm cell would go over the limit, so the G16 cell spec asks for DCIR <= 10 mOhm, >= 4.5 Ah and >= 45 A continuous (21700). The G14 FLAG (a full-pack hover) is about the W1 hover test, not a normal flight.",
    "action": "Measure each cell's DCIR before building the pack (reject > 10 mOhm); log the pack temperature on W1 and stop the W1 hover at 55 degC."
   },
@@ -42,8 +42,8 @@
    "area": "structure",
    "item": "primary spar tube options (fuse window and lift T/W)",
    "status": "PASS",
-   "value": "8x7: window x1.00, -1.4 g, T/W 1.915; 9x8: window x1.28, +0.0 g, T/W 1.914; 10x9: window x1.59, +1.4 g, T/W 1.912; 10x8: window x2.69, +13.4 g, T/W 1.901",
-   "basis": "Window = the saddle release force over the 1.5 x flight force (needs > 1.15). G15 drew 10 x 9; sizes that pass both: 9x8, 10x9, 10x8. Which sizes can be bought is UNCONFIRMED.",
+   "value": "8x7: window x1.00, -1.4 g, T/W 1.911; 9x8: window x1.28, +0.0 g, T/W 1.910; 10x9: window x1.59, +1.4 g, T/W 1.908; 10x8: window x2.69, +13.4 g, T/W 1.897",
+   "basis": "Window = the saddle release force over the 1.5 x flight force (needs > 1.15). G15 drew 10 x 9; sizes that pass both: 9x8, 10x9. Which sizes can be bought is UNCONFIRMED.",
    "action": "Buy the first size that passes both and is in stock; measure OD and ID; if it differs, set SPAR_OD_ID_MM in tools/v21/g5.py and re-run G5 and G14."
   }
  ],
@@ -51,18 +51,18 @@
   "transition": {
    "full_edf": {
     "completed": true,
-    "t_s": 5.639999999999968,
+    "t_s": 5.51999999999997,
     "v_end": 15,
-    "peak_a": 85.93421644279155,
-    "mean_a": 70.02326262601115,
-    "lift_loss_frac": 0.2690794226764782
+    "peak_a": 86.0250712052519,
+    "mean_a": 70.74565477496914,
+    "lift_loss_frac": 0.2707515324305372
    },
    "share": {
     "completed": true,
-    "t_s": 6.079999999999958,
+    "t_s": 6.059999999999959,
     "v_end": 15,
     "peak_a": 70.0,
-    "mean_a": 66.21366419287682,
+    "mean_a": 66.50889254324484,
     "lift_loss_frac": 0.0
    },
    "RYC_AMAX": 70.0,
@@ -70,57 +70,57 @@
    "Q_TRANS_FAIL": 15.0
   },
   "sortie_pack_c": {
-   "10 mOhm": 54.40447274643595,
-   "15 mOhm": 62.166261845010325,
-   "25 mOhm": 77.68984004215908
+   "10 mOhm": 54.531065694318926,
+   "15 mOhm": 62.34349197204649,
+   "25 mOhm": 77.96834452750164
   },
   "cell_spec": {
    "format": "21700",
    "capacity_ah_min": 4.5,
    "continuous_a_min": 45.0,
    "dcir_mohm_max": 10.0,
-   "sortie_end_c": 54.40447274643595
+   "sortie_end_c": 54.531065694318926
   },
   "tubes": [
    {
     "tube_mm": "8x7",
     "cap_nm": 12.480467690237576,
-    "protect_n": 115.27507651370718,
-    "window_ratio": 1.0042511395988492,
+    "protect_n": 115.29624223686477,
+    "window_ratio": 1.0022901965357807,
     "mass_delta_g": -1.4121458977886143,
-    "tw": 1.915177340742684,
+    "tw": 1.9110198334088544,
     "fuse_ok": false,
     "tw_ok": true
    },
    {
     "tube_mm": "9x8",
     "cap_nm": 16.133387273122587,
-    "protect_n": 147.03959462575074,
-    "window_ratio": 1.2809766424358384,
+    "protect_n": 147.06076034890833,
+    "window_ratio": 1.2784246522969491,
     "mass_delta_g": 0.0,
-    "tw": 1.9138152533331085,
+    "tw": 1.909663651182787,
     "fuse_ok": true,
     "tw_ok": true
    },
    {
     "tube_mm": "10x9",
     "cap_nm": 20.257382129428684,
-    "protect_n": 182.90041946319508,
-    "window_ratio": 1.5933882694684687,
+    "protect_n": 182.92158518635267,
+    "window_ratio": 1.5901690116700502,
     "mass_delta_g": 1.4121458977886092,
-    "tw": 1.9124551019986111,
+    "tw": 1.9083093924594356,
     "fuse_ok": true,
     "tw_ok": true
    },
    {
     "tube_mm": "10x8",
     "cap_nm": 34.77743067523901,
-    "protect_n": 309.1617111658936,
-    "window_ratio": 2.6933489020218584,
+    "protect_n": 309.18287688905116,
+    "window_ratio": 2.6877802817370635,
     "mass_delta_g": 13.415386028991813,
-    "tw": 1.9009714048634574,
+    "tw": 1.8968752799164057,
     "fuse_ok": true,
-    "tw_ok": true
+    "tw_ok": false
    }
   ]
  }

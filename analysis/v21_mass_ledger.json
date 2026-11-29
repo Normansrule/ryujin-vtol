@@ -1,9 +1,9 @@
 {
  "basis": "ESTIMATE: the G5 sizing's mass items (tools/v21/g14.py --refresh-ledger); positions full-scale metres, masses mini kg; battery excluded (battery_kg at battery_x_m mini)",
- "mass_kg": 1.9855626050539121,
+ "mass_kg": 1.9898792112665475,
  "battery_kg": 0.58,
  "battery_x_m": 0.1255,
- "g5_mass_g": 1985.5626050539122,
+ "g5_mass_g": 1989.8792112665476,
  "items": [
   [
    "bay_door_R",
@@ -624,6 +624,16 @@
     -0.6000000000000001
    ],
    "systems"
+  ],
+  [
+   "G22 nose ballast cup, empty (PETG, ESTIMATE)",
+   0.004316606212635329,
+   [
+    0.09735945838356286,
+    0.0,
+    0.0
+   ],
+   "airframe"
   ],
   [
    "G20 hatch seal: coaming + skirt (PETG) + 2 latches (ESTIMATE; cord in the seal item)",
